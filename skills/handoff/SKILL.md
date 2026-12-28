@@ -5,14 +5,14 @@ argument-hint: "What will the next session be used for?"
 disable-model-invocation: true
 ---
 
-Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows) - not the current workspace.
+Write a short handoff for the next session. Tailor it to the user's stated next task.
 
-Start the document with the date and time you wrote it, and tell the next agent that every claim was true then but may have moved on: check any state (branches, PRs, issues) before acting on it.
+Resolve paths from the assigned project root in the current worktree (normally `git rev-parse --show-toplevel`), never from the installed skill. Verify the project before writing. If ambiguous, ask or return the missing target unattended. Create scratch directories only as needed. Keep scratch files untracked and redact sensitive data. Reject path traversal, escaping symlinks and tracked scratch destinations.
 
-Include a "suggested skills" section in the document, naming which skills the next agent should call the Skill tool for.
+Save to `.scratch/handoffs/<feature>-<UTC-timestamp>.md` with a safe kebab-case slug. Use a fresh name on collisions. Include:
 
-Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.
+- Timestamp, target project, current branch and HEAD when available. Recheck mutable state on resume.
+- Source spec and relevant tickets, selected outcome, remaining blockers and next suggested skill.
+- Changed files, tests actually run, results and gaps. Link original decisions and evidence. Redact secrets and personal data.
 
-Redact any sensitive information, such as API keys, passwords, or personally identifiable information.
-
-If the user passed arguments, treat them as a description of what the next session will focus on and tailor the doc accordingly.
+Return the absolute handoff path and its path relative to the project. A different worktree or host may lack untracked files. For cross-worktree use, identify which original sources must travel with this handoff and include source revisions or content hashes. Only pass authorized material via the caller's existing channel. Never auto-publish, commit scratch files or substitute a summary for missing acceptance criteria.

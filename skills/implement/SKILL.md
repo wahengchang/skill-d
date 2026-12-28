@@ -4,14 +4,11 @@ description: "Implement a piece of work based on a spec or set of tickets."
 disable-model-invocation: true
 ---
 
-Implement the work described by the user in the spec or tickets.
+Implement only the assigned work. Start with the original request, local ticket and linked spec, or a supplied issue or snapshot. No tracker setup is required.
 
-If the user passes a ticket reference, fetch it (and its spec, if any) from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
-
-Before you change behaviour, call the Skill tool with "tdd".
-
-Run typechecking regularly, single test files regularly, and the full test suite once at the end.
-
-Once done, commit your work to the current branch.
-
-Then call the Skill tool with "code-review" to review all commits made in this session. Commit any fixes on top.
+1. Verify the target project, worktree, branch and base. Record the starting HEAD and existing edits. Use the assigned checkout. Leave unrelated changes intact. Do not create another workspace or switch branches implicitly.
+2. Read the original scope, constraints, acceptance checks and dependencies. Local tickets live under `.scratch/<feature>/issues/` in the planning worktree. Another worktree may lack those files. If the assigned source is missing or conflicting, request the original or an authorized snapshot. Verify prerequisites are present in the actual base. A sibling ticket or open PR alone proves nothing. Unattended, return the specific blocker and stop affected work.
+3. For behaviour changes, load `tdd`. If the host lacks a Skill tool, read the corresponding installed SKILL.md for each required skill. Report missing capabilities rather than claiming that a skipped check passed. Use `diagnosing-bugs` for hard failures. Work in vertical slices. For documentation or visual-only changes choose relevant checks and explain the evidence.
+4. Run focused checks during implementation and applicable project checks at the end. Review the full task diff against the agreed base, including staged, unstaged and new task files, using `code-review`. Address verified findings and rerun affected checks. Distinguish self-review from independent review.
+5. Follow the caller's delivery instructions. Commit only assigned changes when authorized. Keep `.scratch/` out of Git. Use `pr` for the description when requested. Never infer permission to push, publish, merge, change tracker state or start another ticket from this skill.
+6. Return the outcome, branch and revision or local diff, evidence per criterion, checks skipped and remaining blockers. Include a PR URL only if one exists.

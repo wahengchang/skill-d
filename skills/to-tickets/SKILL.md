@@ -1,6 +1,6 @@
 ---
 name: to-tickets
-description: Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).
+description: "Split a spec, plan or discussion into local, independently verifiable tickets in .scratch/<feature>/issues/ with explicit dependencies."
 disable-model-invocation: true
 ---
 
@@ -8,13 +8,16 @@ disable-model-invocation: true
 
 Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+Resolve paths from the assigned project root in the current worktree (normally `git rev-parse --show-toplevel`), never from the installed skill. Verify the project before writing. If ambiguous, ask or return the missing target unattended. Create scratch directories only as needed. Keep scratch files untracked and redact sensitive data. Reject path traversal, escaping symlinks and tracked scratch destinations.
+
+Use a stable kebab-case feature slug, reserving `reports` and `handoffs` for shared output. Reuse the supplied feature directory or an unambiguous existing match. Keep unrelated features separate.
+Use local Markdown directly. No setup is needed. A supplied external issue is input only. Do not publish, assign, enqueue, implement, or change a tracker.
 
 ## Process
 
 ### 1. Gather context
 
-Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments.
+Prefer the supplied original and its acceptance criteria. Read the matching `.scratch/<feature>/spec.md` if present and existing tickets before editing. If an explicit source is unreadable, request its contents or an authorized snapshot. Never guess from a similarly named directory. For discussion-only work include enough original scope and checks to stand alone.
 
 ### 2. Explore the codebase (optional)
 
@@ -35,71 +38,35 @@ Break the work into **tracer bullet** tickets.
 
 </vertical-slice-rules>
 
-Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately.
+Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers is dependency-free. Execution still needs a separate assignment.
 
 **Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change (rename a column, retype a shared symbol) whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. When even the batches can't stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify ticket; green is promised only there.
 
-### 4. Quiz the user
+### 4. Check the breakdown
 
-Present the proposed breakdown as a numbered list. For each ticket, show:
+Show the title, delivered behaviour and blockers per ticket. Verify every acceptance criterion is covered, all local blocker IDs exist, and the graph has no cycles or self-dependencies. Split oversized slices. Report external prerequisites separately. Reuse prior decisions. Ask only about material ambiguities. Unattended, save independent work and report the pending questions without waiting.
 
-- **Title**: short descriptive name
-- **Blocked by**: which other tickets (if any) must complete first
-- **What it delivers**: the end-to-end behaviour this ticket makes work
+### 5. Save locally and stop
 
-Ask the user:
+Write one file per slice at `.scratch/<feature>/issues/<NN>-<slug>.md`. Start at 01 in dependency order on the first run. On subsequent runs match by stable ID and outcome, retain filenames, append new IDs above the existing maximum and preserve human notes, completed checks, status and evidence. Never renumber or delete tickets to reflect a changed order. Flag conflicting edits or ambiguous matches before changing those files.
 
-- Does the granularity feel right? (too coarse / too fine)
-- Are the blocking edges correct: does each ticket only depend on tickets that genuinely gate it?
-- Should any tickets be merged or split further?
+Use the following fields for each ticket. The local status is a planning note. It grants no execution rights.
 
-Iterate until the user approves the breakdown.
+```markdown
+# 01 — <deliverable>
 
-### 5. Publish the tickets to the configured tracker
+Source: <relative link to original spec or supplied source>
+Status: draft
+Blocked by: <ticket IDs or none>
+External prerequisites: <required result or none>
 
-Publish the approved tickets. **How** depends on the tracker `/setup-matt-pocock-skills` configured; the tickets are the same either way, only the shape of the blocking edges changes:
+## Behaviour
+<scope, exclusions and relevant constraints>
 
-- **Local files** → write one file per ticket under `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01` in dependency order (blockers first). Each file's "Blocked by" lists the numbers/titles it depends on. Use the per-ticket file template below: one ticket per file, never a single combined file.
-- **A real issue tracker (GitHub, Linear, …)** → publish one issue per ticket in dependency order (blockers first) so each ticket's blocking edges can reference real identifiers. Use the platform's native blocking relationship where it has one; otherwise set each ticket's "Blocked by" to the blocking issues. If the source was an existing issue, make each ticket its sub-issue (tracker doc's operation). Apply the `ready-for-agent` triage label unless instructed otherwise; the tickets are agent-grabbable by construction.
+## Acceptance
+- [ ] <criterion ID, observable result and verification>
 
-Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
+## Evidence and notes
+```
 
-Do NOT close or modify any parent issue.
-
-<local-ticket-template>
-
-# <NN>: <Ticket title>
-
-**What to build:** the end-to-end behaviour this ticket makes work, from the user's perspective, not a layer-by-layer implementation list.
-
-**Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)".
-
-**Status:** ready-for-agent
-
-- [ ] Acceptance criterion 1
-- [ ] Acceptance criterion 2
-
-</local-ticket-template>
-
-<issue-template>
-
-## Parent (optional)
-
-The parent issue's title followed by its reference on the tracker.
-
-## What to build
-
-The end-to-end behaviour this ticket makes work, from the user's perspective, not layer-by-layer implementation.
-
-## Acceptance criteria
-
-- [ ] Criterion 1
-- [ ] Criterion 2
-
-## Blocked by
-
-- A reference to each blocking ticket, or "None (can start immediately)". Omit this section when blockers were set as native edges.
-
-</issue-template>
-
-In either form, avoid specific file paths or code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
+Return the project-relative paths, dependency order, uncovered criteria and pending decisions. Preserve a supplied parent issue unchanged.

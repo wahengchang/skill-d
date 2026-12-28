@@ -1,12 +1,15 @@
 ---
 name: to-spec
-description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
+description: "Turn an agreed discussion into a local .scratch/<feature>/spec.md. Use for a feature spec before ticket breakdown."
 disable-model-invocation: true
 ---
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+Resolve paths from the assigned project root in the current worktree (normally `git rev-parse --show-toplevel`), never from the installed skill. Verify the project before writing. If ambiguous, ask or return the missing target unattended. Create scratch directories only as needed. Keep scratch files untracked and redact sensitive data. Reject path traversal, escaping symlinks and tracked scratch destinations.
+
+Use a stable kebab-case feature slug, reserving `reports` and `handoffs` for shared output. Reuse the supplied feature directory or an unambiguous existing match. Keep unrelated features separate.
+Write only `.scratch/<feature>/spec.md`. No setup, tracker access, issue creation or status changes are required. Read any prior spec, sibling `decisions.md` and supplied decisions first. Preserve original sources, human edits and settled decisions. Mark open questions and assumptions separately. Never promote a suggestion to a decision.
 
 ## Process
 
@@ -14,9 +17,9 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
 
-Check with the user that these seams match their expectations.
+Reuse test boundaries already agreed in the input. If a consequential choice is missing, list it under Open Questions. Unattended, return the specific blocker with a draft rather than waiting.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+3. Update the spec in place using the template below. Omit empty sections. Preserve explicit scope and exclusions. Include observable acceptance criteria and how to check them. If incoming changes contradict accepted requirements, retain both sources and flag the conflict. Report the project-relative path, unresolved decisions and next possible step. Stop before ticketing.
 
 <spec-template>
 
@@ -30,7 +33,7 @@ The solution to the problem, from the user's perspective.
 
 ## User Stories
 
-A LONG, numbered list of user stories. Each user story should be in the format of:
+Number the user stories needed to cover distinct behaviours. Use this format when helpful.
 
 1. As an <actor>, I want a <feature>, so that <benefit>
 
@@ -38,7 +41,9 @@ A LONG, numbered list of user stories. Each user story should be in the format o
 1. As a mobile bank customer, I want to see balance on my accounts, so that I can make better informed decisions about my spending
 </user-story-example>
 
-This list of user stories should be extremely extensive and cover all aspects of the feature.
+## Acceptance Criteria
+
+Give each observable behaviour a stable ID, expected result and way to verify it. Include relevant failure cases.
 
 ## Implementation Decisions
 
@@ -68,8 +73,12 @@ A list of testing decisions that were made. Include:
 
 A description of the things that are out of scope for this spec.
 
-## Further Notes
+## Decisions and sources
 
-Any further notes about the feature.
+Record the agreed choice, why it matters and a retrievable source. Redact secrets and private material.
+
+## Open Questions
+
+List each unresolved choice and which work depends on it.
 
 </spec-template>

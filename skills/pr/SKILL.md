@@ -9,6 +9,8 @@ metadata:
     url: "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md"
 ---
 
+Draft text for the caller. Follow any repository PR template and retain the fields below. Reference the assigned issue when provided. Never publish, modify tracker state or expose private scratch paths by implication. Use observed evidence only. Label unavailable comparisons, mocks and unverified behaviour.
+
 Use this template for writing the PR body:
 
 ```markdown
