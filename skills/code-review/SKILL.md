@@ -3,20 +3,24 @@ name: code-review
 description: "Review the assigned change against coding standards and the original requirements. Report each axis independently, including work in progress."
 ---
 
-Two-axis review of the changes since a fixed point the user supplies:
+Review one clearly identified change set along two axes:
 
 - **Standards**: does the code conform to this repo's documented coding standards?
 - **Spec**: does the code faithfully implement the originating issue / spec?
 
-Read-only. Use independent reviewers only when available and permitted. Otherwise perform two separate passes yourself and label the result a self-review. If independent review is required but unavailable, state that gap. No tracker setup is required.
+Read-only. Classify each reviewer by participation in the change under review. Someone who implemented any part performs a **self-review**. A reviewer who did not participate performs an **independent review**, even if working alone. If participation is unclear, report **unknown**. A fresh session or sub-agent alone proves neither independence nor participation. State any unmet independence requirement.
 
 ## Process
 
-### 1. Pin the fixed point
+### 1. Pin the review scope
 
-Use the supplied base SHA, branch, commit or merge base. For uncommitted work only, use HEAD. Resolve the exact base and record it. If the base is ambiguous, ask or report the blocker unattended. A review of committed work must include those commits.
+Choose one mode. Record the repository and exact revisions before starting either axis.
 
-Inspect `git diff <resolved-base>`, `git log <resolved-base>..HEAD --oneline` and `git ls-files --others --exclude-standard`. Inspect the relevant new files too. Exclude private `.scratch/` artefacts and unrelated changes from the review payload. Report empty diffs or an invalid base explicitly.
+- **PR** — Read the PR number, base SHA and head SHA together from the hosting service. Use `git diff <base-sha>...<head-sha>` for the merge-base-to-head change and `git log <base-sha>..<head-sha> --oneline` for commits. Read files and standards at the pinned head with `git show <head-sha>:<path>` or equivalent. Never substitute local HEAD, a merge commit, moving refs or workspace files. If objects or history are unavailable, use a complete host comparison for the same pinned revisions or report the gap. Recheck both SHAs before reporting. If either changed, label the result stale and re-review before claiming coverage of the current PR.
+- **Committed range** — Resolve the requested endpoints once. For a branch's contribution use the same three-dot comparison. For a direct comparison of two snapshots use `git diff <from-sha> <to-sha>`. Read files at the recorded endpoint.
+- **Local changes** — Only when explicitly requested, including an implementation step requesting a local review. Resolve the agreed starting commit (current HEAD for uncommitted work alone). Use `git diff <start-sha>` for the net change including staged and unstaged edits, plus `git ls-files --others --exclude-standard` for untracked files. Review relevant new files and record any included commits. Keep private `.scratch/` artefacts and unrelated edits out of the payload.
+
+If both PR and local review are requested, report them separately. If scope is ambiguous ask, or return the blocker unattended. Report empty diffs and invalid revisions explicitly.
 
 ### 2. Identify the spec source
 
@@ -24,7 +28,7 @@ Use the assigned original ticket, issue, spec, request or authorized snapshot an
 
 ### 3. Identify the standards sources
 
-Search the repo for every file that documents how code should be written. When `CODING_STANDARDS.md` or `CONTRIBUTING.md` exists, it must be on the list.
+Search the selected snapshot for files that document how code should be written. Include `CODING_STANDARDS.md` and `CONTRIBUTING.md` when present.
 
 On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below: a fixed set of Fowler code smells (_Refactoring_, ch.3) that applies even when a repo documents nothing. Two rules bind it:
 
@@ -48,23 +52,25 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 ### 4. Review each axis
 
-For authorized independent review use fresh contexts in parallel. Otherwise use the same checklists in separate passes. Share only the assigned diff and authorized evidence.
+Use the same scope and evidence for both checks. One reviewer can run two passes. When delegated review is authorized and available, the checks can run in parallel. Share only the assigned diff and authorized evidence.
 
-**Standards sub-agent prompt** should include:
+**Standards check**
 
-- The resolved base, scoped diff, new files and commit list.
-- The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
+- The selected mode, pinned scope, scoped diff and commit list.
+- The standards sources and the smell baseline from step 3.
 - The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces."
 
-**Spec sub-agent prompt** should include:
+**Spec check**
 
-- The resolved base, scoped diff, new files and commit list.
+- The same mode, pinned scope, scoped diff and commit list.
 - The path or fetched contents of the spec.
 - The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding."
 
 If the spec is missing, mark Spec unverified. Never report a passing Spec check without the source.
 
 ### 5. Aggregate
+
+Start with the scope and revisions reviewed. For each axis record reviewer participation and independence, then separately state whether the same reviewer covered both axes. Mark skipped checks as unverified. For example, a solo reviewer of another author's work can report “Standards and Spec independent, same reviewer.”
 
 Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
 

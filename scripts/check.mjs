@@ -35,6 +35,18 @@ function checkLinks(path, scope) {
   }
 }
 
+// Only enumerate a managed skill's contents. Other installed skills are independent.
+function fileList(dir) {
+  const files = []
+  for (const entry of readdirSync(dir, { recursive: true, withFileTypes: true })) {
+    if (entry.isDirectory()) continue
+    const path = join(entry.parentPath, entry.name)
+    assert(entry.isFile(), 'Unexpected non-file: ' + path)
+    files.push(relative(dir, path))
+  }
+  return files.sort()
+}
+
 checkLinks(join(root, 'README.md'), root)
 const dirs = readdirSync(source, {withFileTypes: true}).filter(d => d.isDirectory())
 assert.deepEqual(dirs.map(d => d.name).sort(), expected)
@@ -52,14 +64,24 @@ for (const name of expected) {
     assert(skill.includes('.scratch/') && skill.includes(outputs[name]), name + ' output path')
     assert(skill.includes('assigned project root'), name + ' project scope')
   }
-  for (const file of readdirSync(dir, {recursive: true})) {
+  const files = fileList(dir)
+  if (installed) {
+    const actual = fileList(join(installed, name))
+    const missing = files.filter(file => !actual.includes(file))
+    const extra = actual.filter(file => !files.includes(file))
+    assert(!missing.length && !extra.length,
+      name + ' file list differs: ' + JSON.stringify({ missing, extra }))
+  }
+  for (const file of files) {
     const path = join(dir, file)
-    if (!statSync(path).isFile()) continue
     if (file.endsWith('.md')) {
       checkLinks(path, dir)
       assert.doesNotMatch(read(path), /setup-matt-pocock-skills|\$TMPDIR|\/tmp\/|%TEMP%|OS temp directory/i, path)
     }
-    if (installed) assert.equal(read(join(installed, name, file)), read(path), name + '/' + file)
+    if (installed) {
+      assert(readFileSync(join(installed, name, file)).equals(readFileSync(path)),
+        'Content differs: ' + name + '/' + file)
+    }
     count++
   }
 }

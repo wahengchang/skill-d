@@ -12,7 +12,17 @@ npx skills add wahengchang/skill-d -g -a codex opencode --skill '*' --copy
 
 開發本機版本時，在本 repo 根目錄用 `npx skills add . -g -a codex opencode --skill '*' --copy`。同一台機器選一種來源。全域只涵蓋執行安裝的使用者環境。其他主機、帳號或隔離環境需要各自安裝。
 
-**從舊版升級**　安裝新版可能保留三個舊技能。確認清單裡的舊版來自本庫且沒有需要保留的本機修改後，按需移除。這不會搬動專案的舊草稿。
+## 舊指令已退役
+
+新版移除以下三個入口，沒有保留別名。更新既有提示詞或自動化時，依工作階段選擇對應技能。
+
+| 舊指令 | 新用法 | 交接重點 |
+| --- | --- | --- |
+| `draft-to-plan` | `grill-with-docs`，有需要再用 `handoff` | 決策記在 `decisions.md`，若須保留逐字問答請另行指定 |
+| `draft-to-work` | `to-spec` → `to-tickets` | 在 `.scratch/<feature>/` 產生規格和工單 |
+| `do-work` | `implement`，需要 PR 說明時用 `pr` | 沿用指定 worktree，推送與開 PR 由呼叫端交辦 |
+
+安裝新版可能保留已退役的全域副本。用 `npx skills list -g` 確認舊技能來自本庫，先保留需要的本機修改，再移除舊指令。既有草稿可繼續作為輸入，不會自動搬動。
 
 ```sh
 npx skills remove draft-to-plan draft-to-work do-work -g -a codex opencode
@@ -59,11 +69,12 @@ $implement 執行 .scratch/csv-export/issues/01-export.md，只做這一張，�
 
 - 交辦時指定技能名、工作目錄、原始需求或可讀快照、驗收條件與交付範圍。涉及 Git 時附基準版本。若有多個 repo，明確指出這次要寫哪一個。
 - 例如 `$implement 依附件中的原始工單與 spec 在目前 worktree 實作。無人值守，只交付 diff 和驗證證據。`
-- 缺少必要決策或原文時，回報缺口與可繼續的部分。無人值守時不等待互動。自我檢查和獨立審查分開標示。
+- 缺少必要決策或原文時，回報缺口與可繼續的部分。無人值守時不等待互動。
+- 審查 PR 時固定 base 和 head 的 SHA。只有明確要求本機審查才讀取未提交的變更。依審查者是否參與實作判定獨立性，另記兩項檢查是否由同一人完成。
 - `pr` 只草擬說明。派工、排程、狀態同步、推送與發布由呼叫端依任務授權處理。未內建 Bot 設定或跨專案自動化。
 
 ## 來源與檢查
 
 改自 [mattpocock/skills · 558baad](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills)。保留 [MIT 授權](LICENSE) 與 [PR 方法來源](skills/pr/CREDITS.md)。`grilling`、`handoff` 來自 productivity，其餘來自 engineering。各技能保留上游名稱與啟動設定。
 
-維護時可在 checkout 跑 `node scripts/check.mjs`。若要驗證全域副本與目前 checkout 一致，可跑 `node scripts/check.mjs "$HOME/.agents/skills"`。檢查不會執行安裝或修改專案。
+在 checkout 跑 `node scripts/check.mjs` 檢查來源，跑 `node --test scripts/check.test.mjs` 驗證安裝檢查。用 `node scripts/check.mjs "$HOME/.agents/skills"` 比對全域副本。檢查範圍只含本版 14 個技能，會回報各目錄內多出、缺少或內容不同的檔案。其他同層技能與退役入口不在比對範圍內，請另用 `npx skills list -g` 盤點。
