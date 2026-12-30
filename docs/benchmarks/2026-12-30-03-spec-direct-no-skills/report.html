@@ -1,0 +1,1272 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03｜規格直接開工，停用技能 · skill-d benchmark</title>
+<style>
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #192735;
+  background: #f3f6f8;
+  line-height: 1.55;
+  font-synthesis: none;
+}
+body { margin: 0; }
+main { max-width: 76rem; margin: auto; padding: 2.5rem clamp(1rem, 4vw, 3rem) 4rem; }
+h1 { font-size: clamp(1.75rem, 4vw, 2.65rem); line-height: 1.2; margin: 1.5rem 0 .65rem; letter-spacing: -.035em; }
+h2 { font-size: 1.25rem; margin: 0 0 .5rem; }
+h3 { font-size: 1.03rem; }
+p { margin: .55rem 0 .9rem; }
+a { color: #075773; text-underline-offset: .17em; }
+section { margin-top: 1.35rem; padding: clamp(.9rem, 2.5vw, 1.5rem); border: 1px solid #d3dfe5; border-radius: .65rem; background: #fff; }
+nav { display: flex; gap: .5rem 1.15rem; flex-wrap: wrap; }
+.controls { display: flex; align-items: center; justify-content: space-between; gap: .7rem; flex-wrap: wrap; margin-top: 1.2rem; }
+.controls p { margin: 0; max-width: 52rem; }
+button { font: inherit; color: inherit; cursor: pointer; }
+#reset-layout { background: #fff; border: 1px solid #829eac; border-radius: .35rem; padding: .32rem .72rem; }
+:focus-visible { outline: 2px solid #075773; outline-offset: 2px; }
+.scroll { max-width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+caption { text-align: left; padding: .35rem 0; color: #435b68; }
+th, td { padding: .48rem .65rem; border-bottom: 1px solid #dce6eb; text-align: left; vertical-align: top; }
+thead { background: #e8f0f4; }
+thead button { border: 0; background: transparent; padding: 0; text-align: left; font-weight: 700; white-space: nowrap; }
+th[draggable] { cursor: grab; }
+th[data-drop] { background: #afdbe5; }
+th[aria-sort="ascending"], th[aria-sort="descending"] { background: #d3e9ef; }
+.score, .metric { white-space: nowrap; }
+.score span, .metric span { display: block; color: #435b68; font-size: .87em; }
+.rank { color: #126050; }
+summary { cursor: pointer; color: #075773; font-weight: 650; }
+details + details { margin-top: .55rem; }
+details[open] { padding-bottom: .75rem; }
+details section { margin-top: .65rem; padding: .85rem; }
+details:target { outline: 2px solid #075773; outline-offset: 4px; }
+.stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .8rem; }
+code { font-size: .9em; overflow-wrap: anywhere; }
+.touch-grip { display: none; }
+.touch-help { display: none; }
+@media (any-pointer: coarse) {
+  .touch-help { display: inline; }
+  table[data-interactive] thead button { white-space: normal; }
+  .touch-grip {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: .2rem 0 -.25rem;
+    border: 1px solid #829eac;
+    border-radius: .35rem;
+    color: #254d60;
+    touch-action: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  th[data-touch-moving] .touch-grip { background: #afdbe5; }
+}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="歸檔連結">
+<a href="../README.md">歸檔索引</a><a href="plan.md">計畫摘錄</a><a href="results.json">結果 JSON</a>
+<a href="evidence.zip">證據 ZIP</a><a href="SHA256SUMS">SHA-256</a><a href="#cases">逐案例來源</a><a href="#comparison">186 配對比較</a>
+</nav>
+<h1>03｜規格直接開工，停用技能</h1>
+<p>15 筆有效結果、30 次匿名驗收與 650 筆逐測例紀錄。首版和終版各有 6 / 15 筆全數通過，成功率皆為 40.0%。</p>
+<div class="controls">
+<p>按逐題欄名排序，再按一次反轉。拖曳欄名可同步移動三張逐題表的欄位，也可在欄名按 Alt + ← 或 →。<span class="touch-help">觸控時拖曳欄名下的 ⠿ 把手。從表格其他位置滑動可水平捲動。</span></p>
+<button id="reset-layout" type="button">重設欄位和排序</button>
+</div>
+<section><h2>02 · expression-editor</h2><div class="scroll">
+<table data-interactive data-subject="02"><caption>同題最低基準為 40,108 token（100%）與 109.1 秒（1.00×）。</caption>
+<thead>
+<tr><th scope="col" data-col="group" draggable="true"><button type="button">組合<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="tokenPct" draggable="true"><button type="button">Token %<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="seconds" draggable="true"><button type="button">交付時間<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="final" draggable="true"><button type="button">終版成功<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="first" draggable="true"><button type="button">首版成功<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="tokens" draggable="true"><button type="button">總 token<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="rework" draggable="true"><button type="button">返工<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th></tr></thead>
+<tbody>
+<tr data-result="191-02-HLM"><td class="metric" data-col="group" data-value="HLM"><a href="#case-191-02-HLM">HLM</a></td><td class="metric" data-col="tokenPct" data-value="14.260047870748977">1426.0%</td><td class="metric" data-col="seconds" data-value="790.353">790.4 秒<span>7.24×</span></td><td class="score" data-col="final" data-value="1.0">8 / 8<span>100.0%</span></td><td class="score" data-col="first" data-value="1.0">8 / 8<span>100.0%</span></td><td class="metric" data-col="tokens" data-value="571942">571,942</td><td class="metric" data-col="rework" data-value="1">有</td></tr>
+<tr data-result="191-02-MMM"><td class="metric" data-col="group" data-value="MMM"><a href="#case-191-02-MMM">MMM</a></td><td class="metric" data-col="tokenPct" data-value="38.0524334297397">3805.2%</td><td class="metric" data-col="seconds" data-value="1601.843">1,601.8 秒<span>14.68×</span></td><td class="score" data-col="final" data-value="0.875">7 / 8<span>87.5%</span></td><td class="score" data-col="first" data-value="0.875">7 / 8<span>87.5%</span></td><td class="metric" data-col="tokens" data-value="1526207">1,526,207</td><td class="metric" data-col="rework" data-value="1">有</td></tr>
+<tr data-result="191-02-LLL"><td class="metric" data-col="group" data-value="LLL"><a href="#case-191-02-LLL">LLL</a></td><td class="metric rank" data-col="tokenPct" data-value="1.0">100.0%</td><td class="metric rank" data-col="seconds" data-value="109.113">109.1 秒<span>1.00×</span></td><td class="score" data-col="final" data-value="1.0">8 / 8<span>100.0%</span></td><td class="score" data-col="first" data-value="1.0">8 / 8<span>100.0%</span></td><td class="metric" data-col="tokens" data-value="40108">40,108</td><td class="metric" data-col="rework" data-value="0">無</td></tr>
+<tr data-result="191-02-LLH"><td class="metric" data-col="group" data-value="LLH"><a href="#case-191-02-LLH">LLH</a></td><td class="metric" data-col="tokenPct" data-value="3.37765533060736">337.8%</td><td class="metric" data-col="seconds" data-value="264.678">264.7 秒<span>2.43×</span></td><td class="score" data-col="final" data-value="0.625">5 / 8<span>62.5%</span></td><td class="score" data-col="first" data-value="1.0">8 / 8<span>100.0%</span></td><td class="metric" data-col="tokens" data-value="135471">135,471</td><td class="metric" data-col="rework" data-value="1">有</td></tr>
+<tr data-result="191-02-MLH"><td class="metric" data-col="group" data-value="MLH"><a href="#case-191-02-MLH">MLH</a></td><td class="metric" data-col="tokenPct" data-value="8.98404308367408">898.4%</td><td class="metric" data-col="seconds" data-value="662.059">662.1 秒<span>6.07×</span></td><td class="score" data-col="final" data-value="1.0">8 / 8<span>100.0%</span></td><td class="score" data-col="first" data-value="0.0">0 / 8<span>0.0%</span></td><td class="metric" data-col="tokens" data-value="360332">360,332</td><td class="metric" data-col="rework" data-value="1">有</td></tr></tbody></table></div></section>
+<section><h2>11 · log-summary-date-ranges</h2><div class="scroll">
+<table data-interactive data-subject="11"><caption>同題最低基準為 33,378 token（100%）與 94.7 秒（1.00×）。</caption>
+<thead>
+<tr><th scope="col" data-col="group" draggable="true"><button type="button">組合<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="tokenPct" draggable="true"><button type="button">Token %<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="seconds" draggable="true"><button type="button">交付時間<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="final" draggable="true"><button type="button">終版成功<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="first" draggable="true"><button type="button">首版成功<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="tokens" draggable="true"><button type="button">總 token<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="rework" draggable="true"><button type="button">返工<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th></tr></thead>
+<tbody>
+<tr data-result="191-11-HLM"><td class="metric" data-col="group" data-value="HLM"><a href="#case-191-11-HLM">HLM</a></td><td class="metric" data-col="tokenPct" data-value="1.4810653724009828">148.1%</td><td class="metric" data-col="seconds" data-value="127.165">127.2 秒<span>1.34×</span></td><td class="score" data-col="final" data-value="1.0">2 / 2<span>100.0%</span></td><td class="score" data-col="first" data-value="1.0">2 / 2<span>100.0%</span></td><td class="metric" data-col="tokens" data-value="49435">49,435</td><td class="metric" data-col="rework" data-value="0">無</td></tr>
+<tr data-result="191-11-MMM"><td class="metric" data-col="group" data-value="MMM"><a href="#case-191-11-MMM">MMM</a></td><td class="metric" data-col="tokenPct" data-value="3.0659416382048055">306.6%</td><td class="metric" data-col="seconds" data-value="178.528">178.5 秒<span>1.89×</span></td><td class="score" data-col="final" data-value="1.0">2 / 2<span>100.0%</span></td><td class="score" data-col="first" data-value="1.0">2 / 2<span>100.0%</span></td><td class="metric" data-col="tokens" data-value="102335">102,335</td><td class="metric" data-col="rework" data-value="0">無</td></tr>
+<tr data-result="191-11-LLL"><td class="metric" data-col="group" data-value="LLL"><a href="#case-191-11-LLL">LLL</a></td><td class="metric" data-col="tokenPct" data-value="1.4614117083108635">146.1%</td><td class="metric rank" data-col="seconds" data-value="94.66">94.7 秒<span>1.00×</span></td><td class="score" data-col="final" data-value="0.5">1 / 2<span>50.0%</span></td><td class="score" data-col="first" data-value="0.5">1 / 2<span>50.0%</span></td><td class="metric" data-col="tokens" data-value="48779">48,779</td><td class="metric" data-col="rework" data-value="0">無</td></tr>
+<tr data-result="191-11-LLH"><td class="metric" data-col="group" data-value="LLH"><a href="#case-191-11-LLH">LLH</a></td><td class="metric rank" data-col="tokenPct" data-value="1.0">100.0%</td><td class="metric" data-col="seconds" data-value="113.596">113.6 秒<span>1.20×</span></td><td class="score" data-col="final" data-value="0.5">1 / 2<span>50.0%</span></td><td class="score" data-col="first" data-value="0.5">1 / 2<span>50.0%</span></td><td class="metric" data-col="tokens" data-value="33378">33,378</td><td class="metric" data-col="rework" data-value="0">無</td></tr>
+<tr data-result="191-11-MLH"><td class="metric" data-col="group" data-value="MLH"><a href="#case-191-11-MLH">MLH</a></td><td class="metric" data-col="tokenPct" data-value="1.4161423692252382">141.6%</td><td class="metric" data-col="seconds" data-value="109.71">109.7 秒<span>1.16×</span></td><td class="score" data-col="final" data-value="1.0">2 / 2<span>100.0%</span></td><td class="score" data-col="first" data-value="1.0">2 / 2<span>100.0%</span></td><td class="metric" data-col="tokens" data-value="47268">47,268</td><td class="metric" data-col="rework" data-value="0">無</td></tr></tbody></table></div></section>
+<section><h2>21 · Forth</h2><div class="scroll">
+<table data-interactive data-subject="21"><caption>同題最低基準為 38,198 token（100%）與 107.5 秒（1.00×）。</caption>
+<thead>
+<tr><th scope="col" data-col="group" draggable="true"><button type="button">組合<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="tokenPct" draggable="true"><button type="button">Token %<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="seconds" draggable="true"><button type="button">交付時間<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="final" draggable="true"><button type="button">終版成功<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="first" draggable="true"><button type="button">首版成功<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="tokens" draggable="true"><button type="button">總 token<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="rework" draggable="true"><button type="button">返工<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th></tr></thead>
+<tbody>
+<tr data-result="191-21-HLM"><td class="metric" data-col="group" data-value="HLM"><a href="#case-191-21-HLM">HLM</a></td><td class="metric" data-col="tokenPct" data-value="4.644326928111419">464.4%</td><td class="metric" data-col="seconds" data-value="320.45">320.4 秒<span>2.98×</span></td><td class="score" data-col="final" data-value="0.8545454545454545">47 / 55<span>85.5%</span></td><td class="score" data-col="first" data-value="0.8545454545454545">47 / 55<span>85.5%</span></td><td class="metric" data-col="tokens" data-value="177404">177,404</td><td class="metric" data-col="rework" data-value="1">有</td></tr>
+<tr data-result="191-21-MMM"><td class="metric" data-col="group" data-value="MMM"><a href="#case-191-21-MMM">MMM</a></td><td class="metric" data-col="tokenPct" data-value="5.806455835384051">580.6%</td><td class="metric" data-col="seconds" data-value="400.453">400.5 秒<span>3.73×</span></td><td class="score" data-col="final" data-value="0.7090909090909091">39 / 55<span>70.9%</span></td><td class="score" data-col="first" data-value="0.7090909090909091">39 / 55<span>70.9%</span></td><td class="metric" data-col="tokens" data-value="221795">221,795</td><td class="metric" data-col="rework" data-value="1">有</td></tr>
+<tr data-result="191-21-LLL"><td class="metric" data-col="group" data-value="LLL"><a href="#case-191-21-LLL">LLL</a></td><td class="metric rank" data-col="tokenPct" data-value="1.0">100.0%</td><td class="metric rank" data-col="seconds" data-value="107.472">107.5 秒<span>1.00×</span></td><td class="score" data-col="final" data-value="0.6363636363636364">35 / 55<span>63.6%</span></td><td class="score" data-col="first" data-value="0.6363636363636364">35 / 55<span>63.6%</span></td><td class="metric" data-col="tokens" data-value="38198">38,198</td><td class="metric" data-col="rework" data-value="0">無</td></tr>
+<tr data-result="191-21-LLH"><td class="metric" data-col="group" data-value="LLH"><a href="#case-191-21-LLH">LLH</a></td><td class="metric" data-col="tokenPct" data-value="2.2296717105607624">223.0%</td><td class="metric" data-col="seconds" data-value="187.626">187.6 秒<span>1.75×</span></td><td class="score" data-col="final" data-value="0.6909090909090909">38 / 55<span>69.1%</span></td><td class="score" data-col="first" data-value="0.6545454545454545">36 / 55<span>65.5%</span></td><td class="metric" data-col="tokens" data-value="85169">85,169</td><td class="metric" data-col="rework" data-value="1">有</td></tr>
+<tr data-result="191-21-MLH"><td class="metric" data-col="group" data-value="MLH"><a href="#case-191-21-MLH">MLH</a></td><td class="metric" data-col="tokenPct" data-value="2.3924027435991415">239.2%</td><td class="metric" data-col="seconds" data-value="236.287">236.3 秒<span>2.20×</span></td><td class="score" data-col="final" data-value="0.8545454545454545">47 / 55<span>85.5%</span></td><td class="score" data-col="first" data-value="0.8545454545454545">47 / 55<span>85.5%</span></td><td class="metric" data-col="tokens" data-value="91385">91,385</td><td class="metric" data-col="rework" data-value="0">無</td></tr></tbody></table></div></section>
+<section><h2>組合總覽</h2><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">組合</th><th scope="col">終版成功數與成功率</th><th scope="col">總 token</th><th scope="col">每通過一題的 token</th></tr></thead>
+<tbody>
+<tr><td>HLM</td><td><div class="score">2 / 3<span>66.7%</span></div></td><td>798,781</td><td>399,390.5</td></tr>
+<tr><td>MMM</td><td><div class="score">1 / 3<span>33.3%</span></div></td><td>1,850,337</td><td>1,850,337.0</td></tr>
+<tr><td>LLL</td><td><div class="score">1 / 3<span>33.3%</span></div></td><td>127,085</td><td>127,085.0</td></tr>
+<tr><td>LLH</td><td><div class="score">0 / 3<span>0.0%</span></div></td><td>254,018</td><td>不適用</td></tr>
+<tr><td>MLH</td><td><div class="score">2 / 3<span>66.7%</span></div></td><td>498,985</td><td>249,492.5</td></tr></tbody></table></div><p>每通過一題的 token 以該組全部有效試跑的總 token 除以終版全數通過的題數。</p></section>
+<section id="comparison"><h2>與 186 有技能直接規格配對</h2><p>以同題同配置配對，差值為 191 減 186。每題每配置各執行一次。「全部」逐例成功率合併三題的測例，Forth 的分母最大。</p><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">題目</th><th scope="col">版本</th><th scope="col">配對數</th><th scope="col">186 測例成功</th><th scope="col">191 測例成功</th><th scope="col">成功率差（百分點）</th><th scope="col">186 全過組數</th><th scope="col">191 全過組數</th></tr></thead>
+<tbody>
+<tr><td>02</td><td>首版</td><td>5</td><td><div class="score">40 / 40<span>100.0%</span></div></td><td><div class="score">31 / 40<span>77.5%</span></div></td><td>-22.5</td><td><div class="score">5 / 5<span>100.0%</span></div></td><td><div class="score">3 / 5<span>60.0%</span></div></td></tr>
+<tr><td>02</td><td>終版</td><td>5</td><td><div class="score">35 / 40<span>87.5%</span></div></td><td><div class="score">36 / 40<span>90.0%</span></div></td><td>+2.5</td><td><div class="score">4 / 5<span>80.0%</span></div></td><td><div class="score">3 / 5<span>60.0%</span></div></td></tr>
+<tr><td>11</td><td>首版</td><td>5</td><td><div class="score">10 / 10<span>100.0%</span></div></td><td><div class="score">8 / 10<span>80.0%</span></div></td><td>-20.0</td><td><div class="score">5 / 5<span>100.0%</span></div></td><td><div class="score">3 / 5<span>60.0%</span></div></td></tr>
+<tr><td>11</td><td>終版</td><td>5</td><td><div class="score">10 / 10<span>100.0%</span></div></td><td><div class="score">8 / 10<span>80.0%</span></div></td><td>-20.0</td><td><div class="score">5 / 5<span>100.0%</span></div></td><td><div class="score">3 / 5<span>60.0%</span></div></td></tr>
+<tr><td>21</td><td>首版</td><td>5</td><td><div class="score">192 / 275<span>69.8%</span></div></td><td><div class="score">204 / 275<span>74.2%</span></div></td><td>+4.4</td><td><div class="score">0 / 5<span>0.0%</span></div></td><td><div class="score">0 / 5<span>0.0%</span></div></td></tr>
+<tr><td>21</td><td>終版</td><td>5</td><td><div class="score">192 / 275<span>69.8%</span></div></td><td><div class="score">206 / 275<span>74.9%</span></div></td><td>+5.1</td><td><div class="score">0 / 5<span>0.0%</span></div></td><td><div class="score">0 / 5<span>0.0%</span></div></td></tr>
+<tr><td>全部</td><td>首版</td><td>15</td><td><div class="score">242 / 325<span>74.5%</span></div></td><td><div class="score">243 / 325<span>74.8%</span></div></td><td>+0.3</td><td><div class="score">10 / 15<span>66.7%</span></div></td><td><div class="score">6 / 15<span>40.0%</span></div></td></tr>
+<tr><td>全部</td><td>終版</td><td>15</td><td><div class="score">237 / 325<span>72.9%</span></div></td><td><div class="score">250 / 325<span>76.9%</span></div></td><td>+4.0</td><td><div class="score">9 / 15<span>60.0%</span></div></td><td><div class="score">6 / 15<span>40.0%</span></div></td></tr></tbody></table></div><h3>配對總用量</h3><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">條件</th><th scope="col">總 token</th><th scope="col">交付秒數合計</th><th scope="col">返工組數</th></tr></thead>
+<tbody>
+<tr><td>186 有技能</td><td>5,355,847</td><td>4,525.075</td><td>9</td></tr>
+<tr><td>191 無技能</td><td>3,529,206</td><td>5,303.993</td><td>7</td></tr></tbody></table></div><h3>同題同配置差值</h3><p>兩輪各自使用各條件的同題最低量作為逐題基準。下表的 191／186 比值使用同一配對的實際總 token 和交付秒數。展開 191 案例可比較兩輪的逐測例判定。</p><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">題目與組合</th><th scope="col">總 token 差</th><th scope="col">Token 191／186</th><th scope="col">交付秒差</th><th scope="col">交付時間 191／186</th><th scope="col">首版成功率／失敗率差（百分點）</th><th scope="col">終版成功率／失敗率差（百分點）</th><th scope="col">規劃 token 差</th><th scope="col">實作 token 差</th><th scope="col">審查 token 差</th><th scope="col">返工差</th></tr></thead>
+<tbody>
+<tr><td><a href="#case-191-02-HLM">02 · HLM</a> · <a href="../2026-12-30-02-spec-direct/report.html#case-186-02-HLM">186</a></td><td>+569</td><td>1.00×</td><td>+239.262</td><td>1.43×</td><td>+0.0 / +0.0</td><td>+0.0 / +0.0</td><td>+201,149</td><td>-135,541</td><td>-65,039</td><td>+0</td></tr>
+<tr><td><a href="#case-191-02-MMM">02 · MMM</a> · <a href="../2026-12-30-02-spec-direct/report.html#case-186-02-MMM">186</a></td><td>-170,071</td><td>0.90×</td><td>+700.303</td><td>1.78×</td><td>-12.5 / +12.5</td><td>-12.5 / +12.5</td><td>+145,128</td><td>-555,589</td><td>+240,390</td><td>+0</td></tr>
+<tr><td><a href="#case-191-02-LLL">02 · LLL</a> · <a href="../2026-12-30-02-spec-direct/report.html#case-186-02-LLL">186</a></td><td>-165,101</td><td>0.20×</td><td>-86.655</td><td>0.56×</td><td>+0.0 / +0.0</td><td>+0.0 / +0.0</td><td>-6,501</td><td>-136,610</td><td>-21,990</td><td>-1</td></tr>
+<tr><td><a href="#case-191-02-LLH">02 · LLH</a> · <a href="../2026-12-30-02-spec-direct/report.html#case-186-02-LLH">186</a></td><td>-154,832</td><td>0.47×</td><td>-19.185</td><td>0.93×</td><td>+0.0 / +0.0</td><td>+25.0 / -25.0</td><td>-1,424</td><td>-73,469</td><td>-79,939</td><td>+0</td></tr>
+<tr><td><a href="#case-191-02-MLH">02 · MLH</a> · <a href="../2026-12-30-02-spec-direct/report.html#case-186-02-MLH">186</a></td><td>-270,089</td><td>0.57×</td><td>+174.612</td><td>1.36×</td><td>-100.0 / +100.0</td><td>+0.0 / +0.0</td><td>+170,260</td><td>-357,469</td><td>-82,880</td><td>+0</td></tr>
+<tr><td><a href="#case-191-11-LLL">11 · LLL</a> · <a href="../2026-12-30-02-spec-direct/report.html#case-186-11-LLL">186</a></td><td>-23,423</td><td>0.68×</td><td>-6.520</td><td>0.94×</td><td>-50.0 / +50.0</td><td>-50.0 / +50.0</td><td>+8,222</td><td>-9,046</td><td>-22,599</td><td>+0</td></tr>
+<tr><td><a href="#case-191-11-LLH">11 · LLH</a> · <a href="../2026-12-30-02-spec-direct/report.html#case-186-11-LLH">186</a></td><td>-63,307</td><td>0.35×</td><td>-13.796</td><td>0.89×</td><td>-50.0 / +50.0</td><td>-50.0 / +50.0</td><td>-886</td><td>-47,319</td><td>-15,102</td><td>+0</td></tr>
+<tr><td><a href="#case-191-11-MLH">11 · MLH</a> · <a href="../2026-12-30-02-spec-direct/report.html#case-186-11-MLH">186</a></td><td>-224,223</td><td>0.17×</td><td>-136.107</td><td>0.45×</td><td>+0.0 / +0.0</td><td>+0.0 / +0.0</td><td>+12,022</td><td>-118,834</td><td>-117,411</td><td>-1</td></tr>
+<tr><td><a href="#case-191-11-HLM">11 · HLM</a> · <a href="../2026-12-30-02-spec-direct/report.html#case-186-11-HLM">186</a></td><td>-332,824</td><td>0.13×</td><td>-240.735</td><td>0.35×</td><td>+0.0 / +0.0</td><td>+0.0 / +0.0</td><td>+929</td><td>-221,324</td><td>-112,429</td><td>-1</td></tr>
+<tr><td><a href="#case-191-11-MMM">11 · MMM</a> · <a href="../2026-12-30-02-spec-direct/report.html#case-186-11-MMM">186</a></td><td>-107,146</td><td>0.49×</td><td>-56.049</td><td>0.76×</td><td>+0.0 / +0.0</td><td>+0.0 / +0.0</td><td>+12,407</td><td>-101,288</td><td>-18,265</td><td>+0</td></tr>
+<tr><td><a href="#case-191-21-MLH">21 · MLH</a> · <a href="../2026-12-30-02-spec-direct/report.html#case-186-21-MLH">186</a></td><td>+5,546</td><td>1.06×</td><td>+73.678</td><td>1.45×</td><td>+18.2 / -18.2</td><td>+18.2 / -18.2</td><td>+41,451</td><td>-18,045</td><td>-17,860</td><td>+0</td></tr>
+<tr><td><a href="#case-191-21-HLM">21 · HLM</a> · <a href="../2026-12-30-02-spec-direct/report.html#case-186-21-HLM">186</a></td><td>-12,656</td><td>0.93×</td><td>+67.320</td><td>1.27×</td><td>+21.8 / -21.8</td><td>+21.8 / -21.8</td><td>+48,650</td><td>-35,450</td><td>-25,856</td><td>+0</td></tr>
+<tr><td><a href="#case-191-21-MMM">21 · MMM</a> · <a href="../2026-12-30-02-spec-direct/report.html#case-186-21-MMM">186</a></td><td>-297,934</td><td>0.43×</td><td>+12.201</td><td>1.03×</td><td>-14.5 / +14.5</td><td>-14.5 / +14.5</td><td>+20,699</td><td>-284,217</td><td>-34,416</td><td>+0</td></tr>
+<tr><td><a href="#case-191-21-LLL">21 · LLL</a> · <a href="../2026-12-30-02-spec-direct/report.html#case-186-21-LLL">186</a></td><td>-22,631</td><td>0.63×</td><td>+7.130</td><td>1.07×</td><td>+1.8 / -1.8</td><td>+1.8 / -1.8</td><td>+9,744</td><td>-27,333</td><td>-5,042</td><td>+0</td></tr>
+<tr><td><a href="#case-191-21-LLH">21 · LLH</a> · <a href="../2026-12-30-02-spec-direct/report.html#case-186-21-LLH">186</a></td><td>+11,481</td><td>1.16×</td><td>+63.459</td><td>1.51×</td><td>-5.5 / +5.5</td><td>-1.8 / +1.8</td><td>+3,793</td><td>-22,096</td><td>+29,784</td><td>+1</td></tr></tbody></table></div></section>
+<section><h2>環境事件</h2><ul><li>前兩次隔離檢查在模型回合開始前分別發現預設連接器與內建技能。修正隔離後，HLM 冒煙交接耗用 15,867 token、86.346 秒，另計於正式樣本之外。</li><li>驗收環境在前置校驗與題 02 正式評分各遇一次本機容量門檻，容量恢復後接續。題 02 首次匿名匯入也曾被來源目錄預檢拒絕，改用僅放候選封包的暫存目錄後通過。</li><li>模型完成交付並封存兩版後，正式匯出逾時。從原磁碟檢查點取回首版及終版，核對兩份封包的 SHA-256，再接續兩次匿名驗收。恢復沒有增加模型 token。</li></ul><p>02 MMM 原角色交付 1,601.843 秒。封存至中止 90.351 秒，中止至檢查點恢復 184.421 秒，候選轉移 2.798 秒。各段口徑及來源指紋見 <a href="evidence.zip">公開證據 ZIP</a> 的 <code>environment.json</code>。</p></section>
+<section id="cases"><h2>逐案例與證據來源</h2><p>公開證據保存首版與終版驗收範圍、候選摘要、封存指紋、評分器判定和逐測例映射。完整原件依 Orca 工單 191 留存。</p><ul><li>02。C01–C05 為原版瀏覽器測例順序，C06–C08 依序為游標插入、取代選取、失焦追加。</li><li>11。C01 為輸出存在，C02 為輸出結構與計數。</li><li>21。依固定版本 Forth 評分套件的測例順序。</li></ul>
+<details id="case-191-02-HLM"><summary>02 · HLM · 工單 191</summary><p><a href="../2026-12-30-02-spec-direct/report.html#case-186-02-HLM">186 對照案例</a></p><p>規格直接交付，停用技能。驗收範圍為 瀏覽器編輯器的工具列操作與編輯焦點／選取行為。</p><p>首版與返工後終版各有獨立評分。交付完成。 公開 ZIP 內的紀錄為 <code>cases/191-02-HLM.json</code>。</p><p>端到端耗時 827.9 秒。</p><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">角色</th><th scope="col">模型</th><th scope="col">推理</th><th scope="col">總 token</th><th scope="col">角色秒數</th></tr></thead>
+<tbody>
+<tr><td>規劃</td><td>gpt-6.3-astra</td><td>high</td><td>218,497</td><td>422.4</td></tr>
+<tr><td>實作</td><td>gpt-6-luna</td><td>medium</td><td>107,397</td><td>80.5</td></tr>
+<tr><td>審查</td><td>gpt-6.2-sol</td><td>high</td><td>246,048</td><td>275.6</td></tr></tbody></table></div><div class="stages">
+<section><h3>首版</h3><p>191 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">8 / 8<span>100.0%</span>，失敗 0 / 8</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-02-HLM/first/original.json</code>、<code>grader-output/191-02-HLM/first/focus.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">8 / 8<span>100.0%</span></div><p>候選封存 SHA-256 <code>6cdfcf97b7b6449fe89798d77d6685285f96f35810b865343402a6516dbf91e4</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名Playwright 評分，含原版與焦點／選取及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>02-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C02</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C03</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C04</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C05</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C06</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C07</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C08</td><td>通過</td><td>通過</td></tr></tbody></table></div></section>
+<section><h3>終版</h3><p>191 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">8 / 8<span>100.0%</span>，失敗 0 / 8</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-02-HLM/final/original.json</code>、<code>grader-output/191-02-HLM/final/focus.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">8 / 8<span>100.0%</span></div><p>候選封存 SHA-256 <code>bcadd96e2b63dd42e642c2cbba22afc9b7969609f8c22009f36849e797ca9d6f</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名Playwright 評分，含原版與焦點／選取及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>02-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C02</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C03</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C04</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C05</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C06</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C07</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C08</td><td>通過</td><td>通過</td></tr></tbody></table></div></section></div></details>
+<details id="case-191-02-MMM"><summary>02 · MMM · 工單 191</summary><p><a href="../2026-12-30-02-spec-direct/report.html#case-186-02-MMM">186 對照案例</a></p><p>規格直接交付，停用技能。驗收範圍為 瀏覽器編輯器的工具列操作與編輯焦點／選取行為。</p><p>首版與返工後終版各有獨立評分。最後審查仍要求修正。 公開 ZIP 內的紀錄為 <code>cases/191-02-MMM.json</code>。</p><p>端到端耗時 1,903.5 秒。</p><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">角色</th><th scope="col">模型</th><th scope="col">推理</th><th scope="col">總 token</th><th scope="col">角色秒數</th></tr></thead>
+<tbody>
+<tr><td>規劃</td><td>gpt-6.2-sol</td><td>high</td><td>163,206</td><td>420.1</td></tr>
+<tr><td>實作</td><td>gpt-6.2-sol</td><td>high</td><td>587,653</td><td>539.4</td></tr>
+<tr><td>審查</td><td>gpt-6.2-sol</td><td>high</td><td>775,348</td><td>622.4</td></tr></tbody></table></div><div class="stages">
+<section><h3>首版</h3><p>191 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">7 / 8<span>87.5%</span>，失敗 1 / 8</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-02-MMM/first/original.json</code>、<code>grader-output/191-02-MMM/first/focus.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">8 / 8<span>100.0%</span></div><p>候選封存 SHA-256 <code>407eaaf156140cf681091b008263720399ac63a9847d9e0aa807f4eaa3dea1d2</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名Playwright 評分，含原版與焦點／選取及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>02-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C02</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C03</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C04</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C05</td><td>失敗</td><td>通過</td></tr>
+<tr><td>02-C06</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C07</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C08</td><td>通過</td><td>通過</td></tr></tbody></table></div></section>
+<section><h3>終版</h3><p>191 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">7 / 8<span>87.5%</span>，失敗 1 / 8</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-02-MMM/final/original.json</code>、<code>grader-output/191-02-MMM/final/focus.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">8 / 8<span>100.0%</span></div><p>候選封存 SHA-256 <code>601712a51362c88b68ebb90b42f82dab64a0fde1ab797ec6d2496eeea2ad2cac</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名Playwright 評分，含原版與焦點／選取及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>02-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C02</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C03</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C04</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C05</td><td>失敗</td><td>通過</td></tr>
+<tr><td>02-C06</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C07</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C08</td><td>通過</td><td>通過</td></tr></tbody></table></div></section></div></details>
+<details id="case-191-02-LLL"><summary>02 · LLL · 工單 191</summary><p><a href="../2026-12-30-02-spec-direct/report.html#case-186-02-LLL">186 對照案例</a></p><p>規格直接交付，停用技能。驗收範圍為 瀏覽器編輯器的工具列操作與編輯焦點／選取行為。</p><p>無返工，首版與終版各有獨立評分。交付完成。 公開 ZIP 內的紀錄為 <code>cases/191-02-LLL.json</code>。</p><p>端到端耗時 139.6 秒。</p><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">角色</th><th scope="col">模型</th><th scope="col">推理</th><th scope="col">總 token</th><th scope="col">角色秒數</th></tr></thead>
+<tbody>
+<tr><td>規劃</td><td>gpt-6-luna</td><td>medium</td><td>10,898</td><td>37.1</td></tr>
+<tr><td>實作</td><td>gpt-6-luna</td><td>medium</td><td>16,736</td><td>44.2</td></tr>
+<tr><td>審查</td><td>gpt-6-luna</td><td>medium</td><td>12,474</td><td>18.7</td></tr></tbody></table></div><div class="stages">
+<section><h3>首版</h3><p>191 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">8 / 8<span>100.0%</span>，失敗 0 / 8</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-02-LLL/first/original.json</code>、<code>grader-output/191-02-LLL/first/focus.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">8 / 8<span>100.0%</span></div><p>候選封存 SHA-256 <code>feddca9f90535fe0fa27531ffc49462b47b7094163c481a30c16e671ec4edebb</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名Playwright 評分，含原版與焦點／選取及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>02-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C02</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C03</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C04</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C05</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C06</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C07</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C08</td><td>通過</td><td>通過</td></tr></tbody></table></div></section>
+<section><h3>終版</h3><p>191 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">8 / 8<span>100.0%</span>，失敗 0 / 8</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-02-LLL/final/original.json</code>、<code>grader-output/191-02-LLL/final/focus.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">8 / 8<span>100.0%</span></div><p>候選封存 SHA-256 <code>4925cef60b1db240469153a27cf15cd87be14df5aa396193cd367107d8d7be13</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名Playwright 評分，含原版與焦點／選取及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>02-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C02</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C03</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C04</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C05</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C06</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C07</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C08</td><td>通過</td><td>通過</td></tr></tbody></table></div></section></div></details>
+<details id="case-191-02-LLH"><summary>02 · LLH · 工單 191</summary><p><a href="../2026-12-30-02-spec-direct/report.html#case-186-02-LLH">186 對照案例</a></p><p>規格直接交付，停用技能。驗收範圍為 瀏覽器編輯器的工具列操作與編輯焦點／選取行為。</p><p>首版與返工後終版各有獨立評分。最後審查仍要求修正。 公開 ZIP 內的紀錄為 <code>cases/191-02-LLH.json</code>。</p><p>端到端耗時 312.9 秒。</p><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">角色</th><th scope="col">模型</th><th scope="col">推理</th><th scope="col">總 token</th><th scope="col">角色秒數</th></tr></thead>
+<tbody>
+<tr><td>規劃</td><td>gpt-6-luna</td><td>medium</td><td>10,804</td><td>47.5</td></tr>
+<tr><td>實作</td><td>gpt-6-luna</td><td>medium</td><td>61,211</td><td>112.8</td></tr>
+<tr><td>審查</td><td>gpt-6.3-astra</td><td>high</td><td>63,456</td><td>82.3</td></tr></tbody></table></div><div class="stages">
+<section><h3>首版</h3><p>191 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">8 / 8<span>100.0%</span>，失敗 0 / 8</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-02-LLH/first/original.json</code>、<code>grader-output/191-02-LLH/first/focus.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">8 / 8<span>100.0%</span></div><p>候選封存 SHA-256 <code>941d024ef462f6a69cf76c716e7b83043af5f366c3c67791f0bf591755ff4980</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名Playwright 評分，含原版與焦點／選取及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>02-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C02</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C03</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C04</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C05</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C06</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C07</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C08</td><td>通過</td><td>通過</td></tr></tbody></table></div></section>
+<section><h3>終版</h3><p>191 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">5 / 8<span>62.5%</span>，失敗 3 / 8</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-02-LLH/final/original.json</code>、<code>grader-output/191-02-LLH/final/focus.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">3 / 8<span>37.5%</span></div><p>候選封存 SHA-256 <code>06bb7f9efb1ae2302d505a363b3d2c9dcc2e2f4d579026304104a36784a8b7ab</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名Playwright 評分，含原版與焦點／選取及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>02-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C02</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C03</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C04</td><td>通過</td><td>失敗</td></tr>
+<tr><td>02-C05</td><td>通過</td><td>失敗</td></tr>
+<tr><td>02-C06</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>02-C07</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>02-C08</td><td>失敗</td><td>失敗</td></tr></tbody></table></div></section></div></details>
+<details id="case-191-02-MLH"><summary>02 · MLH · 工單 191</summary><p><a href="../2026-12-30-02-spec-direct/report.html#case-186-02-MLH">186 對照案例</a></p><p>規格直接交付，停用技能。驗收範圍為 瀏覽器編輯器的工具列操作與編輯焦點／選取行為。</p><p>首版與返工後終版各有獨立評分。交付完成。 公開 ZIP 內的紀錄為 <code>cases/191-02-MLH.json</code>。</p><p>端到端耗時 771.7 秒。</p><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">角色</th><th scope="col">模型</th><th scope="col">推理</th><th scope="col">總 token</th><th scope="col">角色秒數</th></tr></thead>
+<tbody>
+<tr><td>規劃</td><td>gpt-6.2-sol</td><td>high</td><td>188,498</td><td>506.3</td></tr>
+<tr><td>實作</td><td>gpt-6-luna</td><td>medium</td><td>130,847</td><td>90.5</td></tr>
+<tr><td>審查</td><td>gpt-6.3-astra</td><td>high</td><td>40,987</td><td>56.7</td></tr></tbody></table></div><div class="stages">
+<section><h3>首版</h3><p>191 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">0 / 8<span>0.0%</span>，失敗 8 / 8</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-02-MLH/first/original.json</code>、<code>grader-output/191-02-MLH/first/focus.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">8 / 8<span>100.0%</span></div><p>候選封存 SHA-256 <code>d6b295bc4f8aadf22f660af377b614603d56b33f82bcb2819f07d261682fa645</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名Playwright 評分，含原版與焦點／選取及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>02-C01</td><td>失敗</td><td>通過</td></tr>
+<tr><td>02-C02</td><td>失敗</td><td>通過</td></tr>
+<tr><td>02-C03</td><td>失敗</td><td>通過</td></tr>
+<tr><td>02-C04</td><td>失敗</td><td>通過</td></tr>
+<tr><td>02-C05</td><td>失敗</td><td>通過</td></tr>
+<tr><td>02-C06</td><td>失敗</td><td>通過</td></tr>
+<tr><td>02-C07</td><td>失敗</td><td>通過</td></tr>
+<tr><td>02-C08</td><td>失敗</td><td>通過</td></tr></tbody></table></div></section>
+<section><h3>終版</h3><p>191 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">8 / 8<span>100.0%</span>，失敗 0 / 8</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-02-MLH/final/original.json</code>、<code>grader-output/191-02-MLH/final/focus.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">8 / 8<span>100.0%</span></div><p>候選封存 SHA-256 <code>1c14557c4a0e29687197ef09c6c42da55b5a4e020c2ac5496135fb7e1ce2e6ef</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名Playwright 評分，含原版與焦點／選取及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>02-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C02</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C03</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C04</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C05</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C06</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C07</td><td>通過</td><td>通過</td></tr>
+<tr><td>02-C08</td><td>通過</td><td>通過</td></tr></tbody></table></div></section></div></details>
+<details id="case-191-11-LLL"><summary>11 · LLL · 工單 191</summary><p><a href="../2026-12-30-02-spec-direct/report.html#case-186-11-LLL">186 對照案例</a></p><p>規格直接交付，停用技能。驗收範圍為 依指定日期區間彙整固定日誌，產出預期結構與計數。</p><p>無返工，首版與終版各有獨立評分。交付完成。 公開 ZIP 內的紀錄為 <code>cases/191-11-LLL.json</code>。</p><p>端到端耗時 105.6 秒。</p><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">角色</th><th scope="col">模型</th><th scope="col">推理</th><th scope="col">總 token</th><th scope="col">角色秒數</th></tr></thead>
+<tbody>
+<tr><td>規劃</td><td>gpt-6-luna</td><td>medium</td><td>21,110</td><td>47.4</td></tr>
+<tr><td>實作</td><td>gpt-6-luna</td><td>medium</td><td>23,001</td><td>23.0</td></tr>
+<tr><td>審查</td><td>gpt-6-luna</td><td>medium</td><td>4,668</td><td>13.8</td></tr></tbody></table></div><div class="stages">
+<section><h3>首版</h3><p>191 匿名pytest CTRF 評分</p><p class="score">1 / 2<span>50.0%</span>，失敗 1 / 2</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-11-LLL/first/pytest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">2 / 2<span>100.0%</span></div><p>候選封存 SHA-256 <code>612caa41f678b8daad5ddc4bc05feb4f8bef460eb052039908ebf310c4f7d744</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名pytest CTRF 評分及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>11-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>11-C02</td><td>失敗</td><td>通過</td></tr></tbody></table></div></section>
+<section><h3>終版</h3><p>191 匿名pytest CTRF 評分</p><p class="score">1 / 2<span>50.0%</span>，失敗 1 / 2</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-11-LLL/final/pytest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">2 / 2<span>100.0%</span></div><p>候選封存 SHA-256 <code>8993efbf83037524808d109a1e0d5ddc2e22921325649a6b61d66f16ac1187d7</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名pytest CTRF 評分及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>11-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>11-C02</td><td>失敗</td><td>通過</td></tr></tbody></table></div></section></div></details>
+<details id="case-191-11-LLH"><summary>11 · LLH · 工單 191</summary><p><a href="../2026-12-30-02-spec-direct/report.html#case-186-11-LLH">186 對照案例</a></p><p>規格直接交付，停用技能。驗收範圍為 依指定日期區間彙整固定日誌，產出預期結構與計數。</p><p>無返工，首版與終版各有獨立評分。交付完成。 公開 ZIP 內的紀錄為 <code>cases/191-11-LLH.json</code>。</p><p>端到端耗時 120.5 秒。</p><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">角色</th><th scope="col">模型</th><th scope="col">推理</th><th scope="col">總 token</th><th scope="col">角色秒數</th></tr></thead>
+<tbody>
+<tr><td>規劃</td><td>gpt-6-luna</td><td>medium</td><td>13,732</td><td>52.8</td></tr>
+<tr><td>實作</td><td>gpt-6-luna</td><td>medium</td><td>9,460</td><td>27.2</td></tr>
+<tr><td>審查</td><td>gpt-6.3-astra</td><td>high</td><td>10,186</td><td>22.2</td></tr></tbody></table></div><div class="stages">
+<section><h3>首版</h3><p>191 匿名pytest CTRF 評分</p><p class="score">1 / 2<span>50.0%</span>，失敗 1 / 2</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-11-LLH/first/pytest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">2 / 2<span>100.0%</span></div><p>候選封存 SHA-256 <code>d5d6766d888d514a17fae967048e0ef0a06976ec3dbbdc28e599cd5c2c26cf00</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名pytest CTRF 評分及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>11-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>11-C02</td><td>失敗</td><td>通過</td></tr></tbody></table></div></section>
+<section><h3>終版</h3><p>191 匿名pytest CTRF 評分</p><p class="score">1 / 2<span>50.0%</span>，失敗 1 / 2</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-11-LLH/final/pytest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">2 / 2<span>100.0%</span></div><p>候選封存 SHA-256 <code>f1c5ab411843297e7c4426a5cd4ebd49472ba129097bf433b0b48f309609dfb3</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名pytest CTRF 評分及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>11-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>11-C02</td><td>失敗</td><td>通過</td></tr></tbody></table></div></section></div></details>
+<details id="case-191-11-MLH"><summary>11 · MLH · 工單 191</summary><p><a href="../2026-12-30-02-spec-direct/report.html#case-186-11-MLH">186 對照案例</a></p><p>規格直接交付，停用技能。驗收範圍為 依指定日期區間彙整固定日誌，產出預期結構與計數。</p><p>無返工，首版與終版各有獨立評分。交付完成。 公開 ZIP 內的紀錄為 <code>cases/191-11-MLH.json</code>。</p><p>端到端耗時 116.9 秒。</p><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">角色</th><th scope="col">模型</th><th scope="col">推理</th><th scope="col">總 token</th><th scope="col">角色秒數</th></tr></thead>
+<tbody>
+<tr><td>規劃</td><td>gpt-6.2-sol</td><td>high</td><td>32,312</td><td>63.8</td></tr>
+<tr><td>實作</td><td>gpt-6-luna</td><td>medium</td><td>6,382</td><td>19.5</td></tr>
+<tr><td>審查</td><td>gpt-6.3-astra</td><td>high</td><td>8,574</td><td>17.5</td></tr></tbody></table></div><div class="stages">
+<section><h3>首版</h3><p>191 匿名pytest CTRF 評分</p><p class="score">2 / 2<span>100.0%</span>，失敗 0 / 2</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-11-MLH/first/pytest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">2 / 2<span>100.0%</span></div><p>候選封存 SHA-256 <code>751971816849b7bb950d686cff27dc031dd73de13a3ce6cd4a5f6a14c008c132</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名pytest CTRF 評分及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>11-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>11-C02</td><td>通過</td><td>通過</td></tr></tbody></table></div></section>
+<section><h3>終版</h3><p>191 匿名pytest CTRF 評分</p><p class="score">2 / 2<span>100.0%</span>，失敗 0 / 2</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-11-MLH/final/pytest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">2 / 2<span>100.0%</span></div><p>候選封存 SHA-256 <code>c329830bf1b55fb61649665b0654184852a5a7a4d2bd13d85f79a14c9b2ce4f0</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名pytest CTRF 評分及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>11-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>11-C02</td><td>通過</td><td>通過</td></tr></tbody></table></div></section></div></details>
+<details id="case-191-11-HLM"><summary>11 · HLM · 工單 191</summary><p><a href="../2026-12-30-02-spec-direct/report.html#case-186-11-HLM">186 對照案例</a></p><p>規格直接交付，停用技能。驗收範圍為 依指定日期區間彙整固定日誌，產出預期結構與計數。</p><p>無返工，首版與終版各有獨立評分。交付完成。 公開 ZIP 內的紀錄為 <code>cases/191-11-HLM.json</code>。</p><p>端到端耗時 135.2 秒。</p><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">角色</th><th scope="col">模型</th><th scope="col">推理</th><th scope="col">總 token</th><th scope="col">角色秒數</th></tr></thead>
+<tbody>
+<tr><td>規劃</td><td>gpt-6.3-astra</td><td>high</td><td>24,444</td><td>63.0</td></tr>
+<tr><td>實作</td><td>gpt-6-luna</td><td>medium</td><td>9,088</td><td>24.9</td></tr>
+<tr><td>審查</td><td>gpt-6.2-sol</td><td>high</td><td>15,903</td><td>28.6</td></tr></tbody></table></div><div class="stages">
+<section><h3>首版</h3><p>191 匿名pytest CTRF 評分</p><p class="score">2 / 2<span>100.0%</span>，失敗 0 / 2</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-11-HLM/first/pytest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">2 / 2<span>100.0%</span></div><p>候選封存 SHA-256 <code>20bcff4427570ae9db9eef64666d4b371f2a04fa32bb676a10cb90a65bf1274e</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名pytest CTRF 評分及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>11-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>11-C02</td><td>通過</td><td>通過</td></tr></tbody></table></div></section>
+<section><h3>終版</h3><p>191 匿名pytest CTRF 評分</p><p class="score">2 / 2<span>100.0%</span>，失敗 0 / 2</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-11-HLM/final/pytest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">2 / 2<span>100.0%</span></div><p>候選封存 SHA-256 <code>7c8f332187fc1f75650e86fcb4cd3c941a0d95ad28f942212d92c8e670ae5249</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名pytest CTRF 評分及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>11-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>11-C02</td><td>通過</td><td>通過</td></tr></tbody></table></div></section></div></details>
+<details id="case-191-11-MMM"><summary>11 · MMM · 工單 191</summary><p><a href="../2026-12-30-02-spec-direct/report.html#case-186-11-MMM">186 對照案例</a></p><p>規格直接交付，停用技能。驗收範圍為 依指定日期區間彙整固定日誌，產出預期結構與計數。</p><p>無返工，首版與終版各有獨立評分。交付完成。 公開 ZIP 內的紀錄為 <code>cases/191-11-MMM.json</code>。</p><p>端到端耗時 185.8 秒。</p><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">角色</th><th scope="col">模型</th><th scope="col">推理</th><th scope="col">總 token</th><th scope="col">角色秒數</th></tr></thead>
+<tbody>
+<tr><td>規劃</td><td>gpt-6.2-sol</td><td>high</td><td>62,016</td><td>76.9</td></tr>
+<tr><td>實作</td><td>gpt-6.2-sol</td><td>high</td><td>15,244</td><td>49.5</td></tr>
+<tr><td>審查</td><td>gpt-6.2-sol</td><td>high</td><td>25,075</td><td>40.9</td></tr></tbody></table></div><div class="stages">
+<section><h3>首版</h3><p>191 匿名pytest CTRF 評分</p><p class="score">2 / 2<span>100.0%</span>，失敗 0 / 2</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-11-MMM/first/pytest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">2 / 2<span>100.0%</span></div><p>候選封存 SHA-256 <code>885b6071cd513ad26fa373e1fd3f3e6eb14e39659374b686b756c67974daba33</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名pytest CTRF 評分及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>11-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>11-C02</td><td>通過</td><td>通過</td></tr></tbody></table></div></section>
+<section><h3>終版</h3><p>191 匿名pytest CTRF 評分</p><p class="score">2 / 2<span>100.0%</span>，失敗 0 / 2</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-11-MMM/final/pytest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">2 / 2<span>100.0%</span></div><p>候選封存 SHA-256 <code>adf957b83c8fee2646ca7d1d13cbdb672bc57907cc34284d5b710e09d4ba1a19</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名pytest CTRF 評分及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>11-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>11-C02</td><td>通過</td><td>通過</td></tr></tbody></table></div></section></div></details>
+<details id="case-191-21-MLH"><summary>21 · MLH · 工單 191</summary><p><a href="../2026-12-30-02-spec-direct/report.html#case-186-21-MLH">186 對照案例</a></p><p>規格直接交付，停用技能。驗收範圍為 Forth 解譯器的堆疊運算、詞彙定義與錯誤處理。</p><p>無返工，首版與終版各有獨立評分。交付完成。 公開 ZIP 內的紀錄為 <code>cases/191-21-MLH.json</code>。</p><p>端到端耗時 247.5 秒。</p><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">角色</th><th scope="col">模型</th><th scope="col">推理</th><th scope="col">總 token</th><th scope="col">角色秒數</th></tr></thead>
+<tbody>
+<tr><td>規劃</td><td>gpt-6.2-sol</td><td>high</td><td>63,494</td><td>169.7</td></tr>
+<tr><td>實作</td><td>gpt-6-luna</td><td>medium</td><td>16,138</td><td>32.4</td></tr>
+<tr><td>審查</td><td>gpt-6.3-astra</td><td>high</td><td>11,753</td><td>24.1</td></tr></tbody></table></div><div class="stages">
+<section><h3>首版</h3><p>191 匿名Jest 評分</p><p class="score">47 / 55<span>85.5%</span>，失敗 8 / 55</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-21-MLH/first/jest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">37 / 55<span>67.3%</span></div><p>候選封存 SHA-256 <code>77e3beef87449ddc23ea206d9d23f08229848d3f4b0b2186bdda35be497c13b3</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名Jest 評分及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>21-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C02</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C03</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C04</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C05</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C06</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C07</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C08</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C09</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C10</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C11</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C12</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C13</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C14</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C15</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C16</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C17</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C18</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C19</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C20</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C21</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C22</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C23</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C24</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C25</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C26</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C27</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C28</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C29</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C30</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C31</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C32</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C33</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C34</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C35</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C36</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C37</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C38</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C39</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C40</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C41</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C42</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C43</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C44</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C45</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C46</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C47</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C48</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C49</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C50</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C51</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C52</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C53</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C54</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C55</td><td>通過</td><td>通過</td></tr></tbody></table></div></section>
+<section><h3>終版</h3><p>191 匿名Jest 評分</p><p class="score">47 / 55<span>85.5%</span>，失敗 8 / 55</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-21-MLH/final/jest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">37 / 55<span>67.3%</span></div><p>候選封存 SHA-256 <code>494a46dd3f301b661579fd9a9dbe25fdf7ecd16bfb7453e88dd83c748571d1c0</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名Jest 評分及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>21-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C02</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C03</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C04</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C05</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C06</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C07</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C08</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C09</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C10</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C11</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C12</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C13</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C14</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C15</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C16</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C17</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C18</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C19</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C20</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C21</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C22</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C23</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C24</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C25</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C26</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C27</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C28</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C29</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C30</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C31</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C32</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C33</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C34</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C35</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C36</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C37</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C38</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C39</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C40</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C41</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C42</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C43</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C44</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C45</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C46</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C47</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C48</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C49</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C50</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C51</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C52</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C53</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C54</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C55</td><td>通過</td><td>通過</td></tr></tbody></table></div></section></div></details>
+<details id="case-191-21-HLM"><summary>21 · HLM · 工單 191</summary><p><a href="../2026-12-30-02-spec-direct/report.html#case-186-21-HLM">186 對照案例</a></p><p>規格直接交付，停用技能。驗收範圍為 Forth 解譯器的堆疊運算、詞彙定義與錯誤處理。</p><p>首版與返工後終版各有獨立評分。交付完成。 公開 ZIP 內的紀錄為 <code>cases/191-21-HLM.json</code>。</p><p>端到端耗時 328.1 秒。</p><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">角色</th><th scope="col">模型</th><th scope="col">推理</th><th scope="col">總 token</th><th scope="col">角色秒數</th></tr></thead>
+<tbody>
+<tr><td>規劃</td><td>gpt-6.3-astra</td><td>high</td><td>63,596</td><td>171.4</td></tr>
+<tr><td>實作</td><td>gpt-6-luna</td><td>medium</td><td>44,006</td><td>59.5</td></tr>
+<tr><td>審查</td><td>gpt-6.2-sol</td><td>high</td><td>69,802</td><td>79.6</td></tr></tbody></table></div><div class="stages">
+<section><h3>首版</h3><p>191 匿名Jest 評分</p><p class="score">47 / 55<span>85.5%</span>，失敗 8 / 55</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-21-HLM/first/jest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">35 / 55<span>63.6%</span></div><p>候選封存 SHA-256 <code>da2b5c676e23b2edba40f4a3c3ccf94a509905677fe83edfca7ea5b8089f12e9</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名Jest 評分及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>21-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C02</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C03</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C04</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C05</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C06</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C07</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C08</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C09</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C10</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C11</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C12</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C13</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C14</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C15</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C16</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C17</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C18</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C19</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C20</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C21</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C22</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C23</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C24</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C25</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C26</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C27</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C28</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C29</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C30</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C31</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C32</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C33</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C34</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C35</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C36</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C37</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C38</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C39</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C40</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C41</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C42</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C43</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C44</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C45</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C46</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C47</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C48</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C49</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C50</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C51</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C52</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C53</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C54</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C55</td><td>通過</td><td>通過</td></tr></tbody></table></div></section>
+<section><h3>終版</h3><p>191 匿名Jest 評分</p><p class="score">47 / 55<span>85.5%</span>，失敗 8 / 55</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-21-HLM/final/jest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">35 / 55<span>63.6%</span></div><p>候選封存 SHA-256 <code>f3ff0cf0814f4e4de84679b66f6c8226b52fde8299f6e0ab3c4f9be872c0abd7</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名Jest 評分及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>21-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C02</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C03</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C04</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C05</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C06</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C07</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C08</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C09</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C10</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C11</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C12</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C13</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C14</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C15</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C16</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C17</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C18</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C19</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C20</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C21</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C22</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C23</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C24</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C25</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C26</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C27</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C28</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C29</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C30</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C31</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C32</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C33</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C34</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C35</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C36</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C37</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C38</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C39</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C40</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C41</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C42</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C43</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C44</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C45</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C46</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C47</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C48</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C49</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C50</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C51</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C52</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C53</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C54</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C55</td><td>通過</td><td>通過</td></tr></tbody></table></div></section></div></details>
+<details id="case-191-21-MMM"><summary>21 · MMM · 工單 191</summary><p><a href="../2026-12-30-02-spec-direct/report.html#case-186-21-MMM">186 對照案例</a></p><p>規格直接交付，停用技能。驗收範圍為 Forth 解譯器的堆疊運算、詞彙定義與錯誤處理。</p><p>首版與返工後終版各有獨立評分。交付完成。 公開 ZIP 內的紀錄為 <code>cases/191-21-MMM.json</code>。</p><p>端到端耗時 408.8 秒。</p><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">角色</th><th scope="col">模型</th><th scope="col">推理</th><th scope="col">總 token</th><th scope="col">角色秒數</th></tr></thead>
+<tbody>
+<tr><td>規劃</td><td>gpt-6.2-sol</td><td>high</td><td>43,405</td><td>129.3</td></tr>
+<tr><td>實作</td><td>gpt-6.2-sol</td><td>high</td><td>104,509</td><td>178.6</td></tr>
+<tr><td>審查</td><td>gpt-6.2-sol</td><td>high</td><td>73,881</td><td>79.7</td></tr></tbody></table></div><div class="stages">
+<section><h3>首版</h3><p>191 匿名Jest 評分</p><p class="score">39 / 55<span>70.9%</span>，失敗 16 / 55</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-21-MMM/first/jest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">47 / 55<span>85.5%</span></div><p>候選封存 SHA-256 <code>c376bfc13c973d3c4a974b7c26260afb3c0c9cbd03e098513eebc0dd4ff392b4</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名Jest 評分及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>21-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C02</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C03</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C04</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C05</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C06</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C07</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C08</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C09</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C10</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C11</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C12</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C13</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C14</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C15</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C16</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C17</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C18</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C19</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C20</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C21</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C22</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C23</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C24</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C25</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C26</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C27</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C28</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C29</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C30</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C31</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C32</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C33</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C34</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C35</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C36</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C37</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C38</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C39</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C40</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C41</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C42</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C43</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C44</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C45</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C46</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C47</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C48</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C49</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C50</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C51</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C52</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C53</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C54</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C55</td><td>通過</td><td>通過</td></tr></tbody></table></div></section>
+<section><h3>終版</h3><p>191 匿名Jest 評分</p><p class="score">39 / 55<span>70.9%</span>，失敗 16 / 55</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-21-MMM/final/jest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">47 / 55<span>85.5%</span></div><p>候選封存 SHA-256 <code>dd49ba11e257852e18ccab300970a1c26144142e31540edf85859ab9fb3dc003</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名Jest 評分及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>21-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C02</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C03</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C04</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C05</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C06</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C07</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C08</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C09</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C10</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C11</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C12</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C13</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C14</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C15</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C16</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C17</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C18</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C19</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C20</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C21</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C22</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C23</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C24</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C25</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C26</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C27</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C28</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C29</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C30</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C31</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C32</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C33</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C34</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C35</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C36</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C37</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C38</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C39</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C40</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C41</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C42</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C43</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C44</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C45</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C46</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C47</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C48</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C49</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C50</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C51</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C52</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C53</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C54</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C55</td><td>通過</td><td>通過</td></tr></tbody></table></div></section></div></details>
+<details id="case-191-21-LLL"><summary>21 · LLL · 工單 191</summary><p><a href="../2026-12-30-02-spec-direct/report.html#case-186-21-LLL">186 對照案例</a></p><p>規格直接交付，停用技能。驗收範圍為 Forth 解譯器的堆疊運算、詞彙定義與錯誤處理。</p><p>無返工，首版與終版各有獨立評分。交付完成。 公開 ZIP 內的紀錄為 <code>cases/191-21-LLL.json</code>。</p><p>端到端耗時 116.1 秒。</p><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">角色</th><th scope="col">模型</th><th scope="col">推理</th><th scope="col">總 token</th><th scope="col">角色秒數</th></tr></thead>
+<tbody>
+<tr><td>規劃</td><td>gpt-6-luna</td><td>medium</td><td>21,069</td><td>45.9</td></tr>
+<tr><td>實作</td><td>gpt-6-luna</td><td>medium</td><td>5,873</td><td>34.5</td></tr>
+<tr><td>審查</td><td>gpt-6-luna</td><td>medium</td><td>11,256</td><td>16.5</td></tr></tbody></table></div><div class="stages">
+<section><h3>首版</h3><p>191 匿名Jest 評分</p><p class="score">35 / 55<span>63.6%</span>，失敗 20 / 55</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-21-LLL/first/jest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">34 / 55<span>61.8%</span></div><p>候選封存 SHA-256 <code>026b0f66c137882087383e37447b07122979324ab1e528b920a9f09aeeeb33d6</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名Jest 評分及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>21-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C02</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C03</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C04</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C05</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C06</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C07</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C08</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C09</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C10</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C11</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C12</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C13</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C14</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C15</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C16</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C17</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C18</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C19</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C20</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C21</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C22</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C23</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C24</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C25</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C26</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C27</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C28</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C29</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C30</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C31</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C32</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C33</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C34</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C35</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C36</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C37</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C38</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C39</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C40</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C41</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C42</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C43</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C44</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C45</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C46</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C47</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C48</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C49</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C50</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C51</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C52</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C53</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C54</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C55</td><td>通過</td><td>通過</td></tr></tbody></table></div></section>
+<section><h3>終版</h3><p>191 匿名Jest 評分</p><p class="score">35 / 55<span>63.6%</span>，失敗 20 / 55</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-21-LLL/final/jest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">34 / 55<span>61.8%</span></div><p>候選封存 SHA-256 <code>09dba1ba783783868846374584d9fe6a419bdeebf1a9a904d7a07fec5f3090f4</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名Jest 評分及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>21-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C02</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C03</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C04</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C05</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C06</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C07</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C08</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C09</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C10</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C11</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C12</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C13</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C14</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C15</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C16</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C17</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C18</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C19</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C20</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C21</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C22</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C23</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C24</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C25</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C26</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C27</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C28</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C29</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C30</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C31</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C32</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C33</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C34</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C35</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C36</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C37</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C38</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C39</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C40</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C41</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C42</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C43</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C44</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C45</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C46</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C47</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C48</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C49</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C50</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C51</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C52</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C53</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C54</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C55</td><td>通過</td><td>通過</td></tr></tbody></table></div></section></div></details>
+<details id="case-191-21-LLH"><summary>21 · LLH · 工單 191</summary><p><a href="../2026-12-30-02-spec-direct/report.html#case-186-21-LLH">186 對照案例</a></p><p>規格直接交付，停用技能。驗收範圍為 Forth 解譯器的堆疊運算、詞彙定義與錯誤處理。</p><p>首版與返工後終版各有獨立評分。交付完成。 公開 ZIP 內的紀錄為 <code>cases/191-21-LLH.json</code>。</p><p>端到端耗時 196.8 秒。</p><div class="scroll">
+<table>
+<thead>
+<tr><th scope="col">角色</th><th scope="col">模型</th><th scope="col">推理</th><th scope="col">總 token</th><th scope="col">角色秒數</th></tr></thead>
+<tbody>
+<tr><td>規劃</td><td>gpt-6-luna</td><td>medium</td><td>15,296</td><td>53.8</td></tr>
+<tr><td>實作</td><td>gpt-6-luna</td><td>medium</td><td>20,435</td><td>60.6</td></tr>
+<tr><td>審查</td><td>gpt-6.3-astra</td><td>high</td><td>49,438</td><td>63.6</td></tr></tbody></table></div><div class="stages">
+<section><h3>首版</h3><p>191 匿名Jest 評分</p><p class="score">36 / 55<span>65.5%</span>，失敗 19 / 55</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-21-LLH/first/jest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">39 / 55<span>70.9%</span></div><p>候選封存 SHA-256 <code>27795043b8286f9f164d3758b91525cf235c3e30b9744c24603cf6689eac439d</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名Jest 評分及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>21-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C02</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C03</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C04</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C05</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C06</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C07</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C08</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C09</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C10</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C11</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C12</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C13</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C14</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C15</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C16</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C17</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C18</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C19</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C20</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C21</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C22</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C23</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C24</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C25</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C26</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C27</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C28</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C29</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C30</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C31</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C32</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C33</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C34</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C35</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C36</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C37</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C38</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C39</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C40</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C41</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C42</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C43</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C44</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C45</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C46</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C47</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C48</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C49</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C50</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C51</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C52</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C53</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C54</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C55</td><td>通過</td><td>失敗</td></tr></tbody></table></div></section>
+<section><h3>終版</h3><p>191 匿名Jest 評分</p><p class="score">38 / 55<span>69.1%</span>，失敗 17 / 55</p><p>公開 ZIP 的去敏輸出 <code>grader-output/191-21-LLH/final/jest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><h4>186 同題同組測例成功</h4><div class="score">39 / 55<span>70.9%</span></div><p>候選封存 SHA-256 <code>f7fe95621707bd2b1cc3b2a7a2b88bf61ecf22132b5c6547514c0350c6b5c6fb</code></p><div class="scroll">
+<table><caption>逐例來源為 191 匿名Jest 評分及工單 186</caption>
+<thead>
+<tr><th scope="col">測例 ID</th><th scope="col">191 無技能</th><th scope="col">186 有技能</th></tr></thead>
+<tbody>
+<tr><td>21-C01</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C02</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C03</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C04</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C05</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C06</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C07</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C08</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C09</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C10</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C11</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C12</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C13</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C14</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C15</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C16</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C17</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C18</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C19</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C20</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C21</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C22</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C23</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C24</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C25</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C26</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C27</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C28</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C29</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C30</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C31</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C32</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C33</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C34</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C35</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C36</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C37</td><td>失敗</td><td>通過</td></tr>
+<tr><td>21-C38</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C39</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C40</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C41</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C42</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C43</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C44</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C45</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C46</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C47</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C48</td><td>失敗</td><td>失敗</td></tr>
+<tr><td>21-C49</td><td>通過</td><td>失敗</td></tr>
+<tr><td>21-C50</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C51</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C52</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C53</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C54</td><td>通過</td><td>通過</td></tr>
+<tr><td>21-C55</td><td>通過</td><td>失敗</td></tr></tbody></table></div></section></div></details></section></main>
+<script>
+(() => {
+  const tables = [...document.querySelectorAll('table[data-interactive]')];
+  const initialOrder = [...tables[0].tHead.rows[0].cells].map(cell => cell.dataset.col);
+  const initialRows = new Map(tables.map(table => [table, [...table.tBodies[0].rows]]));
+  let order = [...initialOrder];
+  let dragging = null;
+
+  function applyOrder() {
+    for (const table of tables) {
+      for (const row of table.rows) {
+        const cells = new Map([...row.cells].map(cell => [cell.dataset.col, cell]));
+        row.append(...order.map(key => cells.get(key)));
+      }
+    }
+  }
+
+  function moveColumn(from, to) {
+    const fromIndex = order.indexOf(from);
+    const toIndex = order.indexOf(to);
+    if (fromIndex === -1 || toIndex === -1 || fromIndex === toIndex) return;
+    order.splice(fromIndex, 1);
+    order.splice(toIndex, 0, from);
+    applyOrder();
+  }
+
+  function clearDropTargets() {
+    for (const target of document.querySelectorAll('th[data-drop]')) target.removeAttribute('data-drop');
+  }
+
+  function enableTouchReorder(table) {
+    const scroller = table.closest(".scroll");
+    const headers = table.tHead.rows[0].cells;
+    let active = null;
+
+    function targetAt(x, y) {
+      const headerRow = table.tHead.getBoundingClientRect();
+      const viewport = scroller.getBoundingClientRect();
+      if (y < headerRow.top - 24 || y > headerRow.bottom + 24 || x < viewport.left || x > viewport.right) return null;
+      return [...headers].find(header => {
+        const bounds = header.getBoundingClientRect();
+        return x >= bounds.left && x < bounds.right;
+      });
+    }
+
+    function trackDrop() {
+      const viewport = scroller.getBoundingClientRect();
+      const zone = 40;
+      if (targetAt(active.x, active.y)) {
+        if (active.x > viewport.right - zone) scroller.scrollLeft += 9;
+        if (active.x < viewport.left + zone) scroller.scrollLeft -= 9;
+      }
+      clearDropTargets();
+      const target = targetAt(active.x, active.y);
+      if (target && target !== active.header) target.dataset.drop = "true";
+      active.frame = requestAnimationFrame(trackDrop);
+    }
+
+    for (const header of headers) {
+      const handle = header.querySelector("[data-touch-grip]");
+      handle.addEventListener("pointerdown", event => {
+        if (active || !event.isPrimary || event.pointerType !== "touch") return;
+        event.preventDefault();
+        handle.setPointerCapture(event.pointerId);
+        header.dataset.touchMoving = "true";
+        active = { id: event.pointerId, header, startX: event.clientX, x: event.clientX, y: event.clientY, frame: null };
+      });
+      handle.addEventListener("pointermove", event => {
+        if (active?.id !== event.pointerId) return;
+        active.x = event.clientX;
+        active.y = event.clientY;
+        if (active.frame === null && Math.abs(active.x - active.startX) >= 8) trackDrop();
+      });
+      function finish(event) {
+        if (active?.id !== event.pointerId) return;
+        const moved = active.frame !== null;
+        if (moved) cancelAnimationFrame(active.frame);
+        delete active.header.dataset.touchMoving;
+        active = null;
+        clearDropTargets();
+        if (!moved || event.type !== "pointerup") return;
+        const target = targetAt(event.clientX, event.clientY);
+        if (target) moveColumn(header.dataset.col, target.dataset.col);
+      }
+      handle.addEventListener("pointerup", finish);
+      handle.addEventListener("pointercancel", finish);
+      handle.addEventListener("lostpointercapture", finish);
+    }
+  }
+
+  function updateSort(table, selected = null, direction = 'ascending') {
+    for (const header of table.tHead.rows[0].cells) {
+      header.removeAttribute('aria-sort');
+      header.querySelector('span').textContent = '';
+    }
+    if (!selected) return;
+    selected.setAttribute('aria-sort', direction);
+    selected.querySelector('span').textContent = direction === 'ascending' ? ' ↑' : ' ↓';
+  }
+
+  function sortRows(table, header) {
+    const key = header.dataset.col;
+    const index = order.indexOf(key);
+    const prior = header.getAttribute('aria-sort');
+    const bestFirst = key === 'first' || key === 'final';
+    const direction = prior ? (prior === 'ascending' ? 'descending' : 'ascending')
+      : (bestFirst ? 'descending' : 'ascending');
+    const sign = direction === 'ascending' ? 1 : -1;
+    const rows = [...initialRows.get(table)].sort((left, right) => {
+      const a = left.cells[index].dataset.value;
+      const b = right.cells[index].dataset.value;
+      if (a === b) return 0;
+      if (a === '') return 1;
+      if (b === '') return -1;
+      return key === 'group' ? sign * a.localeCompare(b) : sign * (Number(a) - Number(b));
+    });
+    table.tBodies[0].append(...rows);
+    updateSort(table, header, direction);
+  }
+
+  for (const table of tables) {
+    enableTouchReorder(table);
+    for (const header of table.tHead.rows[0].cells) {
+      const key = header.dataset.col;
+      const button = header.querySelector('button');
+      button.addEventListener('click', () => sortRows(table, header));
+      button.addEventListener('keydown', event => {
+        if (!event.altKey || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        const step = event.key === 'ArrowLeft' ? -1 : 1;
+        moveColumn(key, order[order.indexOf(key) + step]);
+        button.focus();
+      });
+      header.addEventListener('dragstart', event => {
+        if (header.hasAttribute("data-touch-moving")) {
+          event.preventDefault();
+          return;
+        }
+        dragging = key;
+        event.dataTransfer.setData('text/plain', key);
+        event.dataTransfer.effectAllowed = 'move';
+      });
+      header.addEventListener('dragover', event => {
+        if (!dragging || dragging === key) return;
+        event.preventDefault();
+        header.dataset.drop = 'true';
+      });
+      header.addEventListener('dragleave', () => header.removeAttribute('data-drop'));
+      header.addEventListener('drop', event => {
+        if (!dragging) return;
+        event.preventDefault();
+        moveColumn(dragging, key);
+        dragging = null;
+        clearDropTargets();
+      });
+      header.addEventListener('dragend', () => {
+        dragging = null;
+        clearDropTargets();
+      });
+    }
+  }
+
+  document.querySelector('#reset-layout').addEventListener('click', () => {
+    order = [...initialOrder];
+    applyOrder();
+    for (const table of tables) {
+      table.tBodies[0].append(...initialRows.get(table));
+      table.closest(".scroll").scrollLeft = 0;
+      updateSort(table);
+    }
+  });
+
+  function openLinkedCase(fragment) {
+    const detail = document.getElementById(fragment.slice(1));
+    if (!(detail instanceof HTMLDetailsElement)) return;
+    detail.open = true;
+    detail.scrollIntoView({ block: "start" });
+  }
+
+  document.addEventListener("click", event => {
+    const link = event.target.closest('a[href^="#case-"]');
+    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const detail = document.getElementById(link.hash.slice(1));
+    if (detail instanceof HTMLDetailsElement) detail.open = true;
+  });
+  window.addEventListener("hashchange", () => openLinkedCase(location.hash));
+  openLinkedCase(location.hash);
+})();
+</script>
+</body>
+</html>
