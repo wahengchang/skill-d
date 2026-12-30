@@ -44,7 +44,27 @@ details[open] { padding-bottom: .75rem; }
 details section { margin-top: .65rem; padding: .85rem; }
 details:target { outline: 2px solid #075773; outline-offset: 4px; }
 .stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .8rem; }
-code { font-size: .9em; }
+code { font-size: .9em; overflow-wrap: anywhere; }
+.touch-grip { display: none; }
+.touch-help { display: none; }
+@media (any-pointer: coarse) {
+  .touch-help { display: inline; }
+  table[data-interactive] thead button { white-space: normal; }
+  .touch-grip {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: .2rem 0 -.25rem;
+    border: 1px solid #829eac;
+    border-radius: .35rem;
+    color: #254d60;
+    touch-action: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  th[data-touch-moving] .touch-grip { background: #afdbe5; }
+}
 </style>
 </head>
 <body>
@@ -57,13 +77,13 @@ code { font-size: .9em; }
 <p>15 筆有效結果。終版全數通過 9 / 15，成功率 60.0%。
 首版全數通過 10 / 15 筆有分數的紀錄。</p>
 <div class="controls">
-<p>按逐題欄名排序，再按一次反轉。拖曳欄名可同步移動三張逐題表的欄位，也可在欄名按 Alt + ← 或 →。</p>
+<p>按逐題欄名排序，再按一次反轉。拖曳欄名可同步移動三張逐題表的欄位，也可在欄名按 Alt + ← 或 →。<span class="touch-help">觸控時拖曳欄名下的 ⠿ 把手。從表格其他位置滑動可水平捲動。</span></p>
 <button id="reset-layout" type="button">重設欄位和排序</button>
 </div>
 <section><h2>02 · expression-editor</h2><div class="scroll">
 <table data-interactive data-subject="02"><caption>同題最低基準為 205,209 token（100%）與 195.8 秒（1.00×）。</caption>
 <thead>
-<tr><th scope="col" data-col="group" draggable="true"><button type="button">組合<span aria-hidden="true"></span></button></th><th scope="col" data-col="tokenPct" draggable="true"><button type="button">Token %<span aria-hidden="true"></span></button></th><th scope="col" data-col="seconds" draggable="true"><button type="button">交付時間<span aria-hidden="true"></span></button></th><th scope="col" data-col="final" draggable="true"><button type="button">終版成功<span aria-hidden="true"></span></button></th><th scope="col" data-col="first" draggable="true"><button type="button">首版成功<span aria-hidden="true"></span></button></th><th scope="col" data-col="tokens" draggable="true"><button type="button">總 token<span aria-hidden="true"></span></button></th><th scope="col" data-col="rework" draggable="true"><button type="button">返工<span aria-hidden="true"></span></button></th></tr></thead>
+<tr><th scope="col" data-col="group" draggable="true"><button type="button">組合<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="tokenPct" draggable="true"><button type="button">Token %<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="seconds" draggable="true"><button type="button">交付時間<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="final" draggable="true"><button type="button">終版成功<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="first" draggable="true"><button type="button">首版成功<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="tokens" draggable="true"><button type="button">總 token<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="rework" draggable="true"><button type="button">返工<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th></tr></thead>
 <tbody>
 <tr data-result="186-02-HLM"><td class="metric" data-col="group" data-value="HLM"><a href="#case-186-02-HLM">HLM</a></td><td class="metric" data-col="tokenPct" data-value="2.7843466904473">278.4%</td><td class="metric" data-col="seconds" data-value="551.091">551.1 秒<span>2.82×</span></td><td class="score" data-col="final" data-value="1.0">8 / 8<span>100.0%</span></td><td class="score" data-col="first" data-value="1.0">8 / 8<span>100.0%</span></td><td class="metric" data-col="tokens" data-value="571373">571,373</td><td class="metric" data-col="rework" data-value="1">有</td></tr>
 <tr data-result="186-02-MMM"><td class="metric" data-col="group" data-value="MMM"><a href="#case-186-02-MMM">MMM</a></td><td class="metric" data-col="tokenPct" data-value="8.266099440083037">826.6%</td><td class="metric" data-col="seconds" data-value="901.54">901.5 秒<span>4.61×</span></td><td class="score" data-col="final" data-value="1.0">8 / 8<span>100.0%</span></td><td class="score" data-col="first" data-value="1.0">8 / 8<span>100.0%</span></td><td class="metric" data-col="tokens" data-value="1696278">1,696,278</td><td class="metric" data-col="rework" data-value="1">有</td></tr>
@@ -73,7 +93,7 @@ code { font-size: .9em; }
 <section><h2>11 · log-summary-date-ranges</h2><div class="scroll">
 <table data-interactive data-subject="11"><caption>同題最低基準為 72,202 token（100%）與 101.2 秒（1.00×）。</caption>
 <thead>
-<tr><th scope="col" data-col="group" draggable="true"><button type="button">組合<span aria-hidden="true"></span></button></th><th scope="col" data-col="tokenPct" draggable="true"><button type="button">Token %<span aria-hidden="true"></span></button></th><th scope="col" data-col="seconds" draggable="true"><button type="button">交付時間<span aria-hidden="true"></span></button></th><th scope="col" data-col="final" draggable="true"><button type="button">終版成功<span aria-hidden="true"></span></button></th><th scope="col" data-col="first" draggable="true"><button type="button">首版成功<span aria-hidden="true"></span></button></th><th scope="col" data-col="tokens" draggable="true"><button type="button">總 token<span aria-hidden="true"></span></button></th><th scope="col" data-col="rework" draggable="true"><button type="button">返工<span aria-hidden="true"></span></button></th></tr></thead>
+<tr><th scope="col" data-col="group" draggable="true"><button type="button">組合<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="tokenPct" draggable="true"><button type="button">Token %<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="seconds" draggable="true"><button type="button">交付時間<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="final" draggable="true"><button type="button">終版成功<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="first" draggable="true"><button type="button">首版成功<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="tokens" draggable="true"><button type="button">總 token<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="rework" draggable="true"><button type="button">返工<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th></tr></thead>
 <tbody>
 <tr data-result="186-11-HLM"><td class="metric" data-col="group" data-value="HLM"><a href="#case-186-11-HLM">HLM</a></td><td class="metric" data-col="tokenPct" data-value="5.294299326888452">529.4%</td><td class="metric" data-col="seconds" data-value="367.9">367.9 秒<span>3.64×</span></td><td class="score" data-col="final" data-value="1.0">2 / 2<span>100.0%</span></td><td class="score" data-col="first" data-value="1.0">2 / 2<span>100.0%</span></td><td class="metric" data-col="tokens" data-value="382259">382,259</td><td class="metric" data-col="rework" data-value="1">有</td></tr>
 <tr data-result="186-11-MMM"><td class="metric" data-col="group" data-value="MMM"><a href="#case-186-11-MMM">MMM</a></td><td class="metric" data-col="tokenPct" data-value="2.901318523032603">290.1%</td><td class="metric" data-col="seconds" data-value="234.577">234.6 秒<span>2.32×</span></td><td class="score" data-col="final" data-value="1.0">2 / 2<span>100.0%</span></td><td class="score" data-col="first" data-value="1.0">2 / 2<span>100.0%</span></td><td class="metric" data-col="tokens" data-value="209481">209,481</td><td class="metric" data-col="rework" data-value="0">無</td></tr>
@@ -83,7 +103,7 @@ code { font-size: .9em; }
 <section><h2>21 · Forth</h2><div class="scroll">
 <table data-interactive data-subject="21"><caption>同題最低基準為 60,829 token（100%）與 100.3 秒（1.00×）。</caption>
 <thead>
-<tr><th scope="col" data-col="group" draggable="true"><button type="button">組合<span aria-hidden="true"></span></button></th><th scope="col" data-col="tokenPct" draggable="true"><button type="button">Token %<span aria-hidden="true"></span></button></th><th scope="col" data-col="seconds" draggable="true"><button type="button">交付時間<span aria-hidden="true"></span></button></th><th scope="col" data-col="final" draggable="true"><button type="button">終版成功<span aria-hidden="true"></span></button></th><th scope="col" data-col="first" draggable="true"><button type="button">首版成功<span aria-hidden="true"></span></button></th><th scope="col" data-col="tokens" draggable="true"><button type="button">總 token<span aria-hidden="true"></span></button></th><th scope="col" data-col="rework" draggable="true"><button type="button">返工<span aria-hidden="true"></span></button></th></tr></thead>
+<tr><th scope="col" data-col="group" draggable="true"><button type="button">組合<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="tokenPct" draggable="true"><button type="button">Token %<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="seconds" draggable="true"><button type="button">交付時間<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="final" draggable="true"><button type="button">終版成功<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="first" draggable="true"><button type="button">首版成功<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="tokens" draggable="true"><button type="button">總 token<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th><th scope="col" data-col="rework" draggable="true"><button type="button">返工<span aria-hidden="true"></span></button><span class="touch-grip" data-touch-grip aria-hidden="true">⠿</span></th></tr></thead>
 <tbody>
 <tr data-result="186-21-HLM"><td class="metric" data-col="group" data-value="HLM"><a href="#case-186-21-HLM">HLM</a></td><td class="metric" data-col="tokenPct" data-value="3.1244965394795248">312.4%</td><td class="metric" data-col="seconds" data-value="253.13">253.1 秒<span>2.52×</span></td><td class="score" data-col="final" data-value="0.6363636363636364">35 / 55<span>63.6%</span></td><td class="score" data-col="first" data-value="0.6363636363636364">35 / 55<span>63.6%</span></td><td class="metric" data-col="tokens" data-value="190060">190,060</td><td class="metric" data-col="rework" data-value="1">有</td></tr>
 <tr data-result="186-21-MMM"><td class="metric" data-col="group" data-value="MMM"><a href="#case-186-21-MMM">MMM</a></td><td class="metric" data-col="tokenPct" data-value="8.544099031711848">854.4%</td><td class="metric" data-col="seconds" data-value="388.252">388.3 秒<span>3.87×</span></td><td class="score" data-col="final" data-value="0.8545454545454545">47 / 55<span>85.5%</span></td><td class="score" data-col="first" data-value="0.8545454545454545">47 / 55<span>85.5%</span></td><td class="metric" data-col="tokens" data-value="519729">519,729</td><td class="metric" data-col="rework" data-value="1">有</td></tr>
@@ -122,7 +142,7 @@ code { font-size: .9em; }
 <tr><td><a href="../2026-12-30-01-spec-and-tickets/report.html#case-185-21-LLH">21 · LLH</a></td><td>185</td><td>+14.5</td><td>+14.5</td><td>-61,146</td><td>-67.4</td><td>-1</td></tr></tbody></table></div></section>
 <section><h2>環境事件</h2><ul><li>工單 186。首次切換至評分環境時容量低於啟動門檻，從已封存候選接續評分。15 筆正式結果均保留，無正式試跑重跑。</li></ul></section>
 <section id="cases"><h2>逐案例與證據來源</h2>
-<p>原始評分輸出、候選檔、角色紀錄與逐字交接依工單的留存狀況在私人來源查閱。公開證據僅包含題目驗收範圍與候選分數摘要。</p>
+<p>公開 ZIP 收錄本輪可取得的評分器去敏輸出副本與逐測例來源映射。完整原件、候選檔、角色紀錄與逐字交接依各工單留存狀況查閱。規格和候選檔以驗收範圍與分數摘要呈現。</p>
 
 <ul><li>工單 186 的 執行計畫、正式結果、評分明細、完整性報告與最新版互動 HTML。</li></ul>
 <ul><li>02。C01–C05 為原版瀏覽器測例順序，C06–C08 依序為游標插入、取代選取、失焦追加。</li><li>11。C01 為輸出存在，C02 為輸出結構與計數。</li><li>21。依固定版本 Forth 評分套件的測例順序。</li></ul>
@@ -134,7 +154,7 @@ code { font-size: .9em; }
 <tr><td>規劃</td><td>gpt-6.3-astra</td><td>high</td><td>17,348</td><td>57.9</td></tr>
 <tr><td>實作</td><td>gpt-6-luna</td><td>medium</td><td>242,938</td><td>147.1</td></tr>
 <tr><td>審查</td><td>gpt-6.2-sol</td><td>high</td><td>311,087</td><td>335.7</td></tr></tbody></table></div><div class="stages">
-<section><h3>首版</h3><p>186 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">8 / 8<span>100.0%</span>，失敗 0 / 8</p><div class="scroll">
+<section><h3>首版</h3><p>186 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">8 / 8<span>100.0%</span>，失敗 0 / 8</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-02-HLM/first/original.json</code>、<code>grader-output/186-02-HLM/first/focus.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
 <table><caption>逐例來源為 186 匿名Playwright 評分，含原版與焦點／選取</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
@@ -147,7 +167,7 @@ code { font-size: .9em; }
 <tr><td>02-C06</td><td>通過</td></tr>
 <tr><td>02-C07</td><td>通過</td></tr>
 <tr><td>02-C08</td><td>通過</td></tr></tbody></table></div></section>
-<section><h3>終版</h3><p>186 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">8 / 8<span>100.0%</span>，失敗 0 / 8</p><div class="scroll">
+<section><h3>終版</h3><p>186 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">8 / 8<span>100.0%</span>，失敗 0 / 8</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-02-HLM/final/original.json</code>、<code>grader-output/186-02-HLM/final/focus.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
 <table><caption>逐例來源為 186 匿名Playwright 評分，含原版與焦點／選取</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
@@ -168,7 +188,7 @@ code { font-size: .9em; }
 <tr><td>規劃</td><td>gpt-6.2-sol</td><td>high</td><td>18,078</td><td>51.8</td></tr>
 <tr><td>實作</td><td>gpt-6.2-sol</td><td>high</td><td>1,143,242</td><td>524.9</td></tr>
 <tr><td>審查</td><td>gpt-6.2-sol</td><td>high</td><td>534,958</td><td>314.0</td></tr></tbody></table></div><div class="stages">
-<section><h3>首版</h3><p>186 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">8 / 8<span>100.0%</span>，失敗 0 / 8</p><div class="scroll">
+<section><h3>首版</h3><p>186 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">8 / 8<span>100.0%</span>，失敗 0 / 8</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-02-MMM/first/original.json</code>、<code>grader-output/186-02-MMM/first/focus.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
 <table><caption>逐例來源為 186 匿名Playwright 評分，含原版與焦點／選取</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
@@ -181,7 +201,7 @@ code { font-size: .9em; }
 <tr><td>02-C06</td><td>通過</td></tr>
 <tr><td>02-C07</td><td>通過</td></tr>
 <tr><td>02-C08</td><td>通過</td></tr></tbody></table></div></section>
-<section><h3>終版</h3><p>186 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">8 / 8<span>100.0%</span>，失敗 0 / 8</p><div class="scroll">
+<section><h3>終版</h3><p>186 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">8 / 8<span>100.0%</span>，失敗 0 / 8</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-02-MMM/final/original.json</code>、<code>grader-output/186-02-MMM/final/focus.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
 <table><caption>逐例來源為 186 匿名Playwright 評分，含原版與焦點／選取</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
@@ -202,7 +222,7 @@ code { font-size: .9em; }
 <tr><td>規劃</td><td>gpt-6-luna</td><td>medium</td><td>17,399</td><td>38.2</td></tr>
 <tr><td>實作</td><td>gpt-6-luna</td><td>medium</td><td>153,346</td><td>113.0</td></tr>
 <tr><td>審查</td><td>gpt-6-luna</td><td>medium</td><td>34,464</td><td>31.7</td></tr></tbody></table></div><div class="stages">
-<section><h3>首版</h3><p>186 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">8 / 8<span>100.0%</span>，失敗 0 / 8</p><div class="scroll">
+<section><h3>首版</h3><p>186 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">8 / 8<span>100.0%</span>，失敗 0 / 8</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-02-LLL/first/original.json</code>、<code>grader-output/186-02-LLL/first/focus.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
 <table><caption>逐例來源為 186 匿名Playwright 評分，含原版與焦點／選取</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
@@ -215,7 +235,7 @@ code { font-size: .9em; }
 <tr><td>02-C06</td><td>通過</td></tr>
 <tr><td>02-C07</td><td>通過</td></tr>
 <tr><td>02-C08</td><td>通過</td></tr></tbody></table></div></section>
-<section><h3>終版</h3><p>186 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">8 / 8<span>100.0%</span>，失敗 0 / 8</p><div class="scroll">
+<section><h3>終版</h3><p>186 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">8 / 8<span>100.0%</span>，失敗 0 / 8</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-02-LLL/final/original.json</code>、<code>grader-output/186-02-LLL/final/focus.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
 <table><caption>逐例來源為 186 匿名Playwright 評分，含原版與焦點／選取</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
@@ -236,7 +256,7 @@ code { font-size: .9em; }
 <tr><td>規劃</td><td>gpt-6-luna</td><td>medium</td><td>12,228</td><td>31.4</td></tr>
 <tr><td>實作</td><td>gpt-6-luna</td><td>medium</td><td>134,680</td><td>99.1</td></tr>
 <tr><td>審查</td><td>gpt-6.3-astra</td><td>high</td><td>143,395</td><td>143.1</td></tr></tbody></table></div><div class="stages">
-<section><h3>首版</h3><p>186 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">8 / 8<span>100.0%</span>，失敗 0 / 8</p><div class="scroll">
+<section><h3>首版</h3><p>186 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">8 / 8<span>100.0%</span>，失敗 0 / 8</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-02-LLH/first/original.json</code>、<code>grader-output/186-02-LLH/first/focus.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
 <table><caption>逐例來源為 186 匿名Playwright 評分，含原版與焦點／選取</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
@@ -249,7 +269,7 @@ code { font-size: .9em; }
 <tr><td>02-C06</td><td>通過</td></tr>
 <tr><td>02-C07</td><td>通過</td></tr>
 <tr><td>02-C08</td><td>通過</td></tr></tbody></table></div></section>
-<section><h3>終版</h3><p>186 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">3 / 8<span>37.5%</span>，失敗 5 / 8</p><div class="scroll">
+<section><h3>終版</h3><p>186 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">3 / 8<span>37.5%</span>，失敗 5 / 8</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-02-LLH/final/original.json</code>、<code>grader-output/186-02-LLH/final/focus.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
 <table><caption>逐例來源為 186 匿名Playwright 評分，含原版與焦點／選取</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
@@ -270,7 +290,7 @@ code { font-size: .9em; }
 <tr><td>規劃</td><td>gpt-6.2-sol</td><td>high</td><td>18,238</td><td>52.3</td></tr>
 <tr><td>實作</td><td>gpt-6-luna</td><td>medium</td><td>488,316</td><td>298.4</td></tr>
 <tr><td>審查</td><td>gpt-6.3-astra</td><td>high</td><td>123,867</td><td>126.3</td></tr></tbody></table></div><div class="stages">
-<section><h3>首版</h3><p>186 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">8 / 8<span>100.0%</span>，失敗 0 / 8</p><div class="scroll">
+<section><h3>首版</h3><p>186 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">8 / 8<span>100.0%</span>，失敗 0 / 8</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-02-MLH/first/original.json</code>、<code>grader-output/186-02-MLH/first/focus.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
 <table><caption>逐例來源為 186 匿名Playwright 評分，含原版與焦點／選取</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
@@ -283,7 +303,7 @@ code { font-size: .9em; }
 <tr><td>02-C06</td><td>通過</td></tr>
 <tr><td>02-C07</td><td>通過</td></tr>
 <tr><td>02-C08</td><td>通過</td></tr></tbody></table></div></section>
-<section><h3>終版</h3><p>186 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">8 / 8<span>100.0%</span>，失敗 0 / 8</p><div class="scroll">
+<section><h3>終版</h3><p>186 匿名Playwright 評分，含原版與焦點／選取</p><p class="score">8 / 8<span>100.0%</span>，失敗 0 / 8</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-02-MLH/final/original.json</code>、<code>grader-output/186-02-MLH/final/focus.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
 <table><caption>逐例來源為 186 匿名Playwright 評分，含原版與焦點／選取</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
@@ -304,15 +324,15 @@ code { font-size: .9em; }
 <tr><td>規劃</td><td>gpt-6-luna</td><td>medium</td><td>12,888</td><td>26.3</td></tr>
 <tr><td>實作</td><td>gpt-6-luna</td><td>medium</td><td>32,047</td><td>37.8</td></tr>
 <tr><td>審查</td><td>gpt-6-luna</td><td>medium</td><td>27,267</td><td>28.7</td></tr></tbody></table></div><div class="stages">
-<section><h3>首版</h3><p>186 匿名pytest 評分</p><p class="score">2 / 2<span>100.0%</span>，失敗 0 / 2</p><div class="scroll">
-<table><caption>逐例來源為 186 匿名pytest 評分</caption>
+<section><h3>首版</h3><p>186 匿名pytest CTRF 評分</p><p class="score">2 / 2<span>100.0%</span>，失敗 0 / 2</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-11-LLL/first/pytest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
+<table><caption>逐例來源為 186 匿名pytest CTRF 評分</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
 <tbody>
 <tr><td>11-C01</td><td>通過</td></tr>
 <tr><td>11-C02</td><td>通過</td></tr></tbody></table></div></section>
-<section><h3>終版</h3><p>186 匿名pytest 評分</p><p class="score">2 / 2<span>100.0%</span>，失敗 0 / 2</p><div class="scroll">
-<table><caption>逐例來源為 186 匿名pytest 評分</caption>
+<section><h3>終版</h3><p>186 匿名pytest CTRF 評分</p><p class="score">2 / 2<span>100.0%</span>，失敗 0 / 2</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-11-LLL/final/pytest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
+<table><caption>逐例來源為 186 匿名pytest CTRF 評分</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
 <tbody>
@@ -326,15 +346,15 @@ code { font-size: .9em; }
 <tr><td>規劃</td><td>gpt-6-luna</td><td>medium</td><td>14,618</td><td>28.0</td></tr>
 <tr><td>實作</td><td>gpt-6-luna</td><td>medium</td><td>56,779</td><td>56.0</td></tr>
 <tr><td>審查</td><td>gpt-6.3-astra</td><td>high</td><td>25,288</td><td>35.2</td></tr></tbody></table></div><div class="stages">
-<section><h3>首版</h3><p>186 匿名pytest 評分</p><p class="score">2 / 2<span>100.0%</span>，失敗 0 / 2</p><div class="scroll">
-<table><caption>逐例來源為 186 匿名pytest 評分</caption>
+<section><h3>首版</h3><p>186 匿名pytest CTRF 評分</p><p class="score">2 / 2<span>100.0%</span>，失敗 0 / 2</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-11-LLH/first/pytest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
+<table><caption>逐例來源為 186 匿名pytest CTRF 評分</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
 <tbody>
 <tr><td>11-C01</td><td>通過</td></tr>
 <tr><td>11-C02</td><td>通過</td></tr></tbody></table></div></section>
-<section><h3>終版</h3><p>186 匿名pytest 評分</p><p class="score">2 / 2<span>100.0%</span>，失敗 0 / 2</p><div class="scroll">
-<table><caption>逐例來源為 186 匿名pytest 評分</caption>
+<section><h3>終版</h3><p>186 匿名pytest CTRF 評分</p><p class="score">2 / 2<span>100.0%</span>，失敗 0 / 2</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-11-LLH/final/pytest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
+<table><caption>逐例來源為 186 匿名pytest CTRF 評分</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
 <tbody>
@@ -348,15 +368,15 @@ code { font-size: .9em; }
 <tr><td>規劃</td><td>gpt-6.2-sol</td><td>high</td><td>20,290</td><td>57.7</td></tr>
 <tr><td>實作</td><td>gpt-6-luna</td><td>medium</td><td>125,216</td><td>102.2</td></tr>
 <tr><td>審查</td><td>gpt-6.3-astra</td><td>high</td><td>125,985</td><td>76.6</td></tr></tbody></table></div><div class="stages">
-<section><h3>首版</h3><p>186 匿名pytest 評分</p><p class="score">2 / 2<span>100.0%</span>，失敗 0 / 2</p><div class="scroll">
-<table><caption>逐例來源為 186 匿名pytest 評分</caption>
+<section><h3>首版</h3><p>186 匿名pytest CTRF 評分</p><p class="score">2 / 2<span>100.0%</span>，失敗 0 / 2</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-11-MLH/first/pytest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
+<table><caption>逐例來源為 186 匿名pytest CTRF 評分</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
 <tbody>
 <tr><td>11-C01</td><td>通過</td></tr>
 <tr><td>11-C02</td><td>通過</td></tr></tbody></table></div></section>
-<section><h3>終版</h3><p>186 匿名pytest 評分</p><p class="score">2 / 2<span>100.0%</span>，失敗 0 / 2</p><div class="scroll">
-<table><caption>逐例來源為 186 匿名pytest 評分</caption>
+<section><h3>終版</h3><p>186 匿名pytest CTRF 評分</p><p class="score">2 / 2<span>100.0%</span>，失敗 0 / 2</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-11-MLH/final/pytest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
+<table><caption>逐例來源為 186 匿名pytest CTRF 評分</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
 <tbody>
@@ -370,15 +390,15 @@ code { font-size: .9em; }
 <tr><td>規劃</td><td>gpt-6.3-astra</td><td>high</td><td>23,515</td><td>54.2</td></tr>
 <tr><td>實作</td><td>gpt-6-luna</td><td>medium</td><td>230,412</td><td>161.9</td></tr>
 <tr><td>審查</td><td>gpt-6.2-sol</td><td>high</td><td>128,332</td><td>139.5</td></tr></tbody></table></div><div class="stages">
-<section><h3>首版</h3><p>186 匿名pytest 評分</p><p class="score">2 / 2<span>100.0%</span>，失敗 0 / 2</p><div class="scroll">
-<table><caption>逐例來源為 186 匿名pytest 評分</caption>
+<section><h3>首版</h3><p>186 匿名pytest CTRF 評分</p><p class="score">2 / 2<span>100.0%</span>，失敗 0 / 2</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-11-HLM/first/pytest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
+<table><caption>逐例來源為 186 匿名pytest CTRF 評分</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
 <tbody>
 <tr><td>11-C01</td><td>通過</td></tr>
 <tr><td>11-C02</td><td>通過</td></tr></tbody></table></div></section>
-<section><h3>終版</h3><p>186 匿名pytest 評分</p><p class="score">2 / 2<span>100.0%</span>，失敗 0 / 2</p><div class="scroll">
-<table><caption>逐例來源為 186 匿名pytest 評分</caption>
+<section><h3>終版</h3><p>186 匿名pytest CTRF 評分</p><p class="score">2 / 2<span>100.0%</span>，失敗 0 / 2</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-11-HLM/final/pytest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
+<table><caption>逐例來源為 186 匿名pytest CTRF 評分</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
 <tbody>
@@ -392,15 +412,15 @@ code { font-size: .9em; }
 <tr><td>規劃</td><td>gpt-6.2-sol</td><td>high</td><td>49,609</td><td>66.1</td></tr>
 <tr><td>實作</td><td>gpt-6.2-sol</td><td>high</td><td>116,532</td><td>116.9</td></tr>
 <tr><td>審查</td><td>gpt-6.2-sol</td><td>high</td><td>43,340</td><td>41.3</td></tr></tbody></table></div><div class="stages">
-<section><h3>首版</h3><p>186 匿名pytest 評分</p><p class="score">2 / 2<span>100.0%</span>，失敗 0 / 2</p><div class="scroll">
-<table><caption>逐例來源為 186 匿名pytest 評分</caption>
+<section><h3>首版</h3><p>186 匿名pytest CTRF 評分</p><p class="score">2 / 2<span>100.0%</span>，失敗 0 / 2</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-11-MMM/first/pytest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
+<table><caption>逐例來源為 186 匿名pytest CTRF 評分</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
 <tbody>
 <tr><td>11-C01</td><td>通過</td></tr>
 <tr><td>11-C02</td><td>通過</td></tr></tbody></table></div></section>
-<section><h3>終版</h3><p>186 匿名pytest 評分</p><p class="score">2 / 2<span>100.0%</span>，失敗 0 / 2</p><div class="scroll">
-<table><caption>逐例來源為 186 匿名pytest 評分</caption>
+<section><h3>終版</h3><p>186 匿名pytest CTRF 評分</p><p class="score">2 / 2<span>100.0%</span>，失敗 0 / 2</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-11-MMM/final/pytest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
+<table><caption>逐例來源為 186 匿名pytest CTRF 評分</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
 <tbody>
@@ -414,7 +434,7 @@ code { font-size: .9em; }
 <tr><td>規劃</td><td>gpt-6.2-sol</td><td>high</td><td>22,043</td><td>75.6</td></tr>
 <tr><td>實作</td><td>gpt-6-luna</td><td>medium</td><td>34,183</td><td>47.2</td></tr>
 <tr><td>審查</td><td>gpt-6.3-astra</td><td>high</td><td>29,613</td><td>28.9</td></tr></tbody></table></div><div class="stages">
-<section><h3>首版</h3><p>186 匿名Jest 評分</p><p class="score">37 / 55<span>67.3%</span>，失敗 18 / 55</p><div class="scroll">
+<section><h3>首版</h3><p>186 匿名Jest 評分</p><p class="score">37 / 55<span>67.3%</span>，失敗 18 / 55</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-21-MLH/first/jest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
 <table><caption>逐例來源為 186 匿名Jest 評分</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
@@ -474,7 +494,7 @@ code { font-size: .9em; }
 <tr><td>21-C53</td><td>通過</td></tr>
 <tr><td>21-C54</td><td>通過</td></tr>
 <tr><td>21-C55</td><td>通過</td></tr></tbody></table></div></section>
-<section><h3>終版</h3><p>186 匿名Jest 評分</p><p class="score">37 / 55<span>67.3%</span>，失敗 18 / 55</p><div class="scroll">
+<section><h3>終版</h3><p>186 匿名Jest 評分</p><p class="score">37 / 55<span>67.3%</span>，失敗 18 / 55</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-21-MLH/final/jest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
 <table><caption>逐例來源為 186 匿名Jest 評分</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
@@ -542,7 +562,7 @@ code { font-size: .9em; }
 <tr><td>規劃</td><td>gpt-6.3-astra</td><td>high</td><td>14,946</td><td>55.4</td></tr>
 <tr><td>實作</td><td>gpt-6-luna</td><td>medium</td><td>79,456</td><td>69.3</td></tr>
 <tr><td>審查</td><td>gpt-6.2-sol</td><td>high</td><td>95,658</td><td>117.0</td></tr></tbody></table></div><div class="stages">
-<section><h3>首版</h3><p>186 匿名Jest 評分</p><p class="score">35 / 55<span>63.6%</span>，失敗 20 / 55</p><div class="scroll">
+<section><h3>首版</h3><p>186 匿名Jest 評分</p><p class="score">35 / 55<span>63.6%</span>，失敗 20 / 55</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-21-HLM/first/jest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
 <table><caption>逐例來源為 186 匿名Jest 評分</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
@@ -602,7 +622,7 @@ code { font-size: .9em; }
 <tr><td>21-C53</td><td>通過</td></tr>
 <tr><td>21-C54</td><td>通過</td></tr>
 <tr><td>21-C55</td><td>通過</td></tr></tbody></table></div></section>
-<section><h3>終版</h3><p>186 匿名Jest 評分</p><p class="score">35 / 55<span>63.6%</span>，失敗 20 / 55</p><div class="scroll">
+<section><h3>終版</h3><p>186 匿名Jest 評分</p><p class="score">35 / 55<span>63.6%</span>，失敗 20 / 55</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-21-HLM/final/jest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
 <table><caption>逐例來源為 186 匿名Jest 評分</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
@@ -670,7 +690,7 @@ code { font-size: .9em; }
 <tr><td>規劃</td><td>gpt-6.2-sol</td><td>high</td><td>22,706</td><td>81.4</td></tr>
 <tr><td>實作</td><td>gpt-6.2-sol</td><td>high</td><td>388,726</td><td>230.3</td></tr>
 <tr><td>審查</td><td>gpt-6.2-sol</td><td>high</td><td>108,297</td><td>66.3</td></tr></tbody></table></div><div class="stages">
-<section><h3>首版</h3><p>186 匿名Jest 評分</p><p class="score">47 / 55<span>85.5%</span>，失敗 8 / 55</p><div class="scroll">
+<section><h3>首版</h3><p>186 匿名Jest 評分</p><p class="score">47 / 55<span>85.5%</span>，失敗 8 / 55</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-21-MMM/first/jest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
 <table><caption>逐例來源為 186 匿名Jest 評分</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
@@ -730,7 +750,7 @@ code { font-size: .9em; }
 <tr><td>21-C53</td><td>通過</td></tr>
 <tr><td>21-C54</td><td>通過</td></tr>
 <tr><td>21-C55</td><td>通過</td></tr></tbody></table></div></section>
-<section><h3>終版</h3><p>186 匿名Jest 評分</p><p class="score">47 / 55<span>85.5%</span>，失敗 8 / 55</p><div class="scroll">
+<section><h3>終版</h3><p>186 匿名Jest 評分</p><p class="score">47 / 55<span>85.5%</span>，失敗 8 / 55</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-21-MMM/final/jest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
 <table><caption>逐例來源為 186 匿名Jest 評分</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
@@ -798,7 +818,7 @@ code { font-size: .9em; }
 <tr><td>規劃</td><td>gpt-6-luna</td><td>medium</td><td>11,325</td><td>30.6</td></tr>
 <tr><td>實作</td><td>gpt-6-luna</td><td>medium</td><td>33,206</td><td>44.2</td></tr>
 <tr><td>審查</td><td>gpt-6-luna</td><td>medium</td><td>16,298</td><td>15.5</td></tr></tbody></table></div><div class="stages">
-<section><h3>首版</h3><p>186 匿名Jest 評分</p><p class="score">34 / 55<span>61.8%</span>，失敗 21 / 55</p><div class="scroll">
+<section><h3>首版</h3><p>186 匿名Jest 評分</p><p class="score">34 / 55<span>61.8%</span>，失敗 21 / 55</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-21-LLL/first/jest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
 <table><caption>逐例來源為 186 匿名Jest 評分</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
@@ -858,7 +878,7 @@ code { font-size: .9em; }
 <tr><td>21-C53</td><td>通過</td></tr>
 <tr><td>21-C54</td><td>通過</td></tr>
 <tr><td>21-C55</td><td>通過</td></tr></tbody></table></div></section>
-<section><h3>終版</h3><p>186 匿名Jest 評分</p><p class="score">34 / 55<span>61.8%</span>，失敗 21 / 55</p><div class="scroll">
+<section><h3>終版</h3><p>186 匿名Jest 評分</p><p class="score">34 / 55<span>61.8%</span>，失敗 21 / 55</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-21-LLL/final/jest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
 <table><caption>逐例來源為 186 匿名Jest 評分</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
@@ -926,7 +946,7 @@ code { font-size: .9em; }
 <tr><td>規劃</td><td>gpt-6-luna</td><td>medium</td><td>11,503</td><td>32.7</td></tr>
 <tr><td>實作</td><td>gpt-6-luna</td><td>medium</td><td>42,531</td><td>55.4</td></tr>
 <tr><td>審查</td><td>gpt-6.3-astra</td><td>high</td><td>19,654</td><td>27.4</td></tr></tbody></table></div><div class="stages">
-<section><h3>首版</h3><p>186 匿名Jest 評分</p><p class="score">39 / 55<span>70.9%</span>，失敗 16 / 55</p><div class="scroll">
+<section><h3>首版</h3><p>186 匿名Jest 評分</p><p class="score">39 / 55<span>70.9%</span>，失敗 16 / 55</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-21-LLH/first/jest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
 <table><caption>逐例來源為 186 匿名Jest 評分</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
@@ -986,7 +1006,7 @@ code { font-size: .9em; }
 <tr><td>21-C53</td><td>通過</td></tr>
 <tr><td>21-C54</td><td>通過</td></tr>
 <tr><td>21-C55</td><td>失敗</td></tr></tbody></table></div></section>
-<section><h3>終版</h3><p>186 匿名Jest 評分</p><p class="score">39 / 55<span>70.9%</span>，失敗 16 / 55</p><div class="scroll">
+<section><h3>終版</h3><p>186 匿名Jest 評分</p><p class="score">39 / 55<span>70.9%</span>，失敗 16 / 55</p><p>公開 ZIP 的去敏輸出 <code>grader-output/186-21-LLH/final/jest.json</code>。測例 JSON Pointer 見對應的 <code>cases/</code> 紀錄。</p><div class="scroll">
 <table><caption>逐例來源為 186 匿名Jest 評分</caption>
 <thead>
 <tr><th scope="col">測例 ID</th><th scope="col">結果</th></tr></thead>
@@ -1078,6 +1098,66 @@ code { font-size: .9em; }
     for (const target of document.querySelectorAll('th[data-drop]')) target.removeAttribute('data-drop');
   }
 
+  function enableTouchReorder(table) {
+    const scroller = table.closest(".scroll");
+    const headers = table.tHead.rows[0].cells;
+    let active = null;
+
+    function targetAt(x, y) {
+      const headerRow = table.tHead.getBoundingClientRect();
+      const viewport = scroller.getBoundingClientRect();
+      if (y < headerRow.top - 24 || y > headerRow.bottom + 24 || x < viewport.left || x > viewport.right) return null;
+      return [...headers].find(header => {
+        const bounds = header.getBoundingClientRect();
+        return x >= bounds.left && x < bounds.right;
+      });
+    }
+
+    function trackDrop() {
+      const viewport = scroller.getBoundingClientRect();
+      const zone = 40;
+      if (targetAt(active.x, active.y)) {
+        if (active.x > viewport.right - zone) scroller.scrollLeft += 9;
+        if (active.x < viewport.left + zone) scroller.scrollLeft -= 9;
+      }
+      clearDropTargets();
+      const target = targetAt(active.x, active.y);
+      if (target && target !== active.header) target.dataset.drop = "true";
+      active.frame = requestAnimationFrame(trackDrop);
+    }
+
+    for (const header of headers) {
+      const handle = header.querySelector("[data-touch-grip]");
+      handle.addEventListener("pointerdown", event => {
+        if (active || !event.isPrimary || event.pointerType !== "touch") return;
+        event.preventDefault();
+        handle.setPointerCapture(event.pointerId);
+        header.dataset.touchMoving = "true";
+        active = { id: event.pointerId, header, startX: event.clientX, x: event.clientX, y: event.clientY, frame: null };
+      });
+      handle.addEventListener("pointermove", event => {
+        if (active?.id !== event.pointerId) return;
+        active.x = event.clientX;
+        active.y = event.clientY;
+        if (active.frame === null && Math.abs(active.x - active.startX) >= 8) trackDrop();
+      });
+      function finish(event) {
+        if (active?.id !== event.pointerId) return;
+        const moved = active.frame !== null;
+        if (moved) cancelAnimationFrame(active.frame);
+        delete active.header.dataset.touchMoving;
+        active = null;
+        clearDropTargets();
+        if (!moved || event.type !== "pointerup") return;
+        const target = targetAt(event.clientX, event.clientY);
+        if (target) moveColumn(header.dataset.col, target.dataset.col);
+      }
+      handle.addEventListener("pointerup", finish);
+      handle.addEventListener("pointercancel", finish);
+      handle.addEventListener("lostpointercapture", finish);
+    }
+  }
+
   function updateSort(table, selected = null, direction = 'ascending') {
     for (const header of table.tHead.rows[0].cells) {
       header.removeAttribute('aria-sort');
@@ -1109,6 +1189,7 @@ code { font-size: .9em; }
   }
 
   for (const table of tables) {
+    enableTouchReorder(table);
     for (const header of table.tHead.rows[0].cells) {
       const key = header.dataset.col;
       const button = header.querySelector('button');
@@ -1121,6 +1202,10 @@ code { font-size: .9em; }
         button.focus();
       });
       header.addEventListener('dragstart', event => {
+        if (header.hasAttribute("data-touch-moving")) {
+          event.preventDefault();
+          return;
+        }
         dragging = key;
         event.dataTransfer.setData('text/plain', key);
         event.dataTransfer.effectAllowed = 'move';
@@ -1150,19 +1235,26 @@ code { font-size: .9em; }
     applyOrder();
     for (const table of tables) {
       table.tBodies[0].append(...initialRows.get(table));
+      table.closest(".scroll").scrollLeft = 0;
       updateSort(table);
     }
   });
 
-  function openLinkedCase() {
-    const detail = document.getElementById(location.hash.slice(1));
-    if (detail instanceof HTMLDetailsElement) {
-      detail.open = true;
-      detail.scrollIntoView({ block: 'start' });
-    }
+  function openLinkedCase(fragment) {
+    const detail = document.getElementById(fragment.slice(1));
+    if (!(detail instanceof HTMLDetailsElement)) return;
+    detail.open = true;
+    detail.scrollIntoView({ block: "start" });
   }
-  window.addEventListener('hashchange', openLinkedCase);
-  openLinkedCase();
+
+  document.addEventListener("click", event => {
+    const link = event.target.closest('a[href^="#case-"]');
+    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const detail = document.getElementById(link.hash.slice(1));
+    if (detail instanceof HTMLDetailsElement) detail.open = true;
+  });
+  window.addEventListener("hashchange", () => openLinkedCase(location.hash));
+  openLinkedCase(location.hash);
 })();
 </script>
 </body>

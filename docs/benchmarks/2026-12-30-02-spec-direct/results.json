@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "round": "2026-12-30-02-spec-direct",
   "title": "02｜規格直接開工",
   "skill_d_commit": "dfbe9e54a0ad6a170ea18304d2efea5f8cc2fed4",
@@ -147,7 +147,45 @@
             "02-C07": "passed",
             "02-C08": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 1,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "original",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/186-02-HLM/first/original.json",
+              "sha256": "fba389fd7dda0a533bc068e9eb730097b2b02335557cd366908e006ffc7671a4",
+              "case_pointers": {
+                "02-C01": "/suites/0/specs/0/tests/0",
+                "02-C02": "/suites/1/specs/0/tests/0",
+                "02-C03": "/suites/2/specs/0/tests/0",
+                "02-C04": "/suites/3/specs/0/tests/0",
+                "02-C05": "/suites/4/specs/0/tests/0"
+              }
+            },
+            {
+              "source": {
+                "item": 186,
+                "order": 1,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "focus",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/186-02-HLM/first/focus.json",
+              "sha256": "7c670bd392e30942cb928b66333686e6fc5c26f6dca825ddf643dc2dc2a4a046",
+              "case_pointers": {
+                "02-C06": "/suites/0/specs/0/tests/0",
+                "02-C07": "/suites/0/specs/1/tests/0",
+                "02-C08": "/suites/0/specs/2/tests/0"
+              }
+            }
+          ]
         },
         "final": {
           "source": "186 匿名Playwright 評分，含原版與焦點／選取",
@@ -169,7 +207,45 @@
             "02-C07": "passed",
             "02-C08": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 1,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "original",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/186-02-HLM/final/original.json",
+              "sha256": "fba389fd7dda0a533bc068e9eb730097b2b02335557cd366908e006ffc7671a4",
+              "case_pointers": {
+                "02-C01": "/suites/0/specs/0/tests/0",
+                "02-C02": "/suites/1/specs/0/tests/0",
+                "02-C03": "/suites/2/specs/0/tests/0",
+                "02-C04": "/suites/3/specs/0/tests/0",
+                "02-C05": "/suites/4/specs/0/tests/0"
+              }
+            },
+            {
+              "source": {
+                "item": 186,
+                "order": 1,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "focus",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/186-02-HLM/final/focus.json",
+              "sha256": "7c670bd392e30942cb928b66333686e6fc5c26f6dca825ddf643dc2dc2a4a046",
+              "case_pointers": {
+                "02-C06": "/suites/0/specs/0/tests/0",
+                "02-C07": "/suites/0/specs/1/tests/0",
+                "02-C08": "/suites/0/specs/2/tests/0"
+              }
+            }
+          ]
         }
       },
       "spec_summary": {
@@ -232,7 +308,45 @@
             "02-C07": "passed",
             "02-C08": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 2,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "original",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/186-02-MMM/first/original.json",
+              "sha256": "fba389fd7dda0a533bc068e9eb730097b2b02335557cd366908e006ffc7671a4",
+              "case_pointers": {
+                "02-C01": "/suites/0/specs/0/tests/0",
+                "02-C02": "/suites/1/specs/0/tests/0",
+                "02-C03": "/suites/2/specs/0/tests/0",
+                "02-C04": "/suites/3/specs/0/tests/0",
+                "02-C05": "/suites/4/specs/0/tests/0"
+              }
+            },
+            {
+              "source": {
+                "item": 186,
+                "order": 2,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "focus",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/186-02-MMM/first/focus.json",
+              "sha256": "7c670bd392e30942cb928b66333686e6fc5c26f6dca825ddf643dc2dc2a4a046",
+              "case_pointers": {
+                "02-C06": "/suites/0/specs/0/tests/0",
+                "02-C07": "/suites/0/specs/1/tests/0",
+                "02-C08": "/suites/0/specs/2/tests/0"
+              }
+            }
+          ]
         },
         "final": {
           "source": "186 匿名Playwright 評分，含原版與焦點／選取",
@@ -254,7 +368,45 @@
             "02-C07": "passed",
             "02-C08": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 2,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "original",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/186-02-MMM/final/original.json",
+              "sha256": "fba389fd7dda0a533bc068e9eb730097b2b02335557cd366908e006ffc7671a4",
+              "case_pointers": {
+                "02-C01": "/suites/0/specs/0/tests/0",
+                "02-C02": "/suites/1/specs/0/tests/0",
+                "02-C03": "/suites/2/specs/0/tests/0",
+                "02-C04": "/suites/3/specs/0/tests/0",
+                "02-C05": "/suites/4/specs/0/tests/0"
+              }
+            },
+            {
+              "source": {
+                "item": 186,
+                "order": 2,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "focus",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/186-02-MMM/final/focus.json",
+              "sha256": "7c670bd392e30942cb928b66333686e6fc5c26f6dca825ddf643dc2dc2a4a046",
+              "case_pointers": {
+                "02-C06": "/suites/0/specs/0/tests/0",
+                "02-C07": "/suites/0/specs/1/tests/0",
+                "02-C08": "/suites/0/specs/2/tests/0"
+              }
+            }
+          ]
         }
       },
       "spec_summary": {
@@ -317,7 +469,45 @@
             "02-C07": "passed",
             "02-C08": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 3,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "original",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/186-02-LLL/first/original.json",
+              "sha256": "fba389fd7dda0a533bc068e9eb730097b2b02335557cd366908e006ffc7671a4",
+              "case_pointers": {
+                "02-C01": "/suites/0/specs/0/tests/0",
+                "02-C02": "/suites/1/specs/0/tests/0",
+                "02-C03": "/suites/2/specs/0/tests/0",
+                "02-C04": "/suites/3/specs/0/tests/0",
+                "02-C05": "/suites/4/specs/0/tests/0"
+              }
+            },
+            {
+              "source": {
+                "item": 186,
+                "order": 3,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "focus",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/186-02-LLL/first/focus.json",
+              "sha256": "7c670bd392e30942cb928b66333686e6fc5c26f6dca825ddf643dc2dc2a4a046",
+              "case_pointers": {
+                "02-C06": "/suites/0/specs/0/tests/0",
+                "02-C07": "/suites/0/specs/1/tests/0",
+                "02-C08": "/suites/0/specs/2/tests/0"
+              }
+            }
+          ]
         },
         "final": {
           "source": "186 匿名Playwright 評分，含原版與焦點／選取",
@@ -339,7 +529,45 @@
             "02-C07": "passed",
             "02-C08": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 3,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "original",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/186-02-LLL/final/original.json",
+              "sha256": "fba389fd7dda0a533bc068e9eb730097b2b02335557cd366908e006ffc7671a4",
+              "case_pointers": {
+                "02-C01": "/suites/0/specs/0/tests/0",
+                "02-C02": "/suites/1/specs/0/tests/0",
+                "02-C03": "/suites/2/specs/0/tests/0",
+                "02-C04": "/suites/3/specs/0/tests/0",
+                "02-C05": "/suites/4/specs/0/tests/0"
+              }
+            },
+            {
+              "source": {
+                "item": 186,
+                "order": 3,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "focus",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/186-02-LLL/final/focus.json",
+              "sha256": "7c670bd392e30942cb928b66333686e6fc5c26f6dca825ddf643dc2dc2a4a046",
+              "case_pointers": {
+                "02-C06": "/suites/0/specs/0/tests/0",
+                "02-C07": "/suites/0/specs/1/tests/0",
+                "02-C08": "/suites/0/specs/2/tests/0"
+              }
+            }
+          ]
         }
       },
       "spec_summary": {
@@ -402,7 +630,45 @@
             "02-C07": "passed",
             "02-C08": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 4,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "original",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/186-02-LLH/first/original.json",
+              "sha256": "fba389fd7dda0a533bc068e9eb730097b2b02335557cd366908e006ffc7671a4",
+              "case_pointers": {
+                "02-C01": "/suites/0/specs/0/tests/0",
+                "02-C02": "/suites/1/specs/0/tests/0",
+                "02-C03": "/suites/2/specs/0/tests/0",
+                "02-C04": "/suites/3/specs/0/tests/0",
+                "02-C05": "/suites/4/specs/0/tests/0"
+              }
+            },
+            {
+              "source": {
+                "item": 186,
+                "order": 4,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "focus",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/186-02-LLH/first/focus.json",
+              "sha256": "7c670bd392e30942cb928b66333686e6fc5c26f6dca825ddf643dc2dc2a4a046",
+              "case_pointers": {
+                "02-C06": "/suites/0/specs/0/tests/0",
+                "02-C07": "/suites/0/specs/1/tests/0",
+                "02-C08": "/suites/0/specs/2/tests/0"
+              }
+            }
+          ]
         },
         "final": {
           "source": "186 匿名Playwright 評分，含原版與焦點／選取",
@@ -424,7 +690,45 @@
             "02-C07": "failed",
             "02-C08": "failed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 4,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "original",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/186-02-LLH/final/original.json",
+              "sha256": "4dd827f9c1e8e4078c0a980e5ee9f69a758a92f824466f49139c4b9975f2f0d2",
+              "case_pointers": {
+                "02-C01": "/suites/0/specs/0/tests/0",
+                "02-C02": "/suites/1/specs/0/tests/0",
+                "02-C03": "/suites/2/specs/0/tests/0",
+                "02-C04": "/suites/3/specs/0/tests/0",
+                "02-C05": "/suites/4/specs/0/tests/0"
+              }
+            },
+            {
+              "source": {
+                "item": 186,
+                "order": 4,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "focus",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/186-02-LLH/final/focus.json",
+              "sha256": "5dafa6d074767d96078a836d18c7e42546eb2f1fd53667d7604d6013565e1865",
+              "case_pointers": {
+                "02-C06": "/suites/0/specs/0/tests/0",
+                "02-C07": "/suites/0/specs/1/tests/0",
+                "02-C08": "/suites/0/specs/2/tests/0"
+              }
+            }
+          ]
         }
       },
       "spec_summary": {
@@ -487,7 +791,45 @@
             "02-C07": "passed",
             "02-C08": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 5,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "original",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/186-02-MLH/first/original.json",
+              "sha256": "fba389fd7dda0a533bc068e9eb730097b2b02335557cd366908e006ffc7671a4",
+              "case_pointers": {
+                "02-C01": "/suites/0/specs/0/tests/0",
+                "02-C02": "/suites/1/specs/0/tests/0",
+                "02-C03": "/suites/2/specs/0/tests/0",
+                "02-C04": "/suites/3/specs/0/tests/0",
+                "02-C05": "/suites/4/specs/0/tests/0"
+              }
+            },
+            {
+              "source": {
+                "item": 186,
+                "order": 5,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "focus",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/186-02-MLH/first/focus.json",
+              "sha256": "7c670bd392e30942cb928b66333686e6fc5c26f6dca825ddf643dc2dc2a4a046",
+              "case_pointers": {
+                "02-C06": "/suites/0/specs/0/tests/0",
+                "02-C07": "/suites/0/specs/1/tests/0",
+                "02-C08": "/suites/0/specs/2/tests/0"
+              }
+            }
+          ]
         },
         "final": {
           "source": "186 匿名Playwright 評分，含原版與焦點／選取",
@@ -509,7 +851,45 @@
             "02-C07": "passed",
             "02-C08": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 5,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "original",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/186-02-MLH/final/original.json",
+              "sha256": "fba389fd7dda0a533bc068e9eb730097b2b02335557cd366908e006ffc7671a4",
+              "case_pointers": {
+                "02-C01": "/suites/0/specs/0/tests/0",
+                "02-C02": "/suites/1/specs/0/tests/0",
+                "02-C03": "/suites/2/specs/0/tests/0",
+                "02-C04": "/suites/3/specs/0/tests/0",
+                "02-C05": "/suites/4/specs/0/tests/0"
+              }
+            },
+            {
+              "source": {
+                "item": 186,
+                "order": 5,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "focus",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/186-02-MLH/final/focus.json",
+              "sha256": "7c670bd392e30942cb928b66333686e6fc5c26f6dca825ddf643dc2dc2a4a046",
+              "case_pointers": {
+                "02-C06": "/suites/0/specs/0/tests/0",
+                "02-C07": "/suites/0/specs/1/tests/0",
+                "02-C08": "/suites/0/specs/2/tests/0"
+              }
+            }
+          ]
         }
       },
       "spec_summary": {
@@ -553,7 +933,7 @@
       "end_to_end_seconds": 108.835,
       "stages": {
         "first": {
-          "source": "186 匿名pytest 評分",
+          "source": "186 匿名pytest CTRF 評分",
           "expected": 2,
           "counts": {
             "passed": 2,
@@ -566,10 +946,28 @@
             "11-C01": "passed",
             "11-C02": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 6,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "pytest",
+                "reporter": "pytest CTRF JSON"
+              },
+              "entry": "grader-output/186-11-LLL/first/pytest.json",
+              "sha256": "f7af5e0079dc30e434d3b350d2ed5668ae0bdfff57181f9d8996fe39759f72f0",
+              "case_pointers": {
+                "11-C01": "/results/tests/0",
+                "11-C02": "/results/tests/1"
+              }
+            }
+          ]
         },
         "final": {
-          "source": "186 匿名pytest 評分",
+          "source": "186 匿名pytest CTRF 評分",
           "expected": 2,
           "counts": {
             "passed": 2,
@@ -582,7 +980,25 @@
             "11-C01": "passed",
             "11-C02": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 6,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "pytest",
+                "reporter": "pytest CTRF JSON"
+              },
+              "entry": "grader-output/186-11-LLL/final/pytest.json",
+              "sha256": "f7af5e0079dc30e434d3b350d2ed5668ae0bdfff57181f9d8996fe39759f72f0",
+              "case_pointers": {
+                "11-C01": "/results/tests/0",
+                "11-C02": "/results/tests/1"
+              }
+            }
+          ]
         }
       },
       "spec_summary": {
@@ -626,7 +1042,7 @@
       "end_to_end_seconds": 134.886,
       "stages": {
         "first": {
-          "source": "186 匿名pytest 評分",
+          "source": "186 匿名pytest CTRF 評分",
           "expected": 2,
           "counts": {
             "passed": 2,
@@ -639,10 +1055,28 @@
             "11-C01": "passed",
             "11-C02": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 7,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "pytest",
+                "reporter": "pytest CTRF JSON"
+              },
+              "entry": "grader-output/186-11-LLH/first/pytest.json",
+              "sha256": "f7af5e0079dc30e434d3b350d2ed5668ae0bdfff57181f9d8996fe39759f72f0",
+              "case_pointers": {
+                "11-C01": "/results/tests/0",
+                "11-C02": "/results/tests/1"
+              }
+            }
+          ]
         },
         "final": {
-          "source": "186 匿名pytest 評分",
+          "source": "186 匿名pytest CTRF 評分",
           "expected": 2,
           "counts": {
             "passed": 2,
@@ -655,7 +1089,25 @@
             "11-C01": "passed",
             "11-C02": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 7,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "pytest",
+                "reporter": "pytest CTRF JSON"
+              },
+              "entry": "grader-output/186-11-LLH/final/pytest.json",
+              "sha256": "f7af5e0079dc30e434d3b350d2ed5668ae0bdfff57181f9d8996fe39759f72f0",
+              "case_pointers": {
+                "11-C01": "/results/tests/0",
+                "11-C02": "/results/tests/1"
+              }
+            }
+          ]
         }
       },
       "spec_summary": {
@@ -699,7 +1151,7 @@
       "end_to_end_seconds": 251.568,
       "stages": {
         "first": {
-          "source": "186 匿名pytest 評分",
+          "source": "186 匿名pytest CTRF 評分",
           "expected": 2,
           "counts": {
             "passed": 2,
@@ -712,10 +1164,28 @@
             "11-C01": "passed",
             "11-C02": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 8,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "pytest",
+                "reporter": "pytest CTRF JSON"
+              },
+              "entry": "grader-output/186-11-MLH/first/pytest.json",
+              "sha256": "f7af5e0079dc30e434d3b350d2ed5668ae0bdfff57181f9d8996fe39759f72f0",
+              "case_pointers": {
+                "11-C01": "/results/tests/0",
+                "11-C02": "/results/tests/1"
+              }
+            }
+          ]
         },
         "final": {
-          "source": "186 匿名pytest 評分",
+          "source": "186 匿名pytest CTRF 評分",
           "expected": 2,
           "counts": {
             "passed": 2,
@@ -728,7 +1198,25 @@
             "11-C01": "passed",
             "11-C02": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 8,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "pytest",
+                "reporter": "pytest CTRF JSON"
+              },
+              "entry": "grader-output/186-11-MLH/final/pytest.json",
+              "sha256": "f7af5e0079dc30e434d3b350d2ed5668ae0bdfff57181f9d8996fe39759f72f0",
+              "case_pointers": {
+                "11-C01": "/results/tests/0",
+                "11-C02": "/results/tests/1"
+              }
+            }
+          ]
         }
       },
       "spec_summary": {
@@ -772,7 +1260,7 @@
       "end_to_end_seconds": 375.343,
       "stages": {
         "first": {
-          "source": "186 匿名pytest 評分",
+          "source": "186 匿名pytest CTRF 評分",
           "expected": 2,
           "counts": {
             "passed": 2,
@@ -785,10 +1273,28 @@
             "11-C01": "passed",
             "11-C02": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 9,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "pytest",
+                "reporter": "pytest CTRF JSON"
+              },
+              "entry": "grader-output/186-11-HLM/first/pytest.json",
+              "sha256": "f7af5e0079dc30e434d3b350d2ed5668ae0bdfff57181f9d8996fe39759f72f0",
+              "case_pointers": {
+                "11-C01": "/results/tests/0",
+                "11-C02": "/results/tests/1"
+              }
+            }
+          ]
         },
         "final": {
-          "source": "186 匿名pytest 評分",
+          "source": "186 匿名pytest CTRF 評分",
           "expected": 2,
           "counts": {
             "passed": 2,
@@ -801,7 +1307,25 @@
             "11-C01": "passed",
             "11-C02": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 9,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "pytest",
+                "reporter": "pytest CTRF JSON"
+              },
+              "entry": "grader-output/186-11-HLM/final/pytest.json",
+              "sha256": "f7af5e0079dc30e434d3b350d2ed5668ae0bdfff57181f9d8996fe39759f72f0",
+              "case_pointers": {
+                "11-C01": "/results/tests/0",
+                "11-C02": "/results/tests/1"
+              }
+            }
+          ]
         }
       },
       "spec_summary": {
@@ -845,7 +1369,7 @@
       "end_to_end_seconds": 241.919,
       "stages": {
         "first": {
-          "source": "186 匿名pytest 評分",
+          "source": "186 匿名pytest CTRF 評分",
           "expected": 2,
           "counts": {
             "passed": 2,
@@ -858,10 +1382,28 @@
             "11-C01": "passed",
             "11-C02": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 10,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "pytest",
+                "reporter": "pytest CTRF JSON"
+              },
+              "entry": "grader-output/186-11-MMM/first/pytest.json",
+              "sha256": "f7af5e0079dc30e434d3b350d2ed5668ae0bdfff57181f9d8996fe39759f72f0",
+              "case_pointers": {
+                "11-C01": "/results/tests/0",
+                "11-C02": "/results/tests/1"
+              }
+            }
+          ]
         },
         "final": {
-          "source": "186 匿名pytest 評分",
+          "source": "186 匿名pytest CTRF 評分",
           "expected": 2,
           "counts": {
             "passed": 2,
@@ -874,7 +1416,25 @@
             "11-C01": "passed",
             "11-C02": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 10,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "pytest",
+                "reporter": "pytest CTRF JSON"
+              },
+              "entry": "grader-output/186-11-MMM/final/pytest.json",
+              "sha256": "f7af5e0079dc30e434d3b350d2ed5668ae0bdfff57181f9d8996fe39759f72f0",
+              "case_pointers": {
+                "11-C01": "/results/tests/0",
+                "11-C02": "/results/tests/1"
+              }
+            }
+          ]
         }
       },
       "spec_summary": {
@@ -984,7 +1544,78 @@
             "21-C54": "passed",
             "21-C55": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 11,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "jest",
+                "reporter": "Jest JSON"
+              },
+              "entry": "grader-output/186-21-MLH/first/jest.json",
+              "sha256": "3ddc3075a8af90af0e1aaf276a7d06404da26feb57b3b13b65524f04fbfb45eb",
+              "case_pointers": {
+                "21-C01": "/testResults/0/assertionResults/0",
+                "21-C02": "/testResults/0/assertionResults/1",
+                "21-C03": "/testResults/0/assertionResults/2",
+                "21-C04": "/testResults/0/assertionResults/3",
+                "21-C05": "/testResults/0/assertionResults/4",
+                "21-C06": "/testResults/0/assertionResults/5",
+                "21-C07": "/testResults/0/assertionResults/6",
+                "21-C08": "/testResults/0/assertionResults/7",
+                "21-C09": "/testResults/0/assertionResults/8",
+                "21-C10": "/testResults/0/assertionResults/9",
+                "21-C11": "/testResults/0/assertionResults/10",
+                "21-C12": "/testResults/0/assertionResults/11",
+                "21-C13": "/testResults/0/assertionResults/12",
+                "21-C14": "/testResults/0/assertionResults/13",
+                "21-C15": "/testResults/0/assertionResults/14",
+                "21-C16": "/testResults/0/assertionResults/15",
+                "21-C17": "/testResults/0/assertionResults/16",
+                "21-C18": "/testResults/0/assertionResults/17",
+                "21-C19": "/testResults/0/assertionResults/18",
+                "21-C20": "/testResults/0/assertionResults/19",
+                "21-C21": "/testResults/0/assertionResults/20",
+                "21-C22": "/testResults/0/assertionResults/21",
+                "21-C23": "/testResults/0/assertionResults/22",
+                "21-C24": "/testResults/0/assertionResults/23",
+                "21-C25": "/testResults/0/assertionResults/24",
+                "21-C26": "/testResults/0/assertionResults/25",
+                "21-C27": "/testResults/0/assertionResults/26",
+                "21-C28": "/testResults/0/assertionResults/27",
+                "21-C29": "/testResults/0/assertionResults/28",
+                "21-C30": "/testResults/0/assertionResults/29",
+                "21-C31": "/testResults/0/assertionResults/30",
+                "21-C32": "/testResults/0/assertionResults/31",
+                "21-C33": "/testResults/0/assertionResults/32",
+                "21-C34": "/testResults/0/assertionResults/33",
+                "21-C35": "/testResults/0/assertionResults/34",
+                "21-C36": "/testResults/0/assertionResults/35",
+                "21-C37": "/testResults/0/assertionResults/36",
+                "21-C38": "/testResults/0/assertionResults/37",
+                "21-C39": "/testResults/0/assertionResults/38",
+                "21-C40": "/testResults/0/assertionResults/39",
+                "21-C41": "/testResults/0/assertionResults/40",
+                "21-C42": "/testResults/0/assertionResults/41",
+                "21-C43": "/testResults/0/assertionResults/42",
+                "21-C44": "/testResults/0/assertionResults/43",
+                "21-C45": "/testResults/0/assertionResults/44",
+                "21-C46": "/testResults/0/assertionResults/45",
+                "21-C47": "/testResults/0/assertionResults/46",
+                "21-C48": "/testResults/0/assertionResults/47",
+                "21-C49": "/testResults/0/assertionResults/48",
+                "21-C50": "/testResults/0/assertionResults/49",
+                "21-C51": "/testResults/0/assertionResults/50",
+                "21-C52": "/testResults/0/assertionResults/51",
+                "21-C53": "/testResults/0/assertionResults/52",
+                "21-C54": "/testResults/0/assertionResults/53",
+                "21-C55": "/testResults/0/assertionResults/54"
+              }
+            }
+          ]
         },
         "final": {
           "source": "186 匿名Jest 評分",
@@ -1053,7 +1684,78 @@
             "21-C54": "passed",
             "21-C55": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 11,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "jest",
+                "reporter": "Jest JSON"
+              },
+              "entry": "grader-output/186-21-MLH/final/jest.json",
+              "sha256": "3ddc3075a8af90af0e1aaf276a7d06404da26feb57b3b13b65524f04fbfb45eb",
+              "case_pointers": {
+                "21-C01": "/testResults/0/assertionResults/0",
+                "21-C02": "/testResults/0/assertionResults/1",
+                "21-C03": "/testResults/0/assertionResults/2",
+                "21-C04": "/testResults/0/assertionResults/3",
+                "21-C05": "/testResults/0/assertionResults/4",
+                "21-C06": "/testResults/0/assertionResults/5",
+                "21-C07": "/testResults/0/assertionResults/6",
+                "21-C08": "/testResults/0/assertionResults/7",
+                "21-C09": "/testResults/0/assertionResults/8",
+                "21-C10": "/testResults/0/assertionResults/9",
+                "21-C11": "/testResults/0/assertionResults/10",
+                "21-C12": "/testResults/0/assertionResults/11",
+                "21-C13": "/testResults/0/assertionResults/12",
+                "21-C14": "/testResults/0/assertionResults/13",
+                "21-C15": "/testResults/0/assertionResults/14",
+                "21-C16": "/testResults/0/assertionResults/15",
+                "21-C17": "/testResults/0/assertionResults/16",
+                "21-C18": "/testResults/0/assertionResults/17",
+                "21-C19": "/testResults/0/assertionResults/18",
+                "21-C20": "/testResults/0/assertionResults/19",
+                "21-C21": "/testResults/0/assertionResults/20",
+                "21-C22": "/testResults/0/assertionResults/21",
+                "21-C23": "/testResults/0/assertionResults/22",
+                "21-C24": "/testResults/0/assertionResults/23",
+                "21-C25": "/testResults/0/assertionResults/24",
+                "21-C26": "/testResults/0/assertionResults/25",
+                "21-C27": "/testResults/0/assertionResults/26",
+                "21-C28": "/testResults/0/assertionResults/27",
+                "21-C29": "/testResults/0/assertionResults/28",
+                "21-C30": "/testResults/0/assertionResults/29",
+                "21-C31": "/testResults/0/assertionResults/30",
+                "21-C32": "/testResults/0/assertionResults/31",
+                "21-C33": "/testResults/0/assertionResults/32",
+                "21-C34": "/testResults/0/assertionResults/33",
+                "21-C35": "/testResults/0/assertionResults/34",
+                "21-C36": "/testResults/0/assertionResults/35",
+                "21-C37": "/testResults/0/assertionResults/36",
+                "21-C38": "/testResults/0/assertionResults/37",
+                "21-C39": "/testResults/0/assertionResults/38",
+                "21-C40": "/testResults/0/assertionResults/39",
+                "21-C41": "/testResults/0/assertionResults/40",
+                "21-C42": "/testResults/0/assertionResults/41",
+                "21-C43": "/testResults/0/assertionResults/42",
+                "21-C44": "/testResults/0/assertionResults/43",
+                "21-C45": "/testResults/0/assertionResults/44",
+                "21-C46": "/testResults/0/assertionResults/45",
+                "21-C47": "/testResults/0/assertionResults/46",
+                "21-C48": "/testResults/0/assertionResults/47",
+                "21-C49": "/testResults/0/assertionResults/48",
+                "21-C50": "/testResults/0/assertionResults/49",
+                "21-C51": "/testResults/0/assertionResults/50",
+                "21-C52": "/testResults/0/assertionResults/51",
+                "21-C53": "/testResults/0/assertionResults/52",
+                "21-C54": "/testResults/0/assertionResults/53",
+                "21-C55": "/testResults/0/assertionResults/54"
+              }
+            }
+          ]
         }
       },
       "spec_summary": {
@@ -1163,7 +1865,78 @@
             "21-C54": "passed",
             "21-C55": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 12,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "jest",
+                "reporter": "Jest JSON"
+              },
+              "entry": "grader-output/186-21-HLM/first/jest.json",
+              "sha256": "8e1d43903bf9b3c0b457f0a826844f16b331a461db8221862180be7637c57bfd",
+              "case_pointers": {
+                "21-C01": "/testResults/0/assertionResults/0",
+                "21-C02": "/testResults/0/assertionResults/1",
+                "21-C03": "/testResults/0/assertionResults/2",
+                "21-C04": "/testResults/0/assertionResults/3",
+                "21-C05": "/testResults/0/assertionResults/4",
+                "21-C06": "/testResults/0/assertionResults/5",
+                "21-C07": "/testResults/0/assertionResults/6",
+                "21-C08": "/testResults/0/assertionResults/7",
+                "21-C09": "/testResults/0/assertionResults/8",
+                "21-C10": "/testResults/0/assertionResults/9",
+                "21-C11": "/testResults/0/assertionResults/10",
+                "21-C12": "/testResults/0/assertionResults/11",
+                "21-C13": "/testResults/0/assertionResults/12",
+                "21-C14": "/testResults/0/assertionResults/13",
+                "21-C15": "/testResults/0/assertionResults/14",
+                "21-C16": "/testResults/0/assertionResults/15",
+                "21-C17": "/testResults/0/assertionResults/16",
+                "21-C18": "/testResults/0/assertionResults/17",
+                "21-C19": "/testResults/0/assertionResults/18",
+                "21-C20": "/testResults/0/assertionResults/19",
+                "21-C21": "/testResults/0/assertionResults/20",
+                "21-C22": "/testResults/0/assertionResults/21",
+                "21-C23": "/testResults/0/assertionResults/22",
+                "21-C24": "/testResults/0/assertionResults/23",
+                "21-C25": "/testResults/0/assertionResults/24",
+                "21-C26": "/testResults/0/assertionResults/25",
+                "21-C27": "/testResults/0/assertionResults/26",
+                "21-C28": "/testResults/0/assertionResults/27",
+                "21-C29": "/testResults/0/assertionResults/28",
+                "21-C30": "/testResults/0/assertionResults/29",
+                "21-C31": "/testResults/0/assertionResults/30",
+                "21-C32": "/testResults/0/assertionResults/31",
+                "21-C33": "/testResults/0/assertionResults/32",
+                "21-C34": "/testResults/0/assertionResults/33",
+                "21-C35": "/testResults/0/assertionResults/34",
+                "21-C36": "/testResults/0/assertionResults/35",
+                "21-C37": "/testResults/0/assertionResults/36",
+                "21-C38": "/testResults/0/assertionResults/37",
+                "21-C39": "/testResults/0/assertionResults/38",
+                "21-C40": "/testResults/0/assertionResults/39",
+                "21-C41": "/testResults/0/assertionResults/40",
+                "21-C42": "/testResults/0/assertionResults/41",
+                "21-C43": "/testResults/0/assertionResults/42",
+                "21-C44": "/testResults/0/assertionResults/43",
+                "21-C45": "/testResults/0/assertionResults/44",
+                "21-C46": "/testResults/0/assertionResults/45",
+                "21-C47": "/testResults/0/assertionResults/46",
+                "21-C48": "/testResults/0/assertionResults/47",
+                "21-C49": "/testResults/0/assertionResults/48",
+                "21-C50": "/testResults/0/assertionResults/49",
+                "21-C51": "/testResults/0/assertionResults/50",
+                "21-C52": "/testResults/0/assertionResults/51",
+                "21-C53": "/testResults/0/assertionResults/52",
+                "21-C54": "/testResults/0/assertionResults/53",
+                "21-C55": "/testResults/0/assertionResults/54"
+              }
+            }
+          ]
         },
         "final": {
           "source": "186 匿名Jest 評分",
@@ -1232,7 +2005,78 @@
             "21-C54": "passed",
             "21-C55": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 12,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "jest",
+                "reporter": "Jest JSON"
+              },
+              "entry": "grader-output/186-21-HLM/final/jest.json",
+              "sha256": "8e1d43903bf9b3c0b457f0a826844f16b331a461db8221862180be7637c57bfd",
+              "case_pointers": {
+                "21-C01": "/testResults/0/assertionResults/0",
+                "21-C02": "/testResults/0/assertionResults/1",
+                "21-C03": "/testResults/0/assertionResults/2",
+                "21-C04": "/testResults/0/assertionResults/3",
+                "21-C05": "/testResults/0/assertionResults/4",
+                "21-C06": "/testResults/0/assertionResults/5",
+                "21-C07": "/testResults/0/assertionResults/6",
+                "21-C08": "/testResults/0/assertionResults/7",
+                "21-C09": "/testResults/0/assertionResults/8",
+                "21-C10": "/testResults/0/assertionResults/9",
+                "21-C11": "/testResults/0/assertionResults/10",
+                "21-C12": "/testResults/0/assertionResults/11",
+                "21-C13": "/testResults/0/assertionResults/12",
+                "21-C14": "/testResults/0/assertionResults/13",
+                "21-C15": "/testResults/0/assertionResults/14",
+                "21-C16": "/testResults/0/assertionResults/15",
+                "21-C17": "/testResults/0/assertionResults/16",
+                "21-C18": "/testResults/0/assertionResults/17",
+                "21-C19": "/testResults/0/assertionResults/18",
+                "21-C20": "/testResults/0/assertionResults/19",
+                "21-C21": "/testResults/0/assertionResults/20",
+                "21-C22": "/testResults/0/assertionResults/21",
+                "21-C23": "/testResults/0/assertionResults/22",
+                "21-C24": "/testResults/0/assertionResults/23",
+                "21-C25": "/testResults/0/assertionResults/24",
+                "21-C26": "/testResults/0/assertionResults/25",
+                "21-C27": "/testResults/0/assertionResults/26",
+                "21-C28": "/testResults/0/assertionResults/27",
+                "21-C29": "/testResults/0/assertionResults/28",
+                "21-C30": "/testResults/0/assertionResults/29",
+                "21-C31": "/testResults/0/assertionResults/30",
+                "21-C32": "/testResults/0/assertionResults/31",
+                "21-C33": "/testResults/0/assertionResults/32",
+                "21-C34": "/testResults/0/assertionResults/33",
+                "21-C35": "/testResults/0/assertionResults/34",
+                "21-C36": "/testResults/0/assertionResults/35",
+                "21-C37": "/testResults/0/assertionResults/36",
+                "21-C38": "/testResults/0/assertionResults/37",
+                "21-C39": "/testResults/0/assertionResults/38",
+                "21-C40": "/testResults/0/assertionResults/39",
+                "21-C41": "/testResults/0/assertionResults/40",
+                "21-C42": "/testResults/0/assertionResults/41",
+                "21-C43": "/testResults/0/assertionResults/42",
+                "21-C44": "/testResults/0/assertionResults/43",
+                "21-C45": "/testResults/0/assertionResults/44",
+                "21-C46": "/testResults/0/assertionResults/45",
+                "21-C47": "/testResults/0/assertionResults/46",
+                "21-C48": "/testResults/0/assertionResults/47",
+                "21-C49": "/testResults/0/assertionResults/48",
+                "21-C50": "/testResults/0/assertionResults/49",
+                "21-C51": "/testResults/0/assertionResults/50",
+                "21-C52": "/testResults/0/assertionResults/51",
+                "21-C53": "/testResults/0/assertionResults/52",
+                "21-C54": "/testResults/0/assertionResults/53",
+                "21-C55": "/testResults/0/assertionResults/54"
+              }
+            }
+          ]
         }
       },
       "spec_summary": {
@@ -1342,7 +2186,78 @@
             "21-C54": "passed",
             "21-C55": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 13,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "jest",
+                "reporter": "Jest JSON"
+              },
+              "entry": "grader-output/186-21-MMM/first/jest.json",
+              "sha256": "00052aac88cf7144348167d910de014a2eae5b9301682b6d9890610b442ad949",
+              "case_pointers": {
+                "21-C01": "/testResults/0/assertionResults/0",
+                "21-C02": "/testResults/0/assertionResults/1",
+                "21-C03": "/testResults/0/assertionResults/2",
+                "21-C04": "/testResults/0/assertionResults/3",
+                "21-C05": "/testResults/0/assertionResults/4",
+                "21-C06": "/testResults/0/assertionResults/5",
+                "21-C07": "/testResults/0/assertionResults/6",
+                "21-C08": "/testResults/0/assertionResults/7",
+                "21-C09": "/testResults/0/assertionResults/8",
+                "21-C10": "/testResults/0/assertionResults/9",
+                "21-C11": "/testResults/0/assertionResults/10",
+                "21-C12": "/testResults/0/assertionResults/11",
+                "21-C13": "/testResults/0/assertionResults/12",
+                "21-C14": "/testResults/0/assertionResults/13",
+                "21-C15": "/testResults/0/assertionResults/14",
+                "21-C16": "/testResults/0/assertionResults/15",
+                "21-C17": "/testResults/0/assertionResults/16",
+                "21-C18": "/testResults/0/assertionResults/17",
+                "21-C19": "/testResults/0/assertionResults/18",
+                "21-C20": "/testResults/0/assertionResults/19",
+                "21-C21": "/testResults/0/assertionResults/20",
+                "21-C22": "/testResults/0/assertionResults/21",
+                "21-C23": "/testResults/0/assertionResults/22",
+                "21-C24": "/testResults/0/assertionResults/23",
+                "21-C25": "/testResults/0/assertionResults/24",
+                "21-C26": "/testResults/0/assertionResults/25",
+                "21-C27": "/testResults/0/assertionResults/26",
+                "21-C28": "/testResults/0/assertionResults/27",
+                "21-C29": "/testResults/0/assertionResults/28",
+                "21-C30": "/testResults/0/assertionResults/29",
+                "21-C31": "/testResults/0/assertionResults/30",
+                "21-C32": "/testResults/0/assertionResults/31",
+                "21-C33": "/testResults/0/assertionResults/32",
+                "21-C34": "/testResults/0/assertionResults/33",
+                "21-C35": "/testResults/0/assertionResults/34",
+                "21-C36": "/testResults/0/assertionResults/35",
+                "21-C37": "/testResults/0/assertionResults/36",
+                "21-C38": "/testResults/0/assertionResults/37",
+                "21-C39": "/testResults/0/assertionResults/38",
+                "21-C40": "/testResults/0/assertionResults/39",
+                "21-C41": "/testResults/0/assertionResults/40",
+                "21-C42": "/testResults/0/assertionResults/41",
+                "21-C43": "/testResults/0/assertionResults/42",
+                "21-C44": "/testResults/0/assertionResults/43",
+                "21-C45": "/testResults/0/assertionResults/44",
+                "21-C46": "/testResults/0/assertionResults/45",
+                "21-C47": "/testResults/0/assertionResults/46",
+                "21-C48": "/testResults/0/assertionResults/47",
+                "21-C49": "/testResults/0/assertionResults/48",
+                "21-C50": "/testResults/0/assertionResults/49",
+                "21-C51": "/testResults/0/assertionResults/50",
+                "21-C52": "/testResults/0/assertionResults/51",
+                "21-C53": "/testResults/0/assertionResults/52",
+                "21-C54": "/testResults/0/assertionResults/53",
+                "21-C55": "/testResults/0/assertionResults/54"
+              }
+            }
+          ]
         },
         "final": {
           "source": "186 匿名Jest 評分",
@@ -1411,7 +2326,78 @@
             "21-C54": "passed",
             "21-C55": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 13,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "jest",
+                "reporter": "Jest JSON"
+              },
+              "entry": "grader-output/186-21-MMM/final/jest.json",
+              "sha256": "00052aac88cf7144348167d910de014a2eae5b9301682b6d9890610b442ad949",
+              "case_pointers": {
+                "21-C01": "/testResults/0/assertionResults/0",
+                "21-C02": "/testResults/0/assertionResults/1",
+                "21-C03": "/testResults/0/assertionResults/2",
+                "21-C04": "/testResults/0/assertionResults/3",
+                "21-C05": "/testResults/0/assertionResults/4",
+                "21-C06": "/testResults/0/assertionResults/5",
+                "21-C07": "/testResults/0/assertionResults/6",
+                "21-C08": "/testResults/0/assertionResults/7",
+                "21-C09": "/testResults/0/assertionResults/8",
+                "21-C10": "/testResults/0/assertionResults/9",
+                "21-C11": "/testResults/0/assertionResults/10",
+                "21-C12": "/testResults/0/assertionResults/11",
+                "21-C13": "/testResults/0/assertionResults/12",
+                "21-C14": "/testResults/0/assertionResults/13",
+                "21-C15": "/testResults/0/assertionResults/14",
+                "21-C16": "/testResults/0/assertionResults/15",
+                "21-C17": "/testResults/0/assertionResults/16",
+                "21-C18": "/testResults/0/assertionResults/17",
+                "21-C19": "/testResults/0/assertionResults/18",
+                "21-C20": "/testResults/0/assertionResults/19",
+                "21-C21": "/testResults/0/assertionResults/20",
+                "21-C22": "/testResults/0/assertionResults/21",
+                "21-C23": "/testResults/0/assertionResults/22",
+                "21-C24": "/testResults/0/assertionResults/23",
+                "21-C25": "/testResults/0/assertionResults/24",
+                "21-C26": "/testResults/0/assertionResults/25",
+                "21-C27": "/testResults/0/assertionResults/26",
+                "21-C28": "/testResults/0/assertionResults/27",
+                "21-C29": "/testResults/0/assertionResults/28",
+                "21-C30": "/testResults/0/assertionResults/29",
+                "21-C31": "/testResults/0/assertionResults/30",
+                "21-C32": "/testResults/0/assertionResults/31",
+                "21-C33": "/testResults/0/assertionResults/32",
+                "21-C34": "/testResults/0/assertionResults/33",
+                "21-C35": "/testResults/0/assertionResults/34",
+                "21-C36": "/testResults/0/assertionResults/35",
+                "21-C37": "/testResults/0/assertionResults/36",
+                "21-C38": "/testResults/0/assertionResults/37",
+                "21-C39": "/testResults/0/assertionResults/38",
+                "21-C40": "/testResults/0/assertionResults/39",
+                "21-C41": "/testResults/0/assertionResults/40",
+                "21-C42": "/testResults/0/assertionResults/41",
+                "21-C43": "/testResults/0/assertionResults/42",
+                "21-C44": "/testResults/0/assertionResults/43",
+                "21-C45": "/testResults/0/assertionResults/44",
+                "21-C46": "/testResults/0/assertionResults/45",
+                "21-C47": "/testResults/0/assertionResults/46",
+                "21-C48": "/testResults/0/assertionResults/47",
+                "21-C49": "/testResults/0/assertionResults/48",
+                "21-C50": "/testResults/0/assertionResults/49",
+                "21-C51": "/testResults/0/assertionResults/50",
+                "21-C52": "/testResults/0/assertionResults/51",
+                "21-C53": "/testResults/0/assertionResults/52",
+                "21-C54": "/testResults/0/assertionResults/53",
+                "21-C55": "/testResults/0/assertionResults/54"
+              }
+            }
+          ]
         }
       },
       "spec_summary": {
@@ -1521,7 +2507,78 @@
             "21-C54": "passed",
             "21-C55": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 14,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "jest",
+                "reporter": "Jest JSON"
+              },
+              "entry": "grader-output/186-21-LLL/first/jest.json",
+              "sha256": "f269c95bf280b68699429eb9a9943d7a378cc9a1ab71cd934b47758333ea5416",
+              "case_pointers": {
+                "21-C01": "/testResults/0/assertionResults/0",
+                "21-C02": "/testResults/0/assertionResults/1",
+                "21-C03": "/testResults/0/assertionResults/2",
+                "21-C04": "/testResults/0/assertionResults/3",
+                "21-C05": "/testResults/0/assertionResults/4",
+                "21-C06": "/testResults/0/assertionResults/5",
+                "21-C07": "/testResults/0/assertionResults/6",
+                "21-C08": "/testResults/0/assertionResults/7",
+                "21-C09": "/testResults/0/assertionResults/8",
+                "21-C10": "/testResults/0/assertionResults/9",
+                "21-C11": "/testResults/0/assertionResults/10",
+                "21-C12": "/testResults/0/assertionResults/11",
+                "21-C13": "/testResults/0/assertionResults/12",
+                "21-C14": "/testResults/0/assertionResults/13",
+                "21-C15": "/testResults/0/assertionResults/14",
+                "21-C16": "/testResults/0/assertionResults/15",
+                "21-C17": "/testResults/0/assertionResults/16",
+                "21-C18": "/testResults/0/assertionResults/17",
+                "21-C19": "/testResults/0/assertionResults/18",
+                "21-C20": "/testResults/0/assertionResults/19",
+                "21-C21": "/testResults/0/assertionResults/20",
+                "21-C22": "/testResults/0/assertionResults/21",
+                "21-C23": "/testResults/0/assertionResults/22",
+                "21-C24": "/testResults/0/assertionResults/23",
+                "21-C25": "/testResults/0/assertionResults/24",
+                "21-C26": "/testResults/0/assertionResults/25",
+                "21-C27": "/testResults/0/assertionResults/26",
+                "21-C28": "/testResults/0/assertionResults/27",
+                "21-C29": "/testResults/0/assertionResults/28",
+                "21-C30": "/testResults/0/assertionResults/29",
+                "21-C31": "/testResults/0/assertionResults/30",
+                "21-C32": "/testResults/0/assertionResults/31",
+                "21-C33": "/testResults/0/assertionResults/32",
+                "21-C34": "/testResults/0/assertionResults/33",
+                "21-C35": "/testResults/0/assertionResults/34",
+                "21-C36": "/testResults/0/assertionResults/35",
+                "21-C37": "/testResults/0/assertionResults/36",
+                "21-C38": "/testResults/0/assertionResults/37",
+                "21-C39": "/testResults/0/assertionResults/38",
+                "21-C40": "/testResults/0/assertionResults/39",
+                "21-C41": "/testResults/0/assertionResults/40",
+                "21-C42": "/testResults/0/assertionResults/41",
+                "21-C43": "/testResults/0/assertionResults/42",
+                "21-C44": "/testResults/0/assertionResults/43",
+                "21-C45": "/testResults/0/assertionResults/44",
+                "21-C46": "/testResults/0/assertionResults/45",
+                "21-C47": "/testResults/0/assertionResults/46",
+                "21-C48": "/testResults/0/assertionResults/47",
+                "21-C49": "/testResults/0/assertionResults/48",
+                "21-C50": "/testResults/0/assertionResults/49",
+                "21-C51": "/testResults/0/assertionResults/50",
+                "21-C52": "/testResults/0/assertionResults/51",
+                "21-C53": "/testResults/0/assertionResults/52",
+                "21-C54": "/testResults/0/assertionResults/53",
+                "21-C55": "/testResults/0/assertionResults/54"
+              }
+            }
+          ]
         },
         "final": {
           "source": "186 匿名Jest 評分",
@@ -1590,7 +2647,78 @@
             "21-C54": "passed",
             "21-C55": "passed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 14,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "jest",
+                "reporter": "Jest JSON"
+              },
+              "entry": "grader-output/186-21-LLL/final/jest.json",
+              "sha256": "f269c95bf280b68699429eb9a9943d7a378cc9a1ab71cd934b47758333ea5416",
+              "case_pointers": {
+                "21-C01": "/testResults/0/assertionResults/0",
+                "21-C02": "/testResults/0/assertionResults/1",
+                "21-C03": "/testResults/0/assertionResults/2",
+                "21-C04": "/testResults/0/assertionResults/3",
+                "21-C05": "/testResults/0/assertionResults/4",
+                "21-C06": "/testResults/0/assertionResults/5",
+                "21-C07": "/testResults/0/assertionResults/6",
+                "21-C08": "/testResults/0/assertionResults/7",
+                "21-C09": "/testResults/0/assertionResults/8",
+                "21-C10": "/testResults/0/assertionResults/9",
+                "21-C11": "/testResults/0/assertionResults/10",
+                "21-C12": "/testResults/0/assertionResults/11",
+                "21-C13": "/testResults/0/assertionResults/12",
+                "21-C14": "/testResults/0/assertionResults/13",
+                "21-C15": "/testResults/0/assertionResults/14",
+                "21-C16": "/testResults/0/assertionResults/15",
+                "21-C17": "/testResults/0/assertionResults/16",
+                "21-C18": "/testResults/0/assertionResults/17",
+                "21-C19": "/testResults/0/assertionResults/18",
+                "21-C20": "/testResults/0/assertionResults/19",
+                "21-C21": "/testResults/0/assertionResults/20",
+                "21-C22": "/testResults/0/assertionResults/21",
+                "21-C23": "/testResults/0/assertionResults/22",
+                "21-C24": "/testResults/0/assertionResults/23",
+                "21-C25": "/testResults/0/assertionResults/24",
+                "21-C26": "/testResults/0/assertionResults/25",
+                "21-C27": "/testResults/0/assertionResults/26",
+                "21-C28": "/testResults/0/assertionResults/27",
+                "21-C29": "/testResults/0/assertionResults/28",
+                "21-C30": "/testResults/0/assertionResults/29",
+                "21-C31": "/testResults/0/assertionResults/30",
+                "21-C32": "/testResults/0/assertionResults/31",
+                "21-C33": "/testResults/0/assertionResults/32",
+                "21-C34": "/testResults/0/assertionResults/33",
+                "21-C35": "/testResults/0/assertionResults/34",
+                "21-C36": "/testResults/0/assertionResults/35",
+                "21-C37": "/testResults/0/assertionResults/36",
+                "21-C38": "/testResults/0/assertionResults/37",
+                "21-C39": "/testResults/0/assertionResults/38",
+                "21-C40": "/testResults/0/assertionResults/39",
+                "21-C41": "/testResults/0/assertionResults/40",
+                "21-C42": "/testResults/0/assertionResults/41",
+                "21-C43": "/testResults/0/assertionResults/42",
+                "21-C44": "/testResults/0/assertionResults/43",
+                "21-C45": "/testResults/0/assertionResults/44",
+                "21-C46": "/testResults/0/assertionResults/45",
+                "21-C47": "/testResults/0/assertionResults/46",
+                "21-C48": "/testResults/0/assertionResults/47",
+                "21-C49": "/testResults/0/assertionResults/48",
+                "21-C50": "/testResults/0/assertionResults/49",
+                "21-C51": "/testResults/0/assertionResults/50",
+                "21-C52": "/testResults/0/assertionResults/51",
+                "21-C53": "/testResults/0/assertionResults/52",
+                "21-C54": "/testResults/0/assertionResults/53",
+                "21-C55": "/testResults/0/assertionResults/54"
+              }
+            }
+          ]
         }
       },
       "spec_summary": {
@@ -1700,7 +2828,78 @@
             "21-C54": "passed",
             "21-C55": "failed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 15,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "jest",
+                "reporter": "Jest JSON"
+              },
+              "entry": "grader-output/186-21-LLH/first/jest.json",
+              "sha256": "9898834d5fb7bab2787c264d77fe639b2055ed679902decabbf59ffa4c07498b",
+              "case_pointers": {
+                "21-C01": "/testResults/0/assertionResults/0",
+                "21-C02": "/testResults/0/assertionResults/1",
+                "21-C03": "/testResults/0/assertionResults/2",
+                "21-C04": "/testResults/0/assertionResults/3",
+                "21-C05": "/testResults/0/assertionResults/4",
+                "21-C06": "/testResults/0/assertionResults/5",
+                "21-C07": "/testResults/0/assertionResults/6",
+                "21-C08": "/testResults/0/assertionResults/7",
+                "21-C09": "/testResults/0/assertionResults/8",
+                "21-C10": "/testResults/0/assertionResults/9",
+                "21-C11": "/testResults/0/assertionResults/10",
+                "21-C12": "/testResults/0/assertionResults/11",
+                "21-C13": "/testResults/0/assertionResults/12",
+                "21-C14": "/testResults/0/assertionResults/13",
+                "21-C15": "/testResults/0/assertionResults/14",
+                "21-C16": "/testResults/0/assertionResults/15",
+                "21-C17": "/testResults/0/assertionResults/16",
+                "21-C18": "/testResults/0/assertionResults/17",
+                "21-C19": "/testResults/0/assertionResults/18",
+                "21-C20": "/testResults/0/assertionResults/19",
+                "21-C21": "/testResults/0/assertionResults/20",
+                "21-C22": "/testResults/0/assertionResults/21",
+                "21-C23": "/testResults/0/assertionResults/22",
+                "21-C24": "/testResults/0/assertionResults/23",
+                "21-C25": "/testResults/0/assertionResults/24",
+                "21-C26": "/testResults/0/assertionResults/25",
+                "21-C27": "/testResults/0/assertionResults/26",
+                "21-C28": "/testResults/0/assertionResults/27",
+                "21-C29": "/testResults/0/assertionResults/28",
+                "21-C30": "/testResults/0/assertionResults/29",
+                "21-C31": "/testResults/0/assertionResults/30",
+                "21-C32": "/testResults/0/assertionResults/31",
+                "21-C33": "/testResults/0/assertionResults/32",
+                "21-C34": "/testResults/0/assertionResults/33",
+                "21-C35": "/testResults/0/assertionResults/34",
+                "21-C36": "/testResults/0/assertionResults/35",
+                "21-C37": "/testResults/0/assertionResults/36",
+                "21-C38": "/testResults/0/assertionResults/37",
+                "21-C39": "/testResults/0/assertionResults/38",
+                "21-C40": "/testResults/0/assertionResults/39",
+                "21-C41": "/testResults/0/assertionResults/40",
+                "21-C42": "/testResults/0/assertionResults/41",
+                "21-C43": "/testResults/0/assertionResults/42",
+                "21-C44": "/testResults/0/assertionResults/43",
+                "21-C45": "/testResults/0/assertionResults/44",
+                "21-C46": "/testResults/0/assertionResults/45",
+                "21-C47": "/testResults/0/assertionResults/46",
+                "21-C48": "/testResults/0/assertionResults/47",
+                "21-C49": "/testResults/0/assertionResults/48",
+                "21-C50": "/testResults/0/assertionResults/49",
+                "21-C51": "/testResults/0/assertionResults/50",
+                "21-C52": "/testResults/0/assertionResults/51",
+                "21-C53": "/testResults/0/assertionResults/52",
+                "21-C54": "/testResults/0/assertionResults/53",
+                "21-C55": "/testResults/0/assertionResults/54"
+              }
+            }
+          ]
         },
         "final": {
           "source": "186 匿名Jest 評分",
@@ -1769,7 +2968,78 @@
             "21-C54": "passed",
             "21-C55": "failed"
           },
-          "note": null
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 186,
+                "order": 15,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "jest",
+                "reporter": "Jest JSON"
+              },
+              "entry": "grader-output/186-21-LLH/final/jest.json",
+              "sha256": "9898834d5fb7bab2787c264d77fe639b2055ed679902decabbf59ffa4c07498b",
+              "case_pointers": {
+                "21-C01": "/testResults/0/assertionResults/0",
+                "21-C02": "/testResults/0/assertionResults/1",
+                "21-C03": "/testResults/0/assertionResults/2",
+                "21-C04": "/testResults/0/assertionResults/3",
+                "21-C05": "/testResults/0/assertionResults/4",
+                "21-C06": "/testResults/0/assertionResults/5",
+                "21-C07": "/testResults/0/assertionResults/6",
+                "21-C08": "/testResults/0/assertionResults/7",
+                "21-C09": "/testResults/0/assertionResults/8",
+                "21-C10": "/testResults/0/assertionResults/9",
+                "21-C11": "/testResults/0/assertionResults/10",
+                "21-C12": "/testResults/0/assertionResults/11",
+                "21-C13": "/testResults/0/assertionResults/12",
+                "21-C14": "/testResults/0/assertionResults/13",
+                "21-C15": "/testResults/0/assertionResults/14",
+                "21-C16": "/testResults/0/assertionResults/15",
+                "21-C17": "/testResults/0/assertionResults/16",
+                "21-C18": "/testResults/0/assertionResults/17",
+                "21-C19": "/testResults/0/assertionResults/18",
+                "21-C20": "/testResults/0/assertionResults/19",
+                "21-C21": "/testResults/0/assertionResults/20",
+                "21-C22": "/testResults/0/assertionResults/21",
+                "21-C23": "/testResults/0/assertionResults/22",
+                "21-C24": "/testResults/0/assertionResults/23",
+                "21-C25": "/testResults/0/assertionResults/24",
+                "21-C26": "/testResults/0/assertionResults/25",
+                "21-C27": "/testResults/0/assertionResults/26",
+                "21-C28": "/testResults/0/assertionResults/27",
+                "21-C29": "/testResults/0/assertionResults/28",
+                "21-C30": "/testResults/0/assertionResults/29",
+                "21-C31": "/testResults/0/assertionResults/30",
+                "21-C32": "/testResults/0/assertionResults/31",
+                "21-C33": "/testResults/0/assertionResults/32",
+                "21-C34": "/testResults/0/assertionResults/33",
+                "21-C35": "/testResults/0/assertionResults/34",
+                "21-C36": "/testResults/0/assertionResults/35",
+                "21-C37": "/testResults/0/assertionResults/36",
+                "21-C38": "/testResults/0/assertionResults/37",
+                "21-C39": "/testResults/0/assertionResults/38",
+                "21-C40": "/testResults/0/assertionResults/39",
+                "21-C41": "/testResults/0/assertionResults/40",
+                "21-C42": "/testResults/0/assertionResults/41",
+                "21-C43": "/testResults/0/assertionResults/42",
+                "21-C44": "/testResults/0/assertionResults/43",
+                "21-C45": "/testResults/0/assertionResults/44",
+                "21-C46": "/testResults/0/assertionResults/45",
+                "21-C47": "/testResults/0/assertionResults/46",
+                "21-C48": "/testResults/0/assertionResults/47",
+                "21-C49": "/testResults/0/assertionResults/48",
+                "21-C50": "/testResults/0/assertionResults/49",
+                "21-C51": "/testResults/0/assertionResults/50",
+                "21-C52": "/testResults/0/assertionResults/51",
+                "21-C53": "/testResults/0/assertionResults/52",
+                "21-C54": "/testResults/0/assertionResults/53",
+                "21-C55": "/testResults/0/assertionResults/54"
+              }
+            }
+          ]
         }
       },
       "spec_summary": {
@@ -1789,7 +3059,7 @@
     }
   ],
   "evidence_limits": {
-    "all_rounds": "原始評分輸出、候選檔、角色紀錄與逐字交接依工單的留存狀況在私人來源查閱。公開證據僅包含題目驗收範圍與候選分數摘要。",
+    "all_rounds": "公開 ZIP 收錄本輪可取得的評分器去敏輸出副本與逐測例來源映射。完整原件、候選檔、角色紀錄與逐字交接依各工單留存狀況查閱。規格和候選檔以驗收範圍與分數摘要呈現。",
     "181": null,
     "185": null
   },
