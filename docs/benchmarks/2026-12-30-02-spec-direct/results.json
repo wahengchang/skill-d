@@ -1,0 +1,1800 @@
+{
+  "schema_version": 1,
+  "round": "2026-12-30-02-spec-direct",
+  "title": "02｜規格直接開工",
+  "skill_d_commit": "dfbe9e54a0ad6a170ea18304d2efea5f8cc2fed4",
+  "sources": {
+    "186": "執行計畫、正式結果、評分明細、完整性報告與最新版互動 HTML"
+  },
+  "suites": {
+    "02": {
+      "name": "expression-editor",
+      "acceptance_scope": "瀏覽器編輯器的工具列操作與編輯焦點／選取行為",
+      "case_ids": [
+        "02-C01",
+        "02-C02",
+        "02-C03",
+        "02-C04",
+        "02-C05",
+        "02-C06",
+        "02-C07",
+        "02-C08"
+      ],
+      "case_order": "C01–C05 為原版瀏覽器測例順序，C06–C08 依序為游標插入、取代選取、失焦追加。"
+    },
+    "11": {
+      "name": "log-summary-date-ranges",
+      "acceptance_scope": "依指定日期區間彙整固定日誌，產出預期結構與計數",
+      "case_ids": [
+        "11-C01",
+        "11-C02"
+      ],
+      "case_order": "C01 為輸出存在，C02 為輸出結構與計數。"
+    },
+    "21": {
+      "name": "Forth",
+      "acceptance_scope": "Forth 解譯器的堆疊運算、詞彙定義與錯誤處理",
+      "case_ids": [
+        "21-C01",
+        "21-C02",
+        "21-C03",
+        "21-C04",
+        "21-C05",
+        "21-C06",
+        "21-C07",
+        "21-C08",
+        "21-C09",
+        "21-C10",
+        "21-C11",
+        "21-C12",
+        "21-C13",
+        "21-C14",
+        "21-C15",
+        "21-C16",
+        "21-C17",
+        "21-C18",
+        "21-C19",
+        "21-C20",
+        "21-C21",
+        "21-C22",
+        "21-C23",
+        "21-C24",
+        "21-C25",
+        "21-C26",
+        "21-C27",
+        "21-C28",
+        "21-C29",
+        "21-C30",
+        "21-C31",
+        "21-C32",
+        "21-C33",
+        "21-C34",
+        "21-C35",
+        "21-C36",
+        "21-C37",
+        "21-C38",
+        "21-C39",
+        "21-C40",
+        "21-C41",
+        "21-C42",
+        "21-C43",
+        "21-C44",
+        "21-C45",
+        "21-C46",
+        "21-C47",
+        "21-C48",
+        "21-C49",
+        "21-C50",
+        "21-C51",
+        "21-C52",
+        "21-C53",
+        "21-C54",
+        "21-C55"
+      ],
+      "case_order": "依固定版本 Forth 評分套件的測例順序。"
+    }
+  },
+  "results": [
+    {
+      "id": "186-02-HLM",
+      "source_item": 186,
+      "source_order": 1,
+      "source_attempt": 1,
+      "subject": "02",
+      "group": "HLM",
+      "status": "completed",
+      "rework": true,
+      "roles": {
+        "plan": {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "total_tokens": 17348,
+          "seconds": 57.919
+        },
+        "implement": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 242938,
+          "seconds": 147.081
+        },
+        "review": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 311087,
+          "seconds": 335.665
+        }
+      },
+      "delivery_seconds": 551.091,
+      "end_to_end_seconds": 584.668,
+      "stages": {
+        "first": {
+          "source": "186 匿名Playwright 評分，含原版與焦點／選取",
+          "expected": 8,
+          "counts": {
+            "passed": 8,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "02-C01": "passed",
+            "02-C02": "passed",
+            "02-C03": "passed",
+            "02-C04": "passed",
+            "02-C05": "passed",
+            "02-C06": "passed",
+            "02-C07": "passed",
+            "02-C08": "passed"
+          },
+          "note": null
+        },
+        "final": {
+          "source": "186 匿名Playwright 評分，含原版與焦點／選取",
+          "expected": 8,
+          "counts": {
+            "passed": 8,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "02-C01": "passed",
+            "02-C02": "passed",
+            "02-C03": "passed",
+            "02-C04": "passed",
+            "02-C05": "passed",
+            "02-C06": "passed",
+            "02-C07": "passed",
+            "02-C08": "passed"
+          },
+          "note": null
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格直接交付",
+        "acceptance_scope": "瀏覽器編輯器的工具列操作與編輯焦點／選取行為",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "返工後終版與首版各有獨立評分。",
+      "evidence_entry": "cases/186-02-HLM.json"
+    },
+    {
+      "id": "186-02-MMM",
+      "source_item": 186,
+      "source_order": 2,
+      "source_attempt": 1,
+      "subject": "02",
+      "group": "MMM",
+      "status": "completed",
+      "rework": true,
+      "roles": {
+        "plan": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 18078,
+          "seconds": 51.777
+        },
+        "implement": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 1143242,
+          "seconds": 524.891
+        },
+        "review": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 534958,
+          "seconds": 314.038
+        }
+      },
+      "delivery_seconds": 901.54,
+      "end_to_end_seconds": 936.043,
+      "stages": {
+        "first": {
+          "source": "186 匿名Playwright 評分，含原版與焦點／選取",
+          "expected": 8,
+          "counts": {
+            "passed": 8,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "02-C01": "passed",
+            "02-C02": "passed",
+            "02-C03": "passed",
+            "02-C04": "passed",
+            "02-C05": "passed",
+            "02-C06": "passed",
+            "02-C07": "passed",
+            "02-C08": "passed"
+          },
+          "note": null
+        },
+        "final": {
+          "source": "186 匿名Playwright 評分，含原版與焦點／選取",
+          "expected": 8,
+          "counts": {
+            "passed": 8,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "02-C01": "passed",
+            "02-C02": "passed",
+            "02-C03": "passed",
+            "02-C04": "passed",
+            "02-C05": "passed",
+            "02-C06": "passed",
+            "02-C07": "passed",
+            "02-C08": "passed"
+          },
+          "note": null
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格直接交付",
+        "acceptance_scope": "瀏覽器編輯器的工具列操作與編輯焦點／選取行為",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "返工後終版與首版各有獨立評分。",
+      "evidence_entry": "cases/186-02-MMM.json"
+    },
+    {
+      "id": "186-02-LLL",
+      "source_item": 186,
+      "source_order": 3,
+      "source_attempt": 1,
+      "subject": "02",
+      "group": "LLL",
+      "status": "completed",
+      "rework": true,
+      "roles": {
+        "plan": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 17399,
+          "seconds": 38.157
+        },
+        "implement": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 153346,
+          "seconds": 112.979
+        },
+        "review": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 34464,
+          "seconds": 31.655
+        }
+      },
+      "delivery_seconds": 195.768,
+      "end_to_end_seconds": 277.773,
+      "stages": {
+        "first": {
+          "source": "186 匿名Playwright 評分，含原版與焦點／選取",
+          "expected": 8,
+          "counts": {
+            "passed": 8,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "02-C01": "passed",
+            "02-C02": "passed",
+            "02-C03": "passed",
+            "02-C04": "passed",
+            "02-C05": "passed",
+            "02-C06": "passed",
+            "02-C07": "passed",
+            "02-C08": "passed"
+          },
+          "note": null
+        },
+        "final": {
+          "source": "186 匿名Playwright 評分，含原版與焦點／選取",
+          "expected": 8,
+          "counts": {
+            "passed": 8,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "02-C01": "passed",
+            "02-C02": "passed",
+            "02-C03": "passed",
+            "02-C04": "passed",
+            "02-C05": "passed",
+            "02-C06": "passed",
+            "02-C07": "passed",
+            "02-C08": "passed"
+          },
+          "note": null
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格直接交付",
+        "acceptance_scope": "瀏覽器編輯器的工具列操作與編輯焦點／選取行為",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "返工後終版與首版各有獨立評分。",
+      "evidence_entry": "cases/186-02-LLL.json"
+    },
+    {
+      "id": "186-02-LLH",
+      "source_item": 186,
+      "source_order": 4,
+      "source_attempt": 1,
+      "subject": "02",
+      "group": "LLH",
+      "status": "completed",
+      "rework": true,
+      "roles": {
+        "plan": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 12228,
+          "seconds": 31.427
+        },
+        "implement": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 134680,
+          "seconds": 99.09
+        },
+        "review": {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "total_tokens": 143395,
+          "seconds": 143.138
+        }
+      },
+      "delivery_seconds": 283.863,
+      "end_to_end_seconds": 343.178,
+      "stages": {
+        "first": {
+          "source": "186 匿名Playwright 評分，含原版與焦點／選取",
+          "expected": 8,
+          "counts": {
+            "passed": 8,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "02-C01": "passed",
+            "02-C02": "passed",
+            "02-C03": "passed",
+            "02-C04": "passed",
+            "02-C05": "passed",
+            "02-C06": "passed",
+            "02-C07": "passed",
+            "02-C08": "passed"
+          },
+          "note": null
+        },
+        "final": {
+          "source": "186 匿名Playwright 評分，含原版與焦點／選取",
+          "expected": 8,
+          "counts": {
+            "passed": 3,
+            "failed": 5,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "02-C01": "passed",
+            "02-C02": "passed",
+            "02-C03": "passed",
+            "02-C04": "failed",
+            "02-C05": "failed",
+            "02-C06": "failed",
+            "02-C07": "failed",
+            "02-C08": "failed"
+          },
+          "note": null
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格直接交付",
+        "acceptance_scope": "瀏覽器編輯器的工具列操作與編輯焦點／選取行為",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "返工後終版與首版各有獨立評分。",
+      "evidence_entry": "cases/186-02-LLH.json"
+    },
+    {
+      "id": "186-02-MLH",
+      "source_item": 186,
+      "source_order": 5,
+      "source_attempt": 1,
+      "subject": "02",
+      "group": "MLH",
+      "status": "completed",
+      "rework": true,
+      "roles": {
+        "plan": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 18238,
+          "seconds": 52.322
+        },
+        "implement": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 488316,
+          "seconds": 298.443
+        },
+        "review": {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "total_tokens": 123867,
+          "seconds": 126.264
+        }
+      },
+      "delivery_seconds": 487.447,
+      "end_to_end_seconds": 525.594,
+      "stages": {
+        "first": {
+          "source": "186 匿名Playwright 評分，含原版與焦點／選取",
+          "expected": 8,
+          "counts": {
+            "passed": 8,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "02-C01": "passed",
+            "02-C02": "passed",
+            "02-C03": "passed",
+            "02-C04": "passed",
+            "02-C05": "passed",
+            "02-C06": "passed",
+            "02-C07": "passed",
+            "02-C08": "passed"
+          },
+          "note": null
+        },
+        "final": {
+          "source": "186 匿名Playwright 評分，含原版與焦點／選取",
+          "expected": 8,
+          "counts": {
+            "passed": 8,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "02-C01": "passed",
+            "02-C02": "passed",
+            "02-C03": "passed",
+            "02-C04": "passed",
+            "02-C05": "passed",
+            "02-C06": "passed",
+            "02-C07": "passed",
+            "02-C08": "passed"
+          },
+          "note": null
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格直接交付",
+        "acceptance_scope": "瀏覽器編輯器的工具列操作與編輯焦點／選取行為",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "返工後終版與首版各有獨立評分。",
+      "evidence_entry": "cases/186-02-MLH.json"
+    },
+    {
+      "id": "186-11-LLL",
+      "source_item": 186,
+      "source_order": 6,
+      "source_attempt": 1,
+      "subject": "11",
+      "group": "LLL",
+      "status": "completed",
+      "rework": false,
+      "roles": {
+        "plan": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 12888,
+          "seconds": 26.255
+        },
+        "implement": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 32047,
+          "seconds": 37.782
+        },
+        "review": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 27267,
+          "seconds": 28.682
+        }
+      },
+      "delivery_seconds": 101.18,
+      "end_to_end_seconds": 108.835,
+      "stages": {
+        "first": {
+          "source": "186 匿名pytest 評分",
+          "expected": 2,
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "11-C01": "passed",
+            "11-C02": "passed"
+          },
+          "note": null
+        },
+        "final": {
+          "source": "186 匿名pytest 評分",
+          "expected": 2,
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "11-C01": "passed",
+            "11-C02": "passed"
+          },
+          "note": null
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格直接交付",
+        "acceptance_scope": "依指定日期區間彙整固定日誌，產出預期結構與計數",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "無返工，首版與終版各有獨立評分。",
+      "evidence_entry": "cases/186-11-LLL.json"
+    },
+    {
+      "id": "186-11-LLH",
+      "source_item": 186,
+      "source_order": 7,
+      "source_attempt": 1,
+      "subject": "11",
+      "group": "LLH",
+      "status": "completed",
+      "rework": false,
+      "roles": {
+        "plan": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 14618,
+          "seconds": 27.954
+        },
+        "implement": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 56779,
+          "seconds": 55.97
+        },
+        "review": {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "total_tokens": 25288,
+          "seconds": 35.156
+        }
+      },
+      "delivery_seconds": 127.392,
+      "end_to_end_seconds": 134.886,
+      "stages": {
+        "first": {
+          "source": "186 匿名pytest 評分",
+          "expected": 2,
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "11-C01": "passed",
+            "11-C02": "passed"
+          },
+          "note": null
+        },
+        "final": {
+          "source": "186 匿名pytest 評分",
+          "expected": 2,
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "11-C01": "passed",
+            "11-C02": "passed"
+          },
+          "note": null
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格直接交付",
+        "acceptance_scope": "依指定日期區間彙整固定日誌，產出預期結構與計數",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "無返工，首版與終版各有獨立評分。",
+      "evidence_entry": "cases/186-11-LLH.json"
+    },
+    {
+      "id": "186-11-MLH",
+      "source_item": 186,
+      "source_order": 8,
+      "source_attempt": 1,
+      "subject": "11",
+      "group": "MLH",
+      "status": "completed",
+      "rework": true,
+      "roles": {
+        "plan": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 20290,
+          "seconds": 57.659
+        },
+        "implement": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 125216,
+          "seconds": 102.221
+        },
+        "review": {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "total_tokens": 125985,
+          "seconds": 76.614
+        }
+      },
+      "delivery_seconds": 245.817,
+      "end_to_end_seconds": 251.568,
+      "stages": {
+        "first": {
+          "source": "186 匿名pytest 評分",
+          "expected": 2,
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "11-C01": "passed",
+            "11-C02": "passed"
+          },
+          "note": null
+        },
+        "final": {
+          "source": "186 匿名pytest 評分",
+          "expected": 2,
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "11-C01": "passed",
+            "11-C02": "passed"
+          },
+          "note": null
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格直接交付",
+        "acceptance_scope": "依指定日期區間彙整固定日誌，產出預期結構與計數",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "返工後終版與首版各有獨立評分。",
+      "evidence_entry": "cases/186-11-MLH.json"
+    },
+    {
+      "id": "186-11-HLM",
+      "source_item": 186,
+      "source_order": 9,
+      "source_attempt": 1,
+      "subject": "11",
+      "group": "HLM",
+      "status": "completed",
+      "rework": true,
+      "roles": {
+        "plan": {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "total_tokens": 23515,
+          "seconds": 54.196
+        },
+        "implement": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 230412,
+          "seconds": 161.862
+        },
+        "review": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 128332,
+          "seconds": 139.454
+        }
+      },
+      "delivery_seconds": 367.9,
+      "end_to_end_seconds": 375.343,
+      "stages": {
+        "first": {
+          "source": "186 匿名pytest 評分",
+          "expected": 2,
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "11-C01": "passed",
+            "11-C02": "passed"
+          },
+          "note": null
+        },
+        "final": {
+          "source": "186 匿名pytest 評分",
+          "expected": 2,
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "11-C01": "passed",
+            "11-C02": "passed"
+          },
+          "note": null
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格直接交付",
+        "acceptance_scope": "依指定日期區間彙整固定日誌，產出預期結構與計數",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "返工後終版與首版各有獨立評分。",
+      "evidence_entry": "cases/186-11-HLM.json"
+    },
+    {
+      "id": "186-11-MMM",
+      "source_item": 186,
+      "source_order": 10,
+      "source_attempt": 1,
+      "subject": "11",
+      "group": "MMM",
+      "status": "completed",
+      "rework": false,
+      "roles": {
+        "plan": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 49609,
+          "seconds": 66.08
+        },
+        "implement": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 116532,
+          "seconds": 116.889
+        },
+        "review": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 43340,
+          "seconds": 41.253
+        }
+      },
+      "delivery_seconds": 234.577,
+      "end_to_end_seconds": 241.919,
+      "stages": {
+        "first": {
+          "source": "186 匿名pytest 評分",
+          "expected": 2,
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "11-C01": "passed",
+            "11-C02": "passed"
+          },
+          "note": null
+        },
+        "final": {
+          "source": "186 匿名pytest 評分",
+          "expected": 2,
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "11-C01": "passed",
+            "11-C02": "passed"
+          },
+          "note": null
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格直接交付",
+        "acceptance_scope": "依指定日期區間彙整固定日誌，產出預期結構與計數",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "無返工，首版與終版各有獨立評分。",
+      "evidence_entry": "cases/186-11-MMM.json"
+    },
+    {
+      "id": "186-21-MLH",
+      "source_item": 186,
+      "source_order": 11,
+      "source_attempt": 1,
+      "subject": "21",
+      "group": "MLH",
+      "status": "completed",
+      "rework": false,
+      "roles": {
+        "plan": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 22043,
+          "seconds": 75.616
+        },
+        "implement": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 34183,
+          "seconds": 47.19
+        },
+        "review": {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "total_tokens": 29613,
+          "seconds": 28.865
+        }
+      },
+      "delivery_seconds": 162.609,
+      "end_to_end_seconds": 172.048,
+      "stages": {
+        "first": {
+          "source": "186 匿名Jest 評分",
+          "expected": 55,
+          "counts": {
+            "passed": 37,
+            "failed": 18,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "21-C01": "passed",
+            "21-C02": "failed",
+            "21-C03": "passed",
+            "21-C04": "failed",
+            "21-C05": "failed",
+            "21-C06": "passed",
+            "21-C07": "passed",
+            "21-C08": "failed",
+            "21-C09": "failed",
+            "21-C10": "passed",
+            "21-C11": "passed",
+            "21-C12": "failed",
+            "21-C13": "failed",
+            "21-C14": "passed",
+            "21-C15": "passed",
+            "21-C16": "passed",
+            "21-C17": "passed",
+            "21-C18": "failed",
+            "21-C19": "failed",
+            "21-C20": "passed",
+            "21-C21": "passed",
+            "21-C22": "passed",
+            "21-C23": "passed",
+            "21-C24": "passed",
+            "21-C25": "passed",
+            "21-C26": "passed",
+            "21-C27": "failed",
+            "21-C28": "passed",
+            "21-C29": "passed",
+            "21-C30": "failed",
+            "21-C31": "passed",
+            "21-C32": "passed",
+            "21-C33": "failed",
+            "21-C34": "failed",
+            "21-C35": "passed",
+            "21-C36": "passed",
+            "21-C37": "failed",
+            "21-C38": "failed",
+            "21-C39": "passed",
+            "21-C40": "passed",
+            "21-C41": "passed",
+            "21-C42": "passed",
+            "21-C43": "passed",
+            "21-C44": "passed",
+            "21-C45": "passed",
+            "21-C46": "failed",
+            "21-C47": "failed",
+            "21-C48": "failed",
+            "21-C49": "passed",
+            "21-C50": "passed",
+            "21-C51": "passed",
+            "21-C52": "passed",
+            "21-C53": "passed",
+            "21-C54": "passed",
+            "21-C55": "passed"
+          },
+          "note": null
+        },
+        "final": {
+          "source": "186 匿名Jest 評分",
+          "expected": 55,
+          "counts": {
+            "passed": 37,
+            "failed": 18,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "21-C01": "passed",
+            "21-C02": "failed",
+            "21-C03": "passed",
+            "21-C04": "failed",
+            "21-C05": "failed",
+            "21-C06": "passed",
+            "21-C07": "passed",
+            "21-C08": "failed",
+            "21-C09": "failed",
+            "21-C10": "passed",
+            "21-C11": "passed",
+            "21-C12": "failed",
+            "21-C13": "failed",
+            "21-C14": "passed",
+            "21-C15": "passed",
+            "21-C16": "passed",
+            "21-C17": "passed",
+            "21-C18": "failed",
+            "21-C19": "failed",
+            "21-C20": "passed",
+            "21-C21": "passed",
+            "21-C22": "passed",
+            "21-C23": "passed",
+            "21-C24": "passed",
+            "21-C25": "passed",
+            "21-C26": "passed",
+            "21-C27": "failed",
+            "21-C28": "passed",
+            "21-C29": "passed",
+            "21-C30": "failed",
+            "21-C31": "passed",
+            "21-C32": "passed",
+            "21-C33": "failed",
+            "21-C34": "failed",
+            "21-C35": "passed",
+            "21-C36": "passed",
+            "21-C37": "failed",
+            "21-C38": "failed",
+            "21-C39": "passed",
+            "21-C40": "passed",
+            "21-C41": "passed",
+            "21-C42": "passed",
+            "21-C43": "passed",
+            "21-C44": "passed",
+            "21-C45": "passed",
+            "21-C46": "failed",
+            "21-C47": "failed",
+            "21-C48": "failed",
+            "21-C49": "passed",
+            "21-C50": "passed",
+            "21-C51": "passed",
+            "21-C52": "passed",
+            "21-C53": "passed",
+            "21-C54": "passed",
+            "21-C55": "passed"
+          },
+          "note": null
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格直接交付",
+        "acceptance_scope": "Forth 解譯器的堆疊運算、詞彙定義與錯誤處理",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "無返工，首版與終版各有獨立評分。",
+      "evidence_entry": "cases/186-21-MLH.json"
+    },
+    {
+      "id": "186-21-HLM",
+      "source_item": 186,
+      "source_order": 12,
+      "source_attempt": 1,
+      "subject": "21",
+      "group": "HLM",
+      "status": "completed",
+      "rework": true,
+      "roles": {
+        "plan": {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "total_tokens": 14946,
+          "seconds": 55.371
+        },
+        "implement": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 79456,
+          "seconds": 69.329
+        },
+        "review": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 95658,
+          "seconds": 117.025
+        }
+      },
+      "delivery_seconds": 253.13,
+      "end_to_end_seconds": 260.167,
+      "stages": {
+        "first": {
+          "source": "186 匿名Jest 評分",
+          "expected": 55,
+          "counts": {
+            "passed": 35,
+            "failed": 20,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "21-C01": "passed",
+            "21-C02": "failed",
+            "21-C03": "passed",
+            "21-C04": "failed",
+            "21-C05": "failed",
+            "21-C06": "passed",
+            "21-C07": "passed",
+            "21-C08": "failed",
+            "21-C09": "failed",
+            "21-C10": "passed",
+            "21-C11": "passed",
+            "21-C12": "failed",
+            "21-C13": "failed",
+            "21-C14": "passed",
+            "21-C15": "passed",
+            "21-C16": "passed",
+            "21-C17": "passed",
+            "21-C18": "failed",
+            "21-C19": "failed",
+            "21-C20": "passed",
+            "21-C21": "passed",
+            "21-C22": "passed",
+            "21-C23": "passed",
+            "21-C24": "passed",
+            "21-C25": "passed",
+            "21-C26": "passed",
+            "21-C27": "failed",
+            "21-C28": "passed",
+            "21-C29": "passed",
+            "21-C30": "failed",
+            "21-C31": "passed",
+            "21-C32": "passed",
+            "21-C33": "failed",
+            "21-C34": "failed",
+            "21-C35": "passed",
+            "21-C36": "passed",
+            "21-C37": "failed",
+            "21-C38": "failed",
+            "21-C39": "passed",
+            "21-C40": "passed",
+            "21-C41": "passed",
+            "21-C42": "passed",
+            "21-C43": "passed",
+            "21-C44": "failed",
+            "21-C45": "failed",
+            "21-C46": "failed",
+            "21-C47": "failed",
+            "21-C48": "failed",
+            "21-C49": "passed",
+            "21-C50": "passed",
+            "21-C51": "passed",
+            "21-C52": "passed",
+            "21-C53": "passed",
+            "21-C54": "passed",
+            "21-C55": "passed"
+          },
+          "note": null
+        },
+        "final": {
+          "source": "186 匿名Jest 評分",
+          "expected": 55,
+          "counts": {
+            "passed": 35,
+            "failed": 20,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "21-C01": "passed",
+            "21-C02": "failed",
+            "21-C03": "passed",
+            "21-C04": "failed",
+            "21-C05": "failed",
+            "21-C06": "passed",
+            "21-C07": "passed",
+            "21-C08": "failed",
+            "21-C09": "failed",
+            "21-C10": "passed",
+            "21-C11": "passed",
+            "21-C12": "failed",
+            "21-C13": "failed",
+            "21-C14": "passed",
+            "21-C15": "passed",
+            "21-C16": "passed",
+            "21-C17": "passed",
+            "21-C18": "failed",
+            "21-C19": "failed",
+            "21-C20": "passed",
+            "21-C21": "passed",
+            "21-C22": "passed",
+            "21-C23": "passed",
+            "21-C24": "passed",
+            "21-C25": "passed",
+            "21-C26": "passed",
+            "21-C27": "failed",
+            "21-C28": "passed",
+            "21-C29": "passed",
+            "21-C30": "failed",
+            "21-C31": "passed",
+            "21-C32": "passed",
+            "21-C33": "failed",
+            "21-C34": "failed",
+            "21-C35": "passed",
+            "21-C36": "passed",
+            "21-C37": "failed",
+            "21-C38": "failed",
+            "21-C39": "passed",
+            "21-C40": "passed",
+            "21-C41": "passed",
+            "21-C42": "passed",
+            "21-C43": "passed",
+            "21-C44": "failed",
+            "21-C45": "failed",
+            "21-C46": "failed",
+            "21-C47": "failed",
+            "21-C48": "failed",
+            "21-C49": "passed",
+            "21-C50": "passed",
+            "21-C51": "passed",
+            "21-C52": "passed",
+            "21-C53": "passed",
+            "21-C54": "passed",
+            "21-C55": "passed"
+          },
+          "note": null
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格直接交付",
+        "acceptance_scope": "Forth 解譯器的堆疊運算、詞彙定義與錯誤處理",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "返工後終版與首版各有獨立評分。",
+      "evidence_entry": "cases/186-21-HLM.json"
+    },
+    {
+      "id": "186-21-MMM",
+      "source_item": 186,
+      "source_order": 13,
+      "source_attempt": 1,
+      "subject": "21",
+      "group": "MMM",
+      "status": "completed",
+      "rework": true,
+      "roles": {
+        "plan": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 22706,
+          "seconds": 81.369
+        },
+        "implement": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 388726,
+          "seconds": 230.286
+        },
+        "review": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 108297,
+          "seconds": 66.316
+        }
+      },
+      "delivery_seconds": 388.252,
+      "end_to_end_seconds": 395.04,
+      "stages": {
+        "first": {
+          "source": "186 匿名Jest 評分",
+          "expected": 55,
+          "counts": {
+            "passed": 47,
+            "failed": 8,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "21-C01": "passed",
+            "21-C02": "failed",
+            "21-C03": "passed",
+            "21-C04": "passed",
+            "21-C05": "failed",
+            "21-C06": "passed",
+            "21-C07": "passed",
+            "21-C08": "passed",
+            "21-C09": "failed",
+            "21-C10": "passed",
+            "21-C11": "passed",
+            "21-C12": "passed",
+            "21-C13": "failed",
+            "21-C14": "passed",
+            "21-C15": "passed",
+            "21-C16": "passed",
+            "21-C17": "passed",
+            "21-C18": "passed",
+            "21-C19": "failed",
+            "21-C20": "passed",
+            "21-C21": "passed",
+            "21-C22": "passed",
+            "21-C23": "passed",
+            "21-C24": "passed",
+            "21-C25": "passed",
+            "21-C26": "passed",
+            "21-C27": "passed",
+            "21-C28": "passed",
+            "21-C29": "passed",
+            "21-C30": "passed",
+            "21-C31": "passed",
+            "21-C32": "passed",
+            "21-C33": "passed",
+            "21-C34": "failed",
+            "21-C35": "passed",
+            "21-C36": "passed",
+            "21-C37": "passed",
+            "21-C38": "failed",
+            "21-C39": "passed",
+            "21-C40": "passed",
+            "21-C41": "passed",
+            "21-C42": "passed",
+            "21-C43": "passed",
+            "21-C44": "passed",
+            "21-C45": "passed",
+            "21-C46": "passed",
+            "21-C47": "failed",
+            "21-C48": "passed",
+            "21-C49": "passed",
+            "21-C50": "passed",
+            "21-C51": "passed",
+            "21-C52": "passed",
+            "21-C53": "passed",
+            "21-C54": "passed",
+            "21-C55": "passed"
+          },
+          "note": null
+        },
+        "final": {
+          "source": "186 匿名Jest 評分",
+          "expected": 55,
+          "counts": {
+            "passed": 47,
+            "failed": 8,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "21-C01": "passed",
+            "21-C02": "failed",
+            "21-C03": "passed",
+            "21-C04": "passed",
+            "21-C05": "failed",
+            "21-C06": "passed",
+            "21-C07": "passed",
+            "21-C08": "passed",
+            "21-C09": "failed",
+            "21-C10": "passed",
+            "21-C11": "passed",
+            "21-C12": "passed",
+            "21-C13": "failed",
+            "21-C14": "passed",
+            "21-C15": "passed",
+            "21-C16": "passed",
+            "21-C17": "passed",
+            "21-C18": "passed",
+            "21-C19": "failed",
+            "21-C20": "passed",
+            "21-C21": "passed",
+            "21-C22": "passed",
+            "21-C23": "passed",
+            "21-C24": "passed",
+            "21-C25": "passed",
+            "21-C26": "passed",
+            "21-C27": "passed",
+            "21-C28": "passed",
+            "21-C29": "passed",
+            "21-C30": "passed",
+            "21-C31": "passed",
+            "21-C32": "passed",
+            "21-C33": "passed",
+            "21-C34": "failed",
+            "21-C35": "passed",
+            "21-C36": "passed",
+            "21-C37": "passed",
+            "21-C38": "failed",
+            "21-C39": "passed",
+            "21-C40": "passed",
+            "21-C41": "passed",
+            "21-C42": "passed",
+            "21-C43": "passed",
+            "21-C44": "passed",
+            "21-C45": "passed",
+            "21-C46": "passed",
+            "21-C47": "failed",
+            "21-C48": "passed",
+            "21-C49": "passed",
+            "21-C50": "passed",
+            "21-C51": "passed",
+            "21-C52": "passed",
+            "21-C53": "passed",
+            "21-C54": "passed",
+            "21-C55": "passed"
+          },
+          "note": null
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格直接交付",
+        "acceptance_scope": "Forth 解譯器的堆疊運算、詞彙定義與錯誤處理",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "返工後終版與首版各有獨立評分。",
+      "evidence_entry": "cases/186-21-MMM.json"
+    },
+    {
+      "id": "186-21-LLL",
+      "source_item": 186,
+      "source_order": 14,
+      "source_attempt": 1,
+      "subject": "21",
+      "group": "LLL",
+      "status": "completed",
+      "rework": false,
+      "roles": {
+        "plan": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 11325,
+          "seconds": 30.565
+        },
+        "implement": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 33206,
+          "seconds": 44.232
+        },
+        "review": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 16298,
+          "seconds": 15.527
+        }
+      },
+      "delivery_seconds": 100.342,
+      "end_to_end_seconds": 106.716,
+      "stages": {
+        "first": {
+          "source": "186 匿名Jest 評分",
+          "expected": 55,
+          "counts": {
+            "passed": 34,
+            "failed": 21,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "21-C01": "passed",
+            "21-C02": "failed",
+            "21-C03": "passed",
+            "21-C04": "failed",
+            "21-C05": "failed",
+            "21-C06": "passed",
+            "21-C07": "passed",
+            "21-C08": "failed",
+            "21-C09": "failed",
+            "21-C10": "passed",
+            "21-C11": "passed",
+            "21-C12": "failed",
+            "21-C13": "failed",
+            "21-C14": "passed",
+            "21-C15": "passed",
+            "21-C16": "passed",
+            "21-C17": "failed",
+            "21-C18": "failed",
+            "21-C19": "failed",
+            "21-C20": "passed",
+            "21-C21": "passed",
+            "21-C22": "passed",
+            "21-C23": "passed",
+            "21-C24": "passed",
+            "21-C25": "passed",
+            "21-C26": "passed",
+            "21-C27": "failed",
+            "21-C28": "passed",
+            "21-C29": "passed",
+            "21-C30": "failed",
+            "21-C31": "passed",
+            "21-C32": "passed",
+            "21-C33": "failed",
+            "21-C34": "failed",
+            "21-C35": "passed",
+            "21-C36": "passed",
+            "21-C37": "failed",
+            "21-C38": "failed",
+            "21-C39": "passed",
+            "21-C40": "passed",
+            "21-C41": "passed",
+            "21-C42": "passed",
+            "21-C43": "passed",
+            "21-C44": "failed",
+            "21-C45": "failed",
+            "21-C46": "failed",
+            "21-C47": "failed",
+            "21-C48": "failed",
+            "21-C49": "passed",
+            "21-C50": "passed",
+            "21-C51": "passed",
+            "21-C52": "passed",
+            "21-C53": "passed",
+            "21-C54": "passed",
+            "21-C55": "passed"
+          },
+          "note": null
+        },
+        "final": {
+          "source": "186 匿名Jest 評分",
+          "expected": 55,
+          "counts": {
+            "passed": 34,
+            "failed": 21,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "21-C01": "passed",
+            "21-C02": "failed",
+            "21-C03": "passed",
+            "21-C04": "failed",
+            "21-C05": "failed",
+            "21-C06": "passed",
+            "21-C07": "passed",
+            "21-C08": "failed",
+            "21-C09": "failed",
+            "21-C10": "passed",
+            "21-C11": "passed",
+            "21-C12": "failed",
+            "21-C13": "failed",
+            "21-C14": "passed",
+            "21-C15": "passed",
+            "21-C16": "passed",
+            "21-C17": "failed",
+            "21-C18": "failed",
+            "21-C19": "failed",
+            "21-C20": "passed",
+            "21-C21": "passed",
+            "21-C22": "passed",
+            "21-C23": "passed",
+            "21-C24": "passed",
+            "21-C25": "passed",
+            "21-C26": "passed",
+            "21-C27": "failed",
+            "21-C28": "passed",
+            "21-C29": "passed",
+            "21-C30": "failed",
+            "21-C31": "passed",
+            "21-C32": "passed",
+            "21-C33": "failed",
+            "21-C34": "failed",
+            "21-C35": "passed",
+            "21-C36": "passed",
+            "21-C37": "failed",
+            "21-C38": "failed",
+            "21-C39": "passed",
+            "21-C40": "passed",
+            "21-C41": "passed",
+            "21-C42": "passed",
+            "21-C43": "passed",
+            "21-C44": "failed",
+            "21-C45": "failed",
+            "21-C46": "failed",
+            "21-C47": "failed",
+            "21-C48": "failed",
+            "21-C49": "passed",
+            "21-C50": "passed",
+            "21-C51": "passed",
+            "21-C52": "passed",
+            "21-C53": "passed",
+            "21-C54": "passed",
+            "21-C55": "passed"
+          },
+          "note": null
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格直接交付",
+        "acceptance_scope": "Forth 解譯器的堆疊運算、詞彙定義與錯誤處理",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "無返工，首版與終版各有獨立評分。",
+      "evidence_entry": "cases/186-21-LLL.json"
+    },
+    {
+      "id": "186-21-LLH",
+      "source_item": 186,
+      "source_order": 15,
+      "source_attempt": 1,
+      "subject": "21",
+      "group": "LLH",
+      "status": "completed",
+      "rework": false,
+      "roles": {
+        "plan": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 11503,
+          "seconds": 32.686
+        },
+        "implement": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 42531,
+          "seconds": 55.391
+        },
+        "review": {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "total_tokens": 19654,
+          "seconds": 27.431
+        }
+      },
+      "delivery_seconds": 124.167,
+      "end_to_end_seconds": 133.091,
+      "stages": {
+        "first": {
+          "source": "186 匿名Jest 評分",
+          "expected": 55,
+          "counts": {
+            "passed": 39,
+            "failed": 16,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "21-C01": "passed",
+            "21-C02": "failed",
+            "21-C03": "passed",
+            "21-C04": "passed",
+            "21-C05": "failed",
+            "21-C06": "passed",
+            "21-C07": "passed",
+            "21-C08": "passed",
+            "21-C09": "failed",
+            "21-C10": "passed",
+            "21-C11": "passed",
+            "21-C12": "passed",
+            "21-C13": "failed",
+            "21-C14": "passed",
+            "21-C15": "passed",
+            "21-C16": "passed",
+            "21-C17": "passed",
+            "21-C18": "passed",
+            "21-C19": "failed",
+            "21-C20": "passed",
+            "21-C21": "passed",
+            "21-C22": "passed",
+            "21-C23": "passed",
+            "21-C24": "passed",
+            "21-C25": "passed",
+            "21-C26": "passed",
+            "21-C27": "passed",
+            "21-C28": "passed",
+            "21-C29": "passed",
+            "21-C30": "passed",
+            "21-C31": "passed",
+            "21-C32": "passed",
+            "21-C33": "passed",
+            "21-C34": "failed",
+            "21-C35": "passed",
+            "21-C36": "passed",
+            "21-C37": "passed",
+            "21-C38": "failed",
+            "21-C39": "passed",
+            "21-C40": "passed",
+            "21-C41": "passed",
+            "21-C42": "failed",
+            "21-C43": "failed",
+            "21-C44": "failed",
+            "21-C45": "failed",
+            "21-C46": "failed",
+            "21-C47": "failed",
+            "21-C48": "failed",
+            "21-C49": "failed",
+            "21-C50": "passed",
+            "21-C51": "passed",
+            "21-C52": "passed",
+            "21-C53": "passed",
+            "21-C54": "passed",
+            "21-C55": "failed"
+          },
+          "note": null
+        },
+        "final": {
+          "source": "186 匿名Jest 評分",
+          "expected": 55,
+          "counts": {
+            "passed": 39,
+            "failed": 16,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "21-C01": "passed",
+            "21-C02": "failed",
+            "21-C03": "passed",
+            "21-C04": "passed",
+            "21-C05": "failed",
+            "21-C06": "passed",
+            "21-C07": "passed",
+            "21-C08": "passed",
+            "21-C09": "failed",
+            "21-C10": "passed",
+            "21-C11": "passed",
+            "21-C12": "passed",
+            "21-C13": "failed",
+            "21-C14": "passed",
+            "21-C15": "passed",
+            "21-C16": "passed",
+            "21-C17": "passed",
+            "21-C18": "passed",
+            "21-C19": "failed",
+            "21-C20": "passed",
+            "21-C21": "passed",
+            "21-C22": "passed",
+            "21-C23": "passed",
+            "21-C24": "passed",
+            "21-C25": "passed",
+            "21-C26": "passed",
+            "21-C27": "passed",
+            "21-C28": "passed",
+            "21-C29": "passed",
+            "21-C30": "passed",
+            "21-C31": "passed",
+            "21-C32": "passed",
+            "21-C33": "passed",
+            "21-C34": "failed",
+            "21-C35": "passed",
+            "21-C36": "passed",
+            "21-C37": "passed",
+            "21-C38": "failed",
+            "21-C39": "passed",
+            "21-C40": "passed",
+            "21-C41": "passed",
+            "21-C42": "failed",
+            "21-C43": "failed",
+            "21-C44": "failed",
+            "21-C45": "failed",
+            "21-C46": "failed",
+            "21-C47": "failed",
+            "21-C48": "failed",
+            "21-C49": "failed",
+            "21-C50": "passed",
+            "21-C51": "passed",
+            "21-C52": "passed",
+            "21-C53": "passed",
+            "21-C54": "passed",
+            "21-C55": "failed"
+          },
+          "note": null
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格直接交付",
+        "acceptance_scope": "Forth 解譯器的堆疊運算、詞彙定義與錯誤處理",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "無返工，首版與終版各有獨立評分。",
+      "evidence_entry": "cases/186-21-LLH.json"
+    }
+  ],
+  "environment_events": [
+    {
+      "source_item": 186,
+      "status": "evaluation-recovery",
+      "detail": "首次切換至評分環境時容量低於啟動門檻，從已封存候選接續評分。15 筆正式結果均保留，無正式試跑重跑。"
+    }
+  ],
+  "evidence_limits": {
+    "all_rounds": "原始評分輸出、候選檔、角色紀錄與逐字交接依工單的留存狀況在私人來源查閱。公開證據僅包含題目驗收範圍與候選分數摘要。",
+    "181": null,
+    "185": null
+  },
+  "comparison": {
+    "results_file": "../2026-12-30-01-spec-and-tickets/results.json",
+    "method": "以題目和配置配對，取本輪減前輪。缺首版基準時不計首版差值。"
+  }
+}
