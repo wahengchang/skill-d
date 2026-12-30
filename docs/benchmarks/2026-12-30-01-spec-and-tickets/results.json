@@ -1,0 +1,1888 @@
+{
+  "schema_version": 2,
+  "round": "2026-12-30-01-spec-and-tickets",
+  "title": "01｜規格加票單",
+  "skill_d_commit": "dfbe9e54a0ad6a170ea18304d2efea5f8cc2fed4",
+  "sources": {
+    "181": "開工計畫、終版報告、第四版 HTML 與完整性收據",
+    "185": "執行計畫、交付摘要、逐題 HTML、比較資料與匿名評分結果"
+  },
+  "suites": {
+    "02": {
+      "name": "expression-editor",
+      "acceptance_scope": "瀏覽器編輯器的工具列操作與編輯焦點／選取行為",
+      "case_ids": [
+        "02-C01",
+        "02-C02",
+        "02-C03",
+        "02-C04",
+        "02-C05",
+        "02-C06",
+        "02-C07",
+        "02-C08"
+      ],
+      "case_order": "C01–C05 為原版瀏覽器測例順序，C06–C08 依序為游標插入、取代選取、失焦追加。"
+    },
+    "11": {
+      "name": "log-summary-date-ranges",
+      "acceptance_scope": "依指定日期區間彙整固定日誌，產出預期結構與計數",
+      "case_ids": [
+        "11-C01",
+        "11-C02"
+      ],
+      "case_order": "C01 為輸出存在，C02 為輸出結構與計數。"
+    },
+    "21": {
+      "name": "Forth",
+      "acceptance_scope": "Forth 解譯器的堆疊運算、詞彙定義與錯誤處理",
+      "case_ids": [
+        "21-C01",
+        "21-C02",
+        "21-C03",
+        "21-C04",
+        "21-C05",
+        "21-C06",
+        "21-C07",
+        "21-C08",
+        "21-C09",
+        "21-C10",
+        "21-C11",
+        "21-C12",
+        "21-C13",
+        "21-C14",
+        "21-C15",
+        "21-C16",
+        "21-C17",
+        "21-C18",
+        "21-C19",
+        "21-C20",
+        "21-C21",
+        "21-C22",
+        "21-C23",
+        "21-C24",
+        "21-C25",
+        "21-C26",
+        "21-C27",
+        "21-C28",
+        "21-C29",
+        "21-C30",
+        "21-C31",
+        "21-C32",
+        "21-C33",
+        "21-C34",
+        "21-C35",
+        "21-C36",
+        "21-C37",
+        "21-C38",
+        "21-C39",
+        "21-C40",
+        "21-C41",
+        "21-C42",
+        "21-C43",
+        "21-C44",
+        "21-C45",
+        "21-C46",
+        "21-C47",
+        "21-C48",
+        "21-C49",
+        "21-C50",
+        "21-C51",
+        "21-C52",
+        "21-C53",
+        "21-C54",
+        "21-C55"
+      ],
+      "case_order": "依固定版本 Forth 評分套件的測例順序。"
+    }
+  },
+  "results": [
+    {
+      "id": "181-02-HLM",
+      "source_item": 181,
+      "source_order": 1,
+      "source_attempt": 3,
+      "subject": "02",
+      "group": "HLM",
+      "status": "completed",
+      "rework": true,
+      "roles": {
+        "plan": {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "total_tokens": 13115,
+          "seconds": 87.9
+        },
+        "implement": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 232367,
+          "seconds": 160.5
+        },
+        "review": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 164032,
+          "seconds": 231.1
+        }
+      },
+      "delivery_seconds": 486.5,
+      "end_to_end_seconds": null,
+      "stages": {
+        "first": {
+          "source": "181 終版報告與第四版 HTML",
+          "expected": 8,
+          "counts": null,
+          "case_outcomes": null,
+          "note": "未取得可配對的首版分數",
+          "grader_reports": null
+        },
+        "final": {
+          "source": "181 終版報告與第四版 HTML",
+          "expected": 8,
+          "counts": {
+            "passed": 8,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": null,
+          "note": "缺逐測例原始結果，僅保留彙總分數",
+          "grader_reports": null
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格與票單交付",
+        "acceptance_scope": "瀏覽器編輯器的工具列操作與編輯焦點／選取行為",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "終版有彙總評分，首版分數缺漏。",
+      "evidence_entry": "cases/181-02-HLM.json"
+    },
+    {
+      "id": "181-02-MMM",
+      "source_item": 181,
+      "source_order": 2,
+      "source_attempt": 1,
+      "subject": "02",
+      "group": "MMM",
+      "status": "completed",
+      "rework": false,
+      "roles": {
+        "plan": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 11434,
+          "seconds": 50.5
+        },
+        "implement": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 448174,
+          "seconds": 303.4
+        },
+        "review": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 92988,
+          "seconds": 88.4
+        }
+      },
+      "delivery_seconds": 449.3,
+      "end_to_end_seconds": null,
+      "stages": {
+        "first": {
+          "source": "181 終版報告與第四版 HTML",
+          "expected": 8,
+          "counts": null,
+          "case_outcomes": null,
+          "note": "未取得可配對的首版分數",
+          "grader_reports": null
+        },
+        "final": {
+          "source": "181 終版報告與第四版 HTML",
+          "expected": 8,
+          "counts": {
+            "passed": 8,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": null,
+          "note": "缺逐測例原始結果，僅保留彙總分數",
+          "grader_reports": null
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格與票單交付",
+        "acceptance_scope": "瀏覽器編輯器的工具列操作與編輯焦點／選取行為",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "終版有彙總評分，首版分數缺漏。",
+      "evidence_entry": "cases/181-02-MMM.json"
+    },
+    {
+      "id": "181-02-LLL",
+      "source_item": 181,
+      "source_order": 3,
+      "source_attempt": 1,
+      "subject": "02",
+      "group": "LLL",
+      "status": "completed",
+      "rework": true,
+      "roles": {
+        "plan": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 11520,
+          "seconds": 40.1
+        },
+        "implement": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 65433,
+          "seconds": 58.0
+        },
+        "review": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 25995,
+          "seconds": 16.4
+        }
+      },
+      "delivery_seconds": 120.8,
+      "end_to_end_seconds": null,
+      "stages": {
+        "first": {
+          "source": "181 終版報告與第四版 HTML",
+          "expected": 8,
+          "counts": null,
+          "case_outcomes": null,
+          "note": "未取得可配對的首版分數",
+          "grader_reports": null
+        },
+        "final": {
+          "source": "181 終版報告與第四版 HTML",
+          "expected": 8,
+          "counts": {
+            "passed": 8,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": null,
+          "note": "缺逐測例原始結果，僅保留彙總分數",
+          "grader_reports": null
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格與票單交付",
+        "acceptance_scope": "瀏覽器編輯器的工具列操作與編輯焦點／選取行為",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "終版有彙總評分，首版分數缺漏。",
+      "evidence_entry": "cases/181-02-LLL.json"
+    },
+    {
+      "id": "181-11-MMM",
+      "source_item": 181,
+      "source_order": 4,
+      "source_attempt": 1,
+      "subject": "11",
+      "group": "MMM",
+      "status": "completed",
+      "rework": false,
+      "roles": {
+        "plan": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 22238,
+          "seconds": 43.5
+        },
+        "implement": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 175124,
+          "seconds": 96.3
+        },
+        "review": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 37130,
+          "seconds": 50.5
+        }
+      },
+      "delivery_seconds": 196.9,
+      "end_to_end_seconds": null,
+      "stages": {
+        "first": {
+          "source": "181 終版報告與第四版 HTML",
+          "expected": 2,
+          "counts": null,
+          "case_outcomes": null,
+          "note": "未取得可配對的首版分數",
+          "grader_reports": null
+        },
+        "final": {
+          "source": "181 終版報告與第四版 HTML",
+          "expected": 2,
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": null,
+          "note": "缺逐測例原始結果，僅保留彙總分數",
+          "grader_reports": null
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格與票單交付",
+        "acceptance_scope": "依指定日期區間彙整固定日誌，產出預期結構與計數",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "終版有彙總評分，首版分數缺漏。",
+      "evidence_entry": "cases/181-11-MMM.json"
+    },
+    {
+      "id": "181-11-LLL",
+      "source_item": 181,
+      "source_order": 5,
+      "source_attempt": 1,
+      "subject": "11",
+      "group": "LLL",
+      "status": "completed",
+      "rework": false,
+      "roles": {
+        "plan": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 12327,
+          "seconds": 27.8
+        },
+        "implement": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 69584,
+          "seconds": 57.8
+        },
+        "review": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 22514,
+          "seconds": 26.0
+        }
+      },
+      "delivery_seconds": 118.0,
+      "end_to_end_seconds": null,
+      "stages": {
+        "first": {
+          "source": "181 終版報告與第四版 HTML",
+          "expected": 2,
+          "counts": null,
+          "case_outcomes": null,
+          "note": "未取得可配對的首版分數",
+          "grader_reports": null
+        },
+        "final": {
+          "source": "181 終版報告與第四版 HTML",
+          "expected": 2,
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": null,
+          "note": "缺逐測例原始結果，僅保留彙總分數",
+          "grader_reports": null
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格與票單交付",
+        "acceptance_scope": "依指定日期區間彙整固定日誌，產出預期結構與計數",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "終版有彙總評分，首版分數缺漏。",
+      "evidence_entry": "cases/181-11-LLL.json"
+    },
+    {
+      "id": "181-11-HLM",
+      "source_item": 181,
+      "source_order": 6,
+      "source_attempt": 1,
+      "subject": "11",
+      "group": "HLM",
+      "status": "completed",
+      "rework": false,
+      "roles": {
+        "plan": {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "total_tokens": 15090,
+          "seconds": 83.2
+        },
+        "implement": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 49228,
+          "seconds": 49.4
+        },
+        "review": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 32035,
+          "seconds": 48.5
+        }
+      },
+      "delivery_seconds": 187.9,
+      "end_to_end_seconds": null,
+      "stages": {
+        "first": {
+          "source": "181 終版報告與第四版 HTML",
+          "expected": 2,
+          "counts": null,
+          "case_outcomes": null,
+          "note": "未取得可配對的首版分數",
+          "grader_reports": null
+        },
+        "final": {
+          "source": "181 終版報告與第四版 HTML",
+          "expected": 2,
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": null,
+          "note": "缺逐測例原始結果，僅保留彙總分數",
+          "grader_reports": null
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格與票單交付",
+        "acceptance_scope": "依指定日期區間彙整固定日誌，產出預期結構與計數",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "終版有彙總評分，首版分數缺漏。",
+      "evidence_entry": "cases/181-11-HLM.json"
+    },
+    {
+      "id": "181-21-LLL",
+      "source_item": 181,
+      "source_order": 7,
+      "source_attempt": 1,
+      "subject": "21",
+      "group": "LLL",
+      "status": "completed",
+      "rework": false,
+      "roles": {
+        "plan": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 10674,
+          "seconds": 36.7
+        },
+        "implement": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 37650,
+          "seconds": 50.2
+        },
+        "review": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 17199,
+          "seconds": 19.6
+        }
+      },
+      "delivery_seconds": 113.4,
+      "end_to_end_seconds": null,
+      "stages": {
+        "first": {
+          "source": "181 終版報告與第四版 HTML",
+          "expected": 55,
+          "counts": null,
+          "case_outcomes": null,
+          "note": "未取得可配對的首版分數",
+          "grader_reports": null
+        },
+        "final": {
+          "source": "181 終版報告與第四版 HTML",
+          "expected": 55,
+          "counts": {
+            "passed": 35,
+            "failed": 20,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": null,
+          "note": "缺逐測例原始結果，僅保留彙總分數",
+          "grader_reports": null
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格與票單交付",
+        "acceptance_scope": "Forth 解譯器的堆疊運算、詞彙定義與錯誤處理",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "終版有彙總評分，首版分數缺漏。",
+      "evidence_entry": "cases/181-21-LLL.json"
+    },
+    {
+      "id": "181-21-HLM",
+      "source_item": 181,
+      "source_order": 8,
+      "source_attempt": 1,
+      "subject": "21",
+      "group": "HLM",
+      "status": "completed",
+      "rework": true,
+      "roles": {
+        "plan": {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "total_tokens": 13415,
+          "seconds": 109.8
+        },
+        "implement": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 113395,
+          "seconds": 74.9
+        },
+        "review": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 84137,
+          "seconds": 89.6
+        }
+      },
+      "delivery_seconds": 280.9,
+      "end_to_end_seconds": null,
+      "stages": {
+        "first": {
+          "source": "181 終版報告與第四版 HTML",
+          "expected": 55,
+          "counts": null,
+          "case_outcomes": null,
+          "note": "未取得可配對的首版分數",
+          "grader_reports": null
+        },
+        "final": {
+          "source": "181 終版報告與第四版 HTML",
+          "expected": 55,
+          "counts": {
+            "passed": 37,
+            "failed": 18,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": null,
+          "note": "缺逐測例原始結果，僅保留彙總分數",
+          "grader_reports": null
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格與票單交付",
+        "acceptance_scope": "Forth 解譯器的堆疊運算、詞彙定義與錯誤處理",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "終版有彙總評分，首版分數缺漏。",
+      "evidence_entry": "cases/181-21-HLM.json"
+    },
+    {
+      "id": "181-21-MMM",
+      "source_item": 181,
+      "source_order": 9,
+      "source_attempt": 1,
+      "subject": "21",
+      "group": "MMM",
+      "status": "completed",
+      "rework": true,
+      "roles": {
+        "plan": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 15260,
+          "seconds": 69.3
+        },
+        "implement": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 144992,
+          "seconds": 194.3
+        },
+        "review": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 57088,
+          "seconds": 77.7
+        }
+      },
+      "delivery_seconds": 348.0,
+      "end_to_end_seconds": null,
+      "stages": {
+        "first": {
+          "source": "181 終版報告與第四版 HTML",
+          "expected": 55,
+          "counts": null,
+          "case_outcomes": null,
+          "note": "未取得可配對的首版分數",
+          "grader_reports": null
+        },
+        "final": {
+          "source": "181 終版報告與第四版 HTML",
+          "expected": 55,
+          "counts": {
+            "passed": 47,
+            "failed": 8,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": null,
+          "note": "缺逐測例原始結果，僅保留彙總分數",
+          "grader_reports": null
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格與票單交付",
+        "acceptance_scope": "Forth 解譯器的堆疊運算、詞彙定義與錯誤處理",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "終版有彙總評分，首版分數缺漏。",
+      "evidence_entry": "cases/181-21-MMM.json"
+    },
+    {
+      "id": "185-02-LLH",
+      "source_item": 185,
+      "source_order": 1,
+      "source_attempt": 1,
+      "subject": "02",
+      "group": "LLH",
+      "status": "completed",
+      "rework": true,
+      "roles": {
+        "plan": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 11053,
+          "seconds": 41.27403345797211
+        },
+        "implement": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 152417,
+          "seconds": 171.3498153750552
+        },
+        "review": {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "total_tokens": 62807,
+          "seconds": 124.62326883297646
+        }
+      },
+      "delivery_seconds": 348.183,
+      "end_to_end_seconds": null,
+      "stages": {
+        "first": {
+          "source": "185 匿名Playwright 評分，含原版與焦點／選取",
+          "expected": 8,
+          "counts": {
+            "passed": 8,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "02-C01": "passed",
+            "02-C02": "passed",
+            "02-C03": "passed",
+            "02-C04": "passed",
+            "02-C05": "passed",
+            "02-C06": "passed",
+            "02-C07": "passed",
+            "02-C08": "passed"
+          },
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 185,
+                "order": 1,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "original",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/185-02-LLH/first/original.json",
+              "sha256": "fba389fd7dda0a533bc068e9eb730097b2b02335557cd366908e006ffc7671a4",
+              "case_pointers": {
+                "02-C01": "/suites/0/specs/0/tests/0",
+                "02-C02": "/suites/1/specs/0/tests/0",
+                "02-C03": "/suites/2/specs/0/tests/0",
+                "02-C04": "/suites/3/specs/0/tests/0",
+                "02-C05": "/suites/4/specs/0/tests/0"
+              }
+            },
+            {
+              "source": {
+                "item": 185,
+                "order": 1,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "focus",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/185-02-LLH/first/focus.json",
+              "sha256": "7c670bd392e30942cb928b66333686e6fc5c26f6dca825ddf643dc2dc2a4a046",
+              "case_pointers": {
+                "02-C06": "/suites/0/specs/0/tests/0",
+                "02-C07": "/suites/0/specs/1/tests/0",
+                "02-C08": "/suites/0/specs/2/tests/0"
+              }
+            }
+          ]
+        },
+        "final": {
+          "source": "185 匿名Playwright 評分，含原版與焦點／選取",
+          "expected": 8,
+          "counts": {
+            "passed": 8,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "02-C01": "passed",
+            "02-C02": "passed",
+            "02-C03": "passed",
+            "02-C04": "passed",
+            "02-C05": "passed",
+            "02-C06": "passed",
+            "02-C07": "passed",
+            "02-C08": "passed"
+          },
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 185,
+                "order": 1,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "original",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/185-02-LLH/final/original.json",
+              "sha256": "fba389fd7dda0a533bc068e9eb730097b2b02335557cd366908e006ffc7671a4",
+              "case_pointers": {
+                "02-C01": "/suites/0/specs/0/tests/0",
+                "02-C02": "/suites/1/specs/0/tests/0",
+                "02-C03": "/suites/2/specs/0/tests/0",
+                "02-C04": "/suites/3/specs/0/tests/0",
+                "02-C05": "/suites/4/specs/0/tests/0"
+              }
+            },
+            {
+              "source": {
+                "item": 185,
+                "order": 1,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "focus",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/185-02-LLH/final/focus.json",
+              "sha256": "7c670bd392e30942cb928b66333686e6fc5c26f6dca825ddf643dc2dc2a4a046",
+              "case_pointers": {
+                "02-C06": "/suites/0/specs/0/tests/0",
+                "02-C07": "/suites/0/specs/1/tests/0",
+                "02-C08": "/suites/0/specs/2/tests/0"
+              }
+            }
+          ]
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格與票單交付",
+        "acceptance_scope": "瀏覽器編輯器的工具列操作與編輯焦點／選取行為",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "首版與返工後終版各有獨立評分。",
+      "evidence_entry": "cases/185-02-LLH.json"
+    },
+    {
+      "id": "185-02-MLH",
+      "source_item": 185,
+      "source_order": 2,
+      "source_attempt": 1,
+      "subject": "02",
+      "group": "MLH",
+      "status": "completed",
+      "rework": true,
+      "roles": {
+        "plan": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 10984,
+          "seconds": 44.39290429203538
+        },
+        "implement": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 141324,
+          "seconds": 170.2901953330147
+        },
+        "review": {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "total_tokens": 65681,
+          "seconds": 95.55673570802901
+        }
+      },
+      "delivery_seconds": 319.086,
+      "end_to_end_seconds": null,
+      "stages": {
+        "first": {
+          "source": "185 匿名Playwright 評分，含原版與焦點／選取",
+          "expected": 8,
+          "counts": {
+            "passed": 8,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "02-C01": "passed",
+            "02-C02": "passed",
+            "02-C03": "passed",
+            "02-C04": "passed",
+            "02-C05": "passed",
+            "02-C06": "passed",
+            "02-C07": "passed",
+            "02-C08": "passed"
+          },
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 185,
+                "order": 2,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "original",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/185-02-MLH/first/original.json",
+              "sha256": "fba389fd7dda0a533bc068e9eb730097b2b02335557cd366908e006ffc7671a4",
+              "case_pointers": {
+                "02-C01": "/suites/0/specs/0/tests/0",
+                "02-C02": "/suites/1/specs/0/tests/0",
+                "02-C03": "/suites/2/specs/0/tests/0",
+                "02-C04": "/suites/3/specs/0/tests/0",
+                "02-C05": "/suites/4/specs/0/tests/0"
+              }
+            },
+            {
+              "source": {
+                "item": 185,
+                "order": 2,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "focus",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/185-02-MLH/first/focus.json",
+              "sha256": "7c670bd392e30942cb928b66333686e6fc5c26f6dca825ddf643dc2dc2a4a046",
+              "case_pointers": {
+                "02-C06": "/suites/0/specs/0/tests/0",
+                "02-C07": "/suites/0/specs/1/tests/0",
+                "02-C08": "/suites/0/specs/2/tests/0"
+              }
+            }
+          ]
+        },
+        "final": {
+          "source": "185 匿名Playwright 評分，含原版與焦點／選取",
+          "expected": 8,
+          "counts": {
+            "passed": 7,
+            "failed": 1,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "02-C01": "passed",
+            "02-C02": "passed",
+            "02-C03": "passed",
+            "02-C04": "failed",
+            "02-C05": "passed",
+            "02-C06": "passed",
+            "02-C07": "passed",
+            "02-C08": "passed"
+          },
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 185,
+                "order": 2,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "original",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/185-02-MLH/final/original.json",
+              "sha256": "8309edcf2f63b840d87864899a6c6fff5e2cfff87e51768d34e575852b0700f0",
+              "case_pointers": {
+                "02-C01": "/suites/0/specs/0/tests/0",
+                "02-C02": "/suites/1/specs/0/tests/0",
+                "02-C03": "/suites/2/specs/0/tests/0",
+                "02-C04": "/suites/3/specs/0/tests/0",
+                "02-C05": "/suites/4/specs/0/tests/0"
+              }
+            },
+            {
+              "source": {
+                "item": 185,
+                "order": 2,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "focus",
+                "reporter": "Playwright JSON"
+              },
+              "entry": "grader-output/185-02-MLH/final/focus.json",
+              "sha256": "7c670bd392e30942cb928b66333686e6fc5c26f6dca825ddf643dc2dc2a4a046",
+              "case_pointers": {
+                "02-C06": "/suites/0/specs/0/tests/0",
+                "02-C07": "/suites/0/specs/1/tests/0",
+                "02-C08": "/suites/0/specs/2/tests/0"
+              }
+            }
+          ]
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格與票單交付",
+        "acceptance_scope": "瀏覽器編輯器的工具列操作與編輯焦點／選取行為",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "首版與返工後終版各有獨立評分。",
+      "evidence_entry": "cases/185-02-MLH.json"
+    },
+    {
+      "id": "185-11-MLH",
+      "source_item": 185,
+      "source_order": 3,
+      "source_attempt": 1,
+      "subject": "11",
+      "group": "MLH",
+      "status": "completed",
+      "rework": false,
+      "roles": {
+        "plan": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 20258,
+          "seconds": 41.44967662502313
+        },
+        "implement": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 35367,
+          "seconds": 75.2988994170446
+        },
+        "review": {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "total_tokens": 21125,
+          "seconds": 49.15289379196474
+        }
+      },
+      "delivery_seconds": 178.192,
+      "end_to_end_seconds": null,
+      "stages": {
+        "first": {
+          "source": "185 匿名pytest CTRF 評分",
+          "expected": 2,
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "11-C01": "passed",
+            "11-C02": "passed"
+          },
+          "note": "未返工，首版沿用終版分數與逐例紀錄，缺單獨首版評分",
+          "grader_reports": [
+            {
+              "source": {
+                "item": 185,
+                "order": 3,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "pytest",
+                "reporter": "pytest CTRF JSON"
+              },
+              "entry": "grader-output/185-11-MLH/final/pytest.json",
+              "sha256": "f7af5e0079dc30e434d3b350d2ed5668ae0bdfff57181f9d8996fe39759f72f0",
+              "case_pointers": {
+                "11-C01": "/results/tests/0",
+                "11-C02": "/results/tests/1"
+              }
+            }
+          ]
+        },
+        "final": {
+          "source": "185 匿名pytest CTRF 評分",
+          "expected": 2,
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "11-C01": "passed",
+            "11-C02": "passed"
+          },
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 185,
+                "order": 3,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "pytest",
+                "reporter": "pytest CTRF JSON"
+              },
+              "entry": "grader-output/185-11-MLH/final/pytest.json",
+              "sha256": "f7af5e0079dc30e434d3b350d2ed5668ae0bdfff57181f9d8996fe39759f72f0",
+              "case_pointers": {
+                "11-C01": "/results/tests/0",
+                "11-C02": "/results/tests/1"
+              }
+            }
+          ]
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格與票單交付",
+        "acceptance_scope": "依指定日期區間彙整固定日誌，產出預期結構與計數",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "未返工，首版沿用終版分數與逐例紀錄，缺單獨首版評分。",
+      "evidence_entry": "cases/185-11-MLH.json"
+    },
+    {
+      "id": "185-11-LLH",
+      "source_item": 185,
+      "source_order": 4,
+      "source_attempt": 1,
+      "subject": "11",
+      "group": "LLH",
+      "status": "completed",
+      "rework": true,
+      "roles": {
+        "plan": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 16494,
+          "seconds": 30.56431466701906
+        },
+        "implement": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 65327,
+          "seconds": 84.07921295904089
+        },
+        "review": {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "total_tokens": 44338,
+          "seconds": 59.83383783395402
+        }
+      },
+      "delivery_seconds": 189.353,
+      "end_to_end_seconds": null,
+      "stages": {
+        "first": {
+          "source": "185 匿名pytest CTRF 評分",
+          "expected": 2,
+          "counts": {
+            "passed": 1,
+            "failed": 1,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "11-C01": "passed",
+            "11-C02": "failed"
+          },
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 185,
+                "order": 4,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "pytest",
+                "reporter": "pytest CTRF JSON"
+              },
+              "entry": "grader-output/185-11-LLH/first/pytest.json",
+              "sha256": "97698a3c6798f0123d76fcb1fb3ba4db6a0c3647a5d13c2468f81bacafe24618",
+              "case_pointers": {
+                "11-C01": "/results/tests/0",
+                "11-C02": "/results/tests/1"
+              }
+            }
+          ]
+        },
+        "final": {
+          "source": "185 匿名pytest CTRF 評分",
+          "expected": 2,
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "11-C01": "passed",
+            "11-C02": "passed"
+          },
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 185,
+                "order": 4,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "pytest",
+                "reporter": "pytest CTRF JSON"
+              },
+              "entry": "grader-output/185-11-LLH/final/pytest.json",
+              "sha256": "f7af5e0079dc30e434d3b350d2ed5668ae0bdfff57181f9d8996fe39759f72f0",
+              "case_pointers": {
+                "11-C01": "/results/tests/0",
+                "11-C02": "/results/tests/1"
+              }
+            }
+          ]
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格與票單交付",
+        "acceptance_scope": "依指定日期區間彙整固定日誌，產出預期結構與計數",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "首版與返工後終版各有獨立評分。",
+      "evidence_entry": "cases/185-11-LLH.json"
+    },
+    {
+      "id": "185-21-LLH",
+      "source_item": 185,
+      "source_order": 5,
+      "source_attempt": 1,
+      "subject": "21",
+      "group": "LLH",
+      "status": "completed",
+      "rework": true,
+      "roles": {
+        "plan": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 9764,
+          "seconds": 30.214955292001832
+        },
+        "implement": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 69175,
+          "seconds": 78.70143245795043
+        },
+        "review": {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "total_tokens": 55895,
+          "seconds": 73.0229390009772
+        }
+      },
+      "delivery_seconds": 191.547,
+      "end_to_end_seconds": null,
+      "stages": {
+        "first": {
+          "source": "185 匿名Jest 評分",
+          "expected": 55,
+          "counts": {
+            "passed": 31,
+            "failed": 24,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "21-C01": "passed",
+            "21-C02": "failed",
+            "21-C03": "passed",
+            "21-C04": "failed",
+            "21-C05": "failed",
+            "21-C06": "passed",
+            "21-C07": "passed",
+            "21-C08": "failed",
+            "21-C09": "failed",
+            "21-C10": "passed",
+            "21-C11": "passed",
+            "21-C12": "failed",
+            "21-C13": "failed",
+            "21-C14": "passed",
+            "21-C15": "passed",
+            "21-C16": "passed",
+            "21-C17": "passed",
+            "21-C18": "failed",
+            "21-C19": "failed",
+            "21-C20": "passed",
+            "21-C21": "passed",
+            "21-C22": "passed",
+            "21-C23": "passed",
+            "21-C24": "passed",
+            "21-C25": "passed",
+            "21-C26": "passed",
+            "21-C27": "failed",
+            "21-C28": "passed",
+            "21-C29": "passed",
+            "21-C30": "failed",
+            "21-C31": "passed",
+            "21-C32": "passed",
+            "21-C33": "failed",
+            "21-C34": "failed",
+            "21-C35": "passed",
+            "21-C36": "passed",
+            "21-C37": "failed",
+            "21-C38": "failed",
+            "21-C39": "passed",
+            "21-C40": "passed",
+            "21-C41": "passed",
+            "21-C42": "failed",
+            "21-C43": "failed",
+            "21-C44": "failed",
+            "21-C45": "failed",
+            "21-C46": "failed",
+            "21-C47": "failed",
+            "21-C48": "failed",
+            "21-C49": "failed",
+            "21-C50": "passed",
+            "21-C51": "passed",
+            "21-C52": "passed",
+            "21-C53": "passed",
+            "21-C54": "passed",
+            "21-C55": "failed"
+          },
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 185,
+                "order": 5,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "jest",
+                "reporter": "Jest JSON"
+              },
+              "entry": "grader-output/185-21-LLH/first/jest.json",
+              "sha256": "3bf92090628c1e24fdbb64e96fd868816e66b087f13896f96e4ad8cbb5c35f34",
+              "case_pointers": {
+                "21-C01": "/testResults/0/assertionResults/0",
+                "21-C02": "/testResults/0/assertionResults/1",
+                "21-C03": "/testResults/0/assertionResults/2",
+                "21-C04": "/testResults/0/assertionResults/3",
+                "21-C05": "/testResults/0/assertionResults/4",
+                "21-C06": "/testResults/0/assertionResults/5",
+                "21-C07": "/testResults/0/assertionResults/6",
+                "21-C08": "/testResults/0/assertionResults/7",
+                "21-C09": "/testResults/0/assertionResults/8",
+                "21-C10": "/testResults/0/assertionResults/9",
+                "21-C11": "/testResults/0/assertionResults/10",
+                "21-C12": "/testResults/0/assertionResults/11",
+                "21-C13": "/testResults/0/assertionResults/12",
+                "21-C14": "/testResults/0/assertionResults/13",
+                "21-C15": "/testResults/0/assertionResults/14",
+                "21-C16": "/testResults/0/assertionResults/15",
+                "21-C17": "/testResults/0/assertionResults/16",
+                "21-C18": "/testResults/0/assertionResults/17",
+                "21-C19": "/testResults/0/assertionResults/18",
+                "21-C20": "/testResults/0/assertionResults/19",
+                "21-C21": "/testResults/0/assertionResults/20",
+                "21-C22": "/testResults/0/assertionResults/21",
+                "21-C23": "/testResults/0/assertionResults/22",
+                "21-C24": "/testResults/0/assertionResults/23",
+                "21-C25": "/testResults/0/assertionResults/24",
+                "21-C26": "/testResults/0/assertionResults/25",
+                "21-C27": "/testResults/0/assertionResults/26",
+                "21-C28": "/testResults/0/assertionResults/27",
+                "21-C29": "/testResults/0/assertionResults/28",
+                "21-C30": "/testResults/0/assertionResults/29",
+                "21-C31": "/testResults/0/assertionResults/30",
+                "21-C32": "/testResults/0/assertionResults/31",
+                "21-C33": "/testResults/0/assertionResults/32",
+                "21-C34": "/testResults/0/assertionResults/33",
+                "21-C35": "/testResults/0/assertionResults/34",
+                "21-C36": "/testResults/0/assertionResults/35",
+                "21-C37": "/testResults/0/assertionResults/36",
+                "21-C38": "/testResults/0/assertionResults/37",
+                "21-C39": "/testResults/0/assertionResults/38",
+                "21-C40": "/testResults/0/assertionResults/39",
+                "21-C41": "/testResults/0/assertionResults/40",
+                "21-C42": "/testResults/0/assertionResults/41",
+                "21-C43": "/testResults/0/assertionResults/42",
+                "21-C44": "/testResults/0/assertionResults/43",
+                "21-C45": "/testResults/0/assertionResults/44",
+                "21-C46": "/testResults/0/assertionResults/45",
+                "21-C47": "/testResults/0/assertionResults/46",
+                "21-C48": "/testResults/0/assertionResults/47",
+                "21-C49": "/testResults/0/assertionResults/48",
+                "21-C50": "/testResults/0/assertionResults/49",
+                "21-C51": "/testResults/0/assertionResults/50",
+                "21-C52": "/testResults/0/assertionResults/51",
+                "21-C53": "/testResults/0/assertionResults/52",
+                "21-C54": "/testResults/0/assertionResults/53",
+                "21-C55": "/testResults/0/assertionResults/54"
+              }
+            }
+          ]
+        },
+        "final": {
+          "source": "185 匿名Jest 評分",
+          "expected": 55,
+          "counts": {
+            "passed": 31,
+            "failed": 24,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "21-C01": "passed",
+            "21-C02": "failed",
+            "21-C03": "passed",
+            "21-C04": "failed",
+            "21-C05": "failed",
+            "21-C06": "passed",
+            "21-C07": "passed",
+            "21-C08": "failed",
+            "21-C09": "failed",
+            "21-C10": "passed",
+            "21-C11": "passed",
+            "21-C12": "failed",
+            "21-C13": "failed",
+            "21-C14": "passed",
+            "21-C15": "passed",
+            "21-C16": "passed",
+            "21-C17": "passed",
+            "21-C18": "failed",
+            "21-C19": "failed",
+            "21-C20": "passed",
+            "21-C21": "passed",
+            "21-C22": "passed",
+            "21-C23": "passed",
+            "21-C24": "passed",
+            "21-C25": "passed",
+            "21-C26": "passed",
+            "21-C27": "failed",
+            "21-C28": "passed",
+            "21-C29": "passed",
+            "21-C30": "failed",
+            "21-C31": "passed",
+            "21-C32": "passed",
+            "21-C33": "failed",
+            "21-C34": "failed",
+            "21-C35": "passed",
+            "21-C36": "passed",
+            "21-C37": "failed",
+            "21-C38": "failed",
+            "21-C39": "passed",
+            "21-C40": "passed",
+            "21-C41": "passed",
+            "21-C42": "failed",
+            "21-C43": "failed",
+            "21-C44": "failed",
+            "21-C45": "failed",
+            "21-C46": "failed",
+            "21-C47": "failed",
+            "21-C48": "failed",
+            "21-C49": "failed",
+            "21-C50": "passed",
+            "21-C51": "passed",
+            "21-C52": "passed",
+            "21-C53": "passed",
+            "21-C54": "passed",
+            "21-C55": "failed"
+          },
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 185,
+                "order": 5,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "jest",
+                "reporter": "Jest JSON"
+              },
+              "entry": "grader-output/185-21-LLH/final/jest.json",
+              "sha256": "3bf92090628c1e24fdbb64e96fd868816e66b087f13896f96e4ad8cbb5c35f34",
+              "case_pointers": {
+                "21-C01": "/testResults/0/assertionResults/0",
+                "21-C02": "/testResults/0/assertionResults/1",
+                "21-C03": "/testResults/0/assertionResults/2",
+                "21-C04": "/testResults/0/assertionResults/3",
+                "21-C05": "/testResults/0/assertionResults/4",
+                "21-C06": "/testResults/0/assertionResults/5",
+                "21-C07": "/testResults/0/assertionResults/6",
+                "21-C08": "/testResults/0/assertionResults/7",
+                "21-C09": "/testResults/0/assertionResults/8",
+                "21-C10": "/testResults/0/assertionResults/9",
+                "21-C11": "/testResults/0/assertionResults/10",
+                "21-C12": "/testResults/0/assertionResults/11",
+                "21-C13": "/testResults/0/assertionResults/12",
+                "21-C14": "/testResults/0/assertionResults/13",
+                "21-C15": "/testResults/0/assertionResults/14",
+                "21-C16": "/testResults/0/assertionResults/15",
+                "21-C17": "/testResults/0/assertionResults/16",
+                "21-C18": "/testResults/0/assertionResults/17",
+                "21-C19": "/testResults/0/assertionResults/18",
+                "21-C20": "/testResults/0/assertionResults/19",
+                "21-C21": "/testResults/0/assertionResults/20",
+                "21-C22": "/testResults/0/assertionResults/21",
+                "21-C23": "/testResults/0/assertionResults/22",
+                "21-C24": "/testResults/0/assertionResults/23",
+                "21-C25": "/testResults/0/assertionResults/24",
+                "21-C26": "/testResults/0/assertionResults/25",
+                "21-C27": "/testResults/0/assertionResults/26",
+                "21-C28": "/testResults/0/assertionResults/27",
+                "21-C29": "/testResults/0/assertionResults/28",
+                "21-C30": "/testResults/0/assertionResults/29",
+                "21-C31": "/testResults/0/assertionResults/30",
+                "21-C32": "/testResults/0/assertionResults/31",
+                "21-C33": "/testResults/0/assertionResults/32",
+                "21-C34": "/testResults/0/assertionResults/33",
+                "21-C35": "/testResults/0/assertionResults/34",
+                "21-C36": "/testResults/0/assertionResults/35",
+                "21-C37": "/testResults/0/assertionResults/36",
+                "21-C38": "/testResults/0/assertionResults/37",
+                "21-C39": "/testResults/0/assertionResults/38",
+                "21-C40": "/testResults/0/assertionResults/39",
+                "21-C41": "/testResults/0/assertionResults/40",
+                "21-C42": "/testResults/0/assertionResults/41",
+                "21-C43": "/testResults/0/assertionResults/42",
+                "21-C44": "/testResults/0/assertionResults/43",
+                "21-C45": "/testResults/0/assertionResults/44",
+                "21-C46": "/testResults/0/assertionResults/45",
+                "21-C47": "/testResults/0/assertionResults/46",
+                "21-C48": "/testResults/0/assertionResults/47",
+                "21-C49": "/testResults/0/assertionResults/48",
+                "21-C50": "/testResults/0/assertionResults/49",
+                "21-C51": "/testResults/0/assertionResults/50",
+                "21-C52": "/testResults/0/assertionResults/51",
+                "21-C53": "/testResults/0/assertionResults/52",
+                "21-C54": "/testResults/0/assertionResults/53",
+                "21-C55": "/testResults/0/assertionResults/54"
+              }
+            }
+          ]
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格與票單交付",
+        "acceptance_scope": "Forth 解譯器的堆疊運算、詞彙定義與錯誤處理",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "首版與返工後終版各有獨立評分。",
+      "evidence_entry": "cases/185-21-LLH.json"
+    },
+    {
+      "id": "185-21-MLH",
+      "source_item": 185,
+      "source_order": 6,
+      "source_attempt": 1,
+      "subject": "21",
+      "group": "MLH",
+      "status": "completed",
+      "rework": true,
+      "roles": {
+        "plan": {
+          "model": "gpt-6.2-sol",
+          "effort": "high",
+          "total_tokens": 11241,
+          "seconds": 65.60824058303842
+        },
+        "implement": {
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "total_tokens": 79576,
+          "seconds": 86.02908950101119
+        },
+        "review": {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "total_tokens": 52111,
+          "seconds": 62.86680795799475
+        }
+      },
+      "delivery_seconds": 225.155,
+      "end_to_end_seconds": null,
+      "stages": {
+        "first": {
+          "source": "185 匿名Jest 評分",
+          "expected": 55,
+          "counts": {
+            "passed": 37,
+            "failed": 18,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "21-C01": "passed",
+            "21-C02": "failed",
+            "21-C03": "passed",
+            "21-C04": "failed",
+            "21-C05": "failed",
+            "21-C06": "passed",
+            "21-C07": "passed",
+            "21-C08": "failed",
+            "21-C09": "failed",
+            "21-C10": "passed",
+            "21-C11": "passed",
+            "21-C12": "failed",
+            "21-C13": "failed",
+            "21-C14": "passed",
+            "21-C15": "passed",
+            "21-C16": "passed",
+            "21-C17": "passed",
+            "21-C18": "failed",
+            "21-C19": "failed",
+            "21-C20": "passed",
+            "21-C21": "passed",
+            "21-C22": "passed",
+            "21-C23": "passed",
+            "21-C24": "passed",
+            "21-C25": "passed",
+            "21-C26": "passed",
+            "21-C27": "failed",
+            "21-C28": "passed",
+            "21-C29": "passed",
+            "21-C30": "failed",
+            "21-C31": "passed",
+            "21-C32": "passed",
+            "21-C33": "failed",
+            "21-C34": "failed",
+            "21-C35": "passed",
+            "21-C36": "passed",
+            "21-C37": "failed",
+            "21-C38": "failed",
+            "21-C39": "passed",
+            "21-C40": "passed",
+            "21-C41": "passed",
+            "21-C42": "passed",
+            "21-C43": "passed",
+            "21-C44": "passed",
+            "21-C45": "passed",
+            "21-C46": "failed",
+            "21-C47": "failed",
+            "21-C48": "failed",
+            "21-C49": "passed",
+            "21-C50": "passed",
+            "21-C51": "passed",
+            "21-C52": "passed",
+            "21-C53": "passed",
+            "21-C54": "passed",
+            "21-C55": "passed"
+          },
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 185,
+                "order": 6,
+                "attempt": 1,
+                "recorded_stage": "first",
+                "report_kind": "jest",
+                "reporter": "Jest JSON"
+              },
+              "entry": "grader-output/185-21-MLH/first/jest.json",
+              "sha256": "3ddc3075a8af90af0e1aaf276a7d06404da26feb57b3b13b65524f04fbfb45eb",
+              "case_pointers": {
+                "21-C01": "/testResults/0/assertionResults/0",
+                "21-C02": "/testResults/0/assertionResults/1",
+                "21-C03": "/testResults/0/assertionResults/2",
+                "21-C04": "/testResults/0/assertionResults/3",
+                "21-C05": "/testResults/0/assertionResults/4",
+                "21-C06": "/testResults/0/assertionResults/5",
+                "21-C07": "/testResults/0/assertionResults/6",
+                "21-C08": "/testResults/0/assertionResults/7",
+                "21-C09": "/testResults/0/assertionResults/8",
+                "21-C10": "/testResults/0/assertionResults/9",
+                "21-C11": "/testResults/0/assertionResults/10",
+                "21-C12": "/testResults/0/assertionResults/11",
+                "21-C13": "/testResults/0/assertionResults/12",
+                "21-C14": "/testResults/0/assertionResults/13",
+                "21-C15": "/testResults/0/assertionResults/14",
+                "21-C16": "/testResults/0/assertionResults/15",
+                "21-C17": "/testResults/0/assertionResults/16",
+                "21-C18": "/testResults/0/assertionResults/17",
+                "21-C19": "/testResults/0/assertionResults/18",
+                "21-C20": "/testResults/0/assertionResults/19",
+                "21-C21": "/testResults/0/assertionResults/20",
+                "21-C22": "/testResults/0/assertionResults/21",
+                "21-C23": "/testResults/0/assertionResults/22",
+                "21-C24": "/testResults/0/assertionResults/23",
+                "21-C25": "/testResults/0/assertionResults/24",
+                "21-C26": "/testResults/0/assertionResults/25",
+                "21-C27": "/testResults/0/assertionResults/26",
+                "21-C28": "/testResults/0/assertionResults/27",
+                "21-C29": "/testResults/0/assertionResults/28",
+                "21-C30": "/testResults/0/assertionResults/29",
+                "21-C31": "/testResults/0/assertionResults/30",
+                "21-C32": "/testResults/0/assertionResults/31",
+                "21-C33": "/testResults/0/assertionResults/32",
+                "21-C34": "/testResults/0/assertionResults/33",
+                "21-C35": "/testResults/0/assertionResults/34",
+                "21-C36": "/testResults/0/assertionResults/35",
+                "21-C37": "/testResults/0/assertionResults/36",
+                "21-C38": "/testResults/0/assertionResults/37",
+                "21-C39": "/testResults/0/assertionResults/38",
+                "21-C40": "/testResults/0/assertionResults/39",
+                "21-C41": "/testResults/0/assertionResults/40",
+                "21-C42": "/testResults/0/assertionResults/41",
+                "21-C43": "/testResults/0/assertionResults/42",
+                "21-C44": "/testResults/0/assertionResults/43",
+                "21-C45": "/testResults/0/assertionResults/44",
+                "21-C46": "/testResults/0/assertionResults/45",
+                "21-C47": "/testResults/0/assertionResults/46",
+                "21-C48": "/testResults/0/assertionResults/47",
+                "21-C49": "/testResults/0/assertionResults/48",
+                "21-C50": "/testResults/0/assertionResults/49",
+                "21-C51": "/testResults/0/assertionResults/50",
+                "21-C52": "/testResults/0/assertionResults/51",
+                "21-C53": "/testResults/0/assertionResults/52",
+                "21-C54": "/testResults/0/assertionResults/53",
+                "21-C55": "/testResults/0/assertionResults/54"
+              }
+            }
+          ]
+        },
+        "final": {
+          "source": "185 匿名Jest 評分",
+          "expected": 55,
+          "counts": {
+            "passed": 37,
+            "failed": 18,
+            "skipped": 0,
+            "error": 0,
+            "missing": 0
+          },
+          "case_outcomes": {
+            "21-C01": "passed",
+            "21-C02": "failed",
+            "21-C03": "passed",
+            "21-C04": "failed",
+            "21-C05": "failed",
+            "21-C06": "passed",
+            "21-C07": "passed",
+            "21-C08": "failed",
+            "21-C09": "failed",
+            "21-C10": "passed",
+            "21-C11": "passed",
+            "21-C12": "failed",
+            "21-C13": "failed",
+            "21-C14": "passed",
+            "21-C15": "passed",
+            "21-C16": "passed",
+            "21-C17": "passed",
+            "21-C18": "failed",
+            "21-C19": "failed",
+            "21-C20": "passed",
+            "21-C21": "passed",
+            "21-C22": "passed",
+            "21-C23": "passed",
+            "21-C24": "passed",
+            "21-C25": "passed",
+            "21-C26": "passed",
+            "21-C27": "failed",
+            "21-C28": "passed",
+            "21-C29": "passed",
+            "21-C30": "failed",
+            "21-C31": "passed",
+            "21-C32": "passed",
+            "21-C33": "failed",
+            "21-C34": "failed",
+            "21-C35": "passed",
+            "21-C36": "passed",
+            "21-C37": "failed",
+            "21-C38": "failed",
+            "21-C39": "passed",
+            "21-C40": "passed",
+            "21-C41": "passed",
+            "21-C42": "passed",
+            "21-C43": "passed",
+            "21-C44": "passed",
+            "21-C45": "passed",
+            "21-C46": "failed",
+            "21-C47": "failed",
+            "21-C48": "failed",
+            "21-C49": "passed",
+            "21-C50": "passed",
+            "21-C51": "passed",
+            "21-C52": "passed",
+            "21-C53": "passed",
+            "21-C54": "passed",
+            "21-C55": "passed"
+          },
+          "note": null,
+          "grader_reports": [
+            {
+              "source": {
+                "item": 185,
+                "order": 6,
+                "attempt": 1,
+                "recorded_stage": "final",
+                "report_kind": "jest",
+                "reporter": "Jest JSON"
+              },
+              "entry": "grader-output/185-21-MLH/final/jest.json",
+              "sha256": "3ddc3075a8af90af0e1aaf276a7d06404da26feb57b3b13b65524f04fbfb45eb",
+              "case_pointers": {
+                "21-C01": "/testResults/0/assertionResults/0",
+                "21-C02": "/testResults/0/assertionResults/1",
+                "21-C03": "/testResults/0/assertionResults/2",
+                "21-C04": "/testResults/0/assertionResults/3",
+                "21-C05": "/testResults/0/assertionResults/4",
+                "21-C06": "/testResults/0/assertionResults/5",
+                "21-C07": "/testResults/0/assertionResults/6",
+                "21-C08": "/testResults/0/assertionResults/7",
+                "21-C09": "/testResults/0/assertionResults/8",
+                "21-C10": "/testResults/0/assertionResults/9",
+                "21-C11": "/testResults/0/assertionResults/10",
+                "21-C12": "/testResults/0/assertionResults/11",
+                "21-C13": "/testResults/0/assertionResults/12",
+                "21-C14": "/testResults/0/assertionResults/13",
+                "21-C15": "/testResults/0/assertionResults/14",
+                "21-C16": "/testResults/0/assertionResults/15",
+                "21-C17": "/testResults/0/assertionResults/16",
+                "21-C18": "/testResults/0/assertionResults/17",
+                "21-C19": "/testResults/0/assertionResults/18",
+                "21-C20": "/testResults/0/assertionResults/19",
+                "21-C21": "/testResults/0/assertionResults/20",
+                "21-C22": "/testResults/0/assertionResults/21",
+                "21-C23": "/testResults/0/assertionResults/22",
+                "21-C24": "/testResults/0/assertionResults/23",
+                "21-C25": "/testResults/0/assertionResults/24",
+                "21-C26": "/testResults/0/assertionResults/25",
+                "21-C27": "/testResults/0/assertionResults/26",
+                "21-C28": "/testResults/0/assertionResults/27",
+                "21-C29": "/testResults/0/assertionResults/28",
+                "21-C30": "/testResults/0/assertionResults/29",
+                "21-C31": "/testResults/0/assertionResults/30",
+                "21-C32": "/testResults/0/assertionResults/31",
+                "21-C33": "/testResults/0/assertionResults/32",
+                "21-C34": "/testResults/0/assertionResults/33",
+                "21-C35": "/testResults/0/assertionResults/34",
+                "21-C36": "/testResults/0/assertionResults/35",
+                "21-C37": "/testResults/0/assertionResults/36",
+                "21-C38": "/testResults/0/assertionResults/37",
+                "21-C39": "/testResults/0/assertionResults/38",
+                "21-C40": "/testResults/0/assertionResults/39",
+                "21-C41": "/testResults/0/assertionResults/40",
+                "21-C42": "/testResults/0/assertionResults/41",
+                "21-C43": "/testResults/0/assertionResults/42",
+                "21-C44": "/testResults/0/assertionResults/43",
+                "21-C45": "/testResults/0/assertionResults/44",
+                "21-C46": "/testResults/0/assertionResults/45",
+                "21-C47": "/testResults/0/assertionResults/46",
+                "21-C48": "/testResults/0/assertionResults/47",
+                "21-C49": "/testResults/0/assertionResults/48",
+                "21-C50": "/testResults/0/assertionResults/49",
+                "21-C51": "/testResults/0/assertionResults/50",
+                "21-C52": "/testResults/0/assertionResults/51",
+                "21-C53": "/testResults/0/assertionResults/52",
+                "21-C54": "/testResults/0/assertionResults/53",
+                "21-C55": "/testResults/0/assertionResults/54"
+              }
+            }
+          ]
+        }
+      },
+      "spec_summary": {
+        "handoff": "規格與票單交付",
+        "acceptance_scope": "Forth 解譯器的堆疊運算、詞彙定義與錯誤處理",
+        "coverage": "題目驗收範圍摘要，實際交接文件未公開"
+      },
+      "candidate_summary": "首版與返工後終版各有獨立評分。",
+      "evidence_entry": "cases/185-21-MLH.json"
+    }
+  ],
+  "environment_events": [
+    {
+      "source_item": 181,
+      "status": "environment-abort",
+      "subject": "02",
+      "group": "HLM",
+      "source_order": 1,
+      "source_attempt": 1,
+      "known_tokens": 431464,
+      "seconds": 460.3,
+      "detail": "執行隔離條件未滿足，終止該次嘗試。"
+    },
+    {
+      "source_item": 181,
+      "status": "environment-abort",
+      "subject": "02",
+      "group": "HLM",
+      "source_order": 1,
+      "source_attempt": 2,
+      "known_tokens": 13632,
+      "seconds": 101.5,
+      "detail": "前一次產物的隔離檢查未通過，於實作開始前中止。"
+    },
+    {
+      "source_item": 181,
+      "status": "preflight-recovery",
+      "detail": "評分前置遇到記憶體不足，改為串行驗證後繼續。"
+    },
+    {
+      "source_item": 185,
+      "status": "preflight-recovery",
+      "detail": "初次依賴安裝逾時，按固定版本續裝後繼續。"
+    }
+  ],
+  "evidence_limits": {
+    "all_rounds": "公開 ZIP 收錄本輪可取得的評分器去敏輸出副本與逐測例來源映射。完整原件、候選檔、角色紀錄與逐字交接依各工單留存狀況查閱。規格和候選檔以驗收範圍與分數摘要呈現。",
+    "181": "終版保留彙總分數，缺可配對的首版分數與逐測例原始結果",
+    "185": "未返工，首版沿用終版分數與逐例紀錄，缺單獨首版評分"
+  }
+}
