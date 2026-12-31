@@ -49,3 +49,24 @@ test('extra, missing and modified files in a managed skill fail the check', t =>
   assert.equal(modified.status, 1)
   assert.match(modified.stderr, /Content differs: implement.*openai\.yaml/)
 })
+
+test('how-d nested references and upstream MIT license are validated', t => {
+  const dir = fixture(t)
+  const rubric = join(dir, 'how-d/references/critique-rubric.md')
+  rmSync(rubric)
+  const missing = run(dir)
+  assert.equal(missing.status, 1)
+  assert.match(missing.stderr, /how-d.*missing.*critique-rubric\.md/)
+
+  writeFileSync(rubric, 'tampered')
+  const modified = run(dir)
+  assert.equal(modified.status, 1)
+  assert.match(modified.stderr, /Content differs: how-d.*critique-rubric\.md/)
+
+  const dir2 = fixture(t)
+  const license = join(dir2, 'how-d/LICENSE')
+  writeFileSync(license, 'MIT License\n\nCopyright (c) 2026 Someone Else\n')
+  const badLicense = run(dir2)
+  assert.equal(badLicense.status, 1)
+  assert.match(badLicense.stderr, /Content differs: how-d.*LICENSE/)
+})

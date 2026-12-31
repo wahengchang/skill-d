@@ -1,0 +1,3 @@
+interface:
+  display_name: "How-D"
+  short_description: "Explain how a codebase subsystem works and optionally critique it"
