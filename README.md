@@ -1,6 +1,6 @@
 # skill-d
 
-給 Codex 和 OpenCode 的 14 個工程技能。全域安裝一次，在各專案的工作目錄使用。規劃與交接文件留在目前 worktree 的 `.scratch/`，不用另外執行 setup。
+給 Codex 和 OpenCode 的 15 個工程技能。全域安裝一次，在各專案的工作目錄使用。規劃與交接文件留在目前 worktree 的 `.scratch/`，不用另外執行 setup。
 
 ## 安裝與更新
 
@@ -43,6 +43,7 @@ $implement 執行 .scratch/csv-export/issues/01-export.md，只做這一張，�
 
 | 階段 | 入口與方法 | 產出 |
 | --- | --- | --- |
+| 理解 | [how-d](skills/how-d/SKILL.md) | 系統架構導覽說明，並可選做獨立架構批評 |
 | 需求 | [grill-with-docs](skills/grill-with-docs/SKILL.md) 使用 [grilling](skills/grilling/SKILL.md) 和 [domain-modeling](skills/domain-modeling/SKILL.md) | 已決事項、依據和待決問題 |
 | 驗證 | [prototype](skills/prototype/SKILL.md) | 可執行的邏輯實驗或 UI 版本 |
 | 規劃 | [to-spec](skills/to-spec/SKILL.md)、[to-tickets](skills/to-tickets/SKILL.md) | 驗收條件、工作切片與依賴 |
@@ -75,6 +76,6 @@ $implement 執行 .scratch/csv-export/issues/01-export.md，只做這一張，�
 
 ## 來源與檢查
 
-改自 [mattpocock/skills · 558baad](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills)。保留 [MIT 授權](LICENSE) 與 [PR 方法來源](skills/pr/CREDITS.md)。`grilling`、`handoff` 來自 productivity，其餘來自 engineering。各技能保留上游名稱與啟動設定。
+其中 14 個技能改自 [mattpocock/skills · 558baad](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills)，保留 [MIT 授權](LICENSE) 與 [PR 方法來源](skills/pr/CREDITS.md)（`grilling`、`handoff` 來自 productivity，其餘來自 engineering，保留上游名稱與啟動設定）。`how-d` 改自 [poteto/how · b1ef429](https://github.com/poteto/how/tree/b1ef42969ea7a2bb50aa26c2480274828a0385e7)，保留其 [MIT 授權](skills/how-d/LICENSE)（Copyright (c) 2026 Lauren Tan）與 [how-d 來源說明](skills/how-d/CREDITS.md)，並改為跨平台唯讀多代理／單會話退路規格。
 
-在 checkout 跑 `node scripts/check.mjs` 檢查來源，跑 `node --test scripts/check.test.mjs` 驗證安裝檢查。用 `node scripts/check.mjs "$HOME/.agents/skills"` 比對全域副本。檢查範圍只含本版 14 個技能，會回報各目錄內多出、缺少或內容不同的檔案。其他同層技能與退役入口不在比對範圍內，請另用 `npx skills list -g` 盤點。
+在 checkout 跑 `node scripts/check.mjs` 檢查來源，跑 `node --test scripts/check.test.mjs` 驗證安裝檢查。用 `node scripts/check.mjs "$HOME/.agents/skills"` 比對全域副本。檢查範圍只含本版 15 個技能，會回報各目錄內多出、缺少或內容不同的檔案。其他同層技能與退役入口不在比對範圍內，請另用 `npx skills list -g` 盤點。

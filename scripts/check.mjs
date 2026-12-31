@@ -10,9 +10,13 @@ const installed = process.argv[2] && resolve(process.argv[2])
 const read = path => readFileSync(path, 'utf8')
 const expected = [
   'code-review', 'codebase-design', 'diagnosing-bugs', 'domain-modeling',
-  'grill-with-docs', 'grilling', 'handoff', 'implement',
+  'grill-with-docs', 'grilling', 'handoff', 'how-d', 'implement',
   'improve-codebase-architecture', 'pr', 'prototype', 'tdd', 'to-spec', 'to-tickets'
 ]
+const rootLicense = read(join(root, 'LICENSE'))
+const licenseHolders = {
+  'how-d': 'Copyright (c) 2026 Lauren Tan'
+}
 const outputs = {
   'grill-with-docs': 'decisions.md',
   'domain-modeling': 'decisions.md',
@@ -57,7 +61,10 @@ for (const name of expected) {
   const meta = skill.split(/^---$/m)[1]
   assert.equal(meta.match(/^name: (.+)$/m)?.[1], name)
   assert.match(meta, /^description: .+/m)
-  assert.equal(read(join(dir, 'LICENSE')), read(join(root, 'LICENSE')))
+  const expectedLicense = licenseHolders[name]
+    ? rootLicense.replace('Copyright (c) 2026 Matt Pocock', licenseHolders[name])
+    : rootLicense
+  assert.equal(read(join(dir, 'LICENSE')), expectedLicense, name + ' LICENSE')
   const config = read(join(dir, 'agents/openai.yaml'))
   assert.equal(/disable-model-invocation: true/.test(meta), /allow_implicit_invocation: false/.test(config), name)
   if (outputs[name]) {
